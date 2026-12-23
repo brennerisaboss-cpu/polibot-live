@@ -60,6 +60,35 @@ def _contains(longer: str, shorter: str) -> bool:
     return f" {shorter} " in f" {longer} "
 
 
+class Names:
+    """People, places and institutions. "White House" or "Red Cross" says what a post is
+    about, not what it is pushing, so a phrase made only of names is not listed."""
+
+    def __init__(self, names: Iterable[str] = ()):
+        split = {tuple(re.findall(r"[a-z0-9#']+", n.lower())) for n in names}
+        self.single = {n[0] for n in split if len(n) == 1}
+        self.multi = sorted((n for n in split if len(n) > 1), key=lambda n: (-len(n), n))
+
+    def only(self, phrase: str) -> bool:
+        left = f" {phrase} "
+        for n in self.multi:
+            left = left.replace(f" {' '.join(n)} ", " ")
+        return all(w in self.single for w in left.split())
+
+    def cuts(self, phrase: str, uses: dict[str, int]) -> bool:
+        """True for the tail of a name: "cross headquarters" when nearly every use is
+        "red cross headquarters"."""
+        words = tuple(phrase.split())
+        if len(words) < 2 or any(_contains(phrase, " ".join(n)) for n in self.multi):
+            return False
+        for n in self.multi:
+            whole = [(n + words[1:])[:3]] if words[0] == n[-1] else []
+            whole += [(words[:-1] + n)[-3:]] if words[-1] == n[0] else []
+            if any(uses.get(" ".join(w), 0) >= 0.8 * uses[phrase] for w in whole):
+                return True
+        return False
+
+
 def top_phrases(
     signals: dict[str, dict[str, dict[str, Any]]],
     baseline: dict[str, dict[str, dict[str, Any]]],
@@ -75,6 +104,7 @@ def top_phrases(
     spark_days: int = 14,
     lexicon_terms: Iterable[str] = (),
     tactic_patterns: Iterable[re.Pattern] = (),
+    names: Iterable[str] = (),
 ) -> list[dict[str, Any]]:
     """Phrases that accounts with bot-like signals use much more than everyone else.
 
@@ -83,6 +113,7 @@ def top_phrases(
     """
     lex = {t.lstrip("#").lower() for t in lexicon_terms if t}
     patterns = list(tactic_patterns)
+    known = Names(names)
     uses: Counter = Counter()
     accounts: dict[str, set[str]] = {}
     leans: dict[str, Counter] = {}
@@ -111,6 +142,8 @@ def top_phrases(
         # A single ordinary word ("winter", "secretary") says nothing about a message.
         is_loaded = loaded(ph)
         if " " not in ph and not ph.startswith("#") and not is_loaded:
+            continue
+        if not is_loaded and (known.only(ph) or known.cuts(ph, uses)):
             continue
         rest = max(int(base.get(ph, 0)) - n, 0)
         z = log_odds_z(n, n_sig, rest, n_rest)

@@ -15,7 +15,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG_DIR = ROOT / "config"
 # Raise this when code changes what gets flagged, so stored flags are re-checked once.
-RULES_VERSION = 2
+RULES_VERSION = 3
 
 
 @dataclass

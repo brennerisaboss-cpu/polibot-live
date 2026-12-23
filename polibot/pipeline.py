@@ -94,6 +94,15 @@ def _context_text(context: str) -> str:
     return context if context not in ("post", "reply", "Demo data") else ""
 
 
+def remember_names(known: dict[str, str], snapshot: TopicSnapshot, now: datetime, days: int = 14) -> dict[str, str]:
+    """Trending news terms with the day each was last seen. Phrases cover past days, so a
+    name has to be recognised after it leaves the headlines."""
+    cut = (now - timedelta(days=days)).strftime("%Y-%m-%d")
+    today = now.strftime("%Y-%m-%d")
+    fresh = {t["term"].lower(): today for terms in snapshot.trending.values() for t in terms}
+    return {**{t: d for t, d in known.items() if d >= cut}, **fresh}
+
+
 def recheck_stored(store: Store, cfg: Config, tagger: LeanTagger, scorer: Scorer, threshold: int) -> int:
     """Applies the current rules to flagged posts and campaigns saved by earlier runs, so a
     rule change also cleans up what is already on the site. Runs once per rule change.
@@ -109,7 +118,7 @@ def recheck_stored(store: Store, cfg: Config, tagger: LeanTagger, scorer: Scorer
         text = rec.get("text", "")
         cats = static.categories(f"{_context_text(rec.get('context', ''))} {text}".strip())
         # A post collected because of that day's news keeps its topics.
-        if not cats and rec.get("from_news"):
+        if not cats and rec.get("from_news") and (rec["categories"] != ["other"] or static.anchor.matches(text)):
             cats = rec["categories"]
         rec["lean"], rec["lean_terms"] = tagger.lean(text)
         rec["tactics"] = tagger.tactics(text)
@@ -133,7 +142,7 @@ def recheck_stored(store: Store, cfg: Config, tagger: LeanTagger, scorer: Scorer
     for cid in list(store.campaigns):
         camp = store.campaigns[cid]
         cats = static.categories(camp["text"])
-        if cats or camp.get("from_news"):
+        if cats or (camp.get("from_news") and (camp["categories"] != ["other"] or static.anchor.matches(camp["text"]))):
             camp["categories"] = cats or camp["categories"]
             camp["lean"], camp["lean_terms"] = tagger.lean(camp["text"])
             camp["tactics"] = tagger.tactics(camp["text"])
@@ -190,7 +199,8 @@ def run(
     if snapshot is None:
         previous = TopicSnapshot.from_dict(store.topics) if store.topics else None
         snapshot = discover(http, cfg, now, previous)
-    store.topics = snapshot.to_dict()
+    names = remember_names(store.topics.get("names") or {}, snapshot, now)
+    store.topics = {**snapshot.to_dict(), "names": names}
     headline_titles = snapshot.all_titles or [h.title for hs in snapshot.headlines.values() for h in hs]
 
     # 2. Collect.

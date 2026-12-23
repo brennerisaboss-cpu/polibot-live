@@ -13,6 +13,8 @@ not enough. A post is kept when it matches a topic keyword AND at least one of:
 - political framing or a persuasion tactic from config/lexicon.yaml (self-promotion and
   scam tactics don't count: "message me directly" is not politics).
 
+A trending name that belongs to no topic ("other") always needs an anchor word or framing.
+
 With no topic keyword at all, a post is kept only for political framing or a tactic marked
 `role: political` (discouraging voting), and goes to "other". Posts that don't look like
 English are dropped (the word lists are English).
@@ -50,8 +52,10 @@ class TopicFilter:
         if not cats and hits_by_cat.get("other"):
             cats = ["other"]
         if hits:
+            # "other" matches only on what's trending, and political outlets also cover film
+            # stars and storms, so there a trending name needs political words beside it.
             specific = any(h in self.trending or h not in self.weak for h in hits)
-            if specific or len(hits) >= 2 or self.anchor.matches(text):
+            if self.anchor.matches(text) or (cats != ["other"] and (specific or len(hits) >= 2)):
                 return cats[:3]
         lean, _ = self.tagger.lean(text)
         roles = {self.tagger.lexicon.tactics[t].role for t in self.tagger.tactics(text)}

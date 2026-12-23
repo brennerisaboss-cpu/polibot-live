@@ -106,7 +106,7 @@ When a word list or scoring rule changes, the next run re-checks everything alre
 
 **Lean** comes from public word lists (`config/lexicon.yaml`) and describes the *framing* of a message, not its author. A comment needs more matches for one side than the other to get a lean. "Other" covers disengagement messaging ("both parties are the same, don't vote") and phrasing typical of foreign state media.
 
-**Phrases** compare accounts with bot-like signals (30+ points, news relays excluded) against all other posts on the same topic over the same days, with a smoothed log-odds ratio. A phrase must be used by at least 3 different accounts, at least 1.5 times as often as by others, by a margin unlikely to be chance (z ≥ 2). The 30-point bar is lower than the flagging bar on purpose: it compares groups and accuses nobody. Some listed phrases will still be coincidences.
+**Phrases** compare accounts with bot-like signals (30+ points, news relays excluded) against all other posts on the same topic over the same days, with a smoothed log-odds ratio. A phrase must be used by at least 3 different accounts, at least 1.5 times as often as by others, by a margin unlikely to be chance (z ≥ 2). Phrases made only of names ("White House", or a name in the news) are left out, because they say what a post is about, not what it pushes. The 30-point bar is lower than the flagging bar on purpose: it compares groups and accuses nobody. Some listed phrases will still be coincidences.
 
 ### Limits
 

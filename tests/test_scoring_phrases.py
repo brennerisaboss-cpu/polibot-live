@@ -1,6 +1,6 @@
 from datetime import timedelta
 
-from polibot.phrases import features, log_odds_z, top_phrases
+from polibot.phrases import Names, features, log_odds_z, top_phrases
 from polibot.scoring import Scorer, generated_handle
 from polibot.store import Store
 
@@ -263,3 +263,28 @@ def test_established_audience_lowers_the_score(cfg):
     p = make_post(1, "My view on the border bill after today's hearing", a)
     scorer(cfg).score_all([p], NOW)
     assert p.score == 5 and any(r["points"] < 0 for r in p.reasons)
+
+
+def test_names_are_not_listed_as_pushed_phrases():
+    """The live front page listed "white house", "donald trump" and "cross headquarters"."""
+    store = _counts([(i, f"Donald Trump at the White House sells Red Cross headquarters building, sign petition n{i}")
+                     for i in range(5)])
+    base = store.baseline[DAY]["immigration"]
+    base["docs"] = 1000
+    names = ["White House", "Trump", "Donald", "red cross"]
+    before = {r["phrase"] for r in _rows(store)}
+    known = Names(names)
+    uses = {ph: v[0] for ph, v in store.signals[DAY]["immigration"]["df"].items()}
+    assert before and all(known.only(p) for p in ("white house", "donald trump", "red cross"))
+    assert known.cuts("cross headquarters", uses)                 # really "red cross headquarters"
+    assert not known.only("red cross headquarters") and not known.cuts("red cross headquarters", uses)
+    assert not known.cuts("house republicans", {"house republicans": 5})   # not a cut-off "white house"
+    rows = _rows(store, names=names)
+    assert rows and not any(known.only(r["phrase"]) or r["phrase"] == "cross headquarters" for r in rows)
+
+
+def test_a_loaded_term_is_listed_even_if_it_is_a_name():
+    store = _counts([(i, "open borders everywhere today") for i in range(6)])
+    store.baseline[DAY]["immigration"]["docs"] = 1000
+    rows = _rows(store, lexicon_terms=["open borders"], names=["open borders"])
+    assert [r["phrase"] for r in rows] == ["open borders"]

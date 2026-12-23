@@ -38,6 +38,14 @@ def _in_days(rec: dict[str, Any], days: set[str]) -> bool:
     return (rec.get("created_at") or "")[:10] in days
 
 
+def _names(store: Store, cfg: Config) -> set[str]:
+    """Recent news names, plus the keywords written as names in config/topics.yaml: the ones
+    with a capital on every word ("White House"), not subjects like "border wall"."""
+    listed = [k for c in cfg.categories for k in c.keywords] + list(cfg.anchors)
+    return ({k.lstrip("=") for k in listed if all(w[:1].isupper() for w in k.lstrip("=").split())}
+            | set((store.topics or {}).get("names") or {}) | set(cfg.get("phrases.names", []) or []))
+
+
 def compute_phrases(store: Store, cfg: Config, now: datetime) -> dict[str, dict[str, list[dict[str, Any]]]]:
     """category -> window -> phrase rows ("__all__" = every topic). Updates the phrase log."""
     p = cfg.get("phrases", {}) or {}
@@ -49,6 +57,7 @@ def compute_phrases(store: Store, cfg: Config, now: datetime) -> dict[str, dict[
         top_n=int(p.get("top_n", 30)),
         lexicon_terms=[t for terms in cfg.lexicon.leans.values() for t in terms],
         tactic_patterns=[pat for t in cfg.lexicon.tactics.values() for pat in t.patterns],
+        names=_names(store, cfg),
     )
     out: dict[str, dict[str, list[dict[str, Any]]]] = {}
     for cat in [c.slug for c in cfg.categories] + ["__all__"]:

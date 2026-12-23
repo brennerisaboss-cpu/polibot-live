@@ -3,7 +3,7 @@
 import json
 from datetime import timedelta
 
-from polibot.pipeline import build_plan, run
+from polibot.pipeline import build_plan, remember_names, run
 from polibot.sources.base import Source
 from polibot.topics import Headline, TopicSnapshot
 
@@ -116,6 +116,22 @@ def test_sources_run_side_by_side(cfg, tmp_path):
     a.name, b.name = "first", "second"
     entry = run(cfg, tmp_path / "s", tmp_path / "o", env={}, now=NOW, sources=[a, b], snapshot=snapshot(NOW))
     assert entry["collected"] == 34 and list(entry["sources"]) == ["first", "second"]
+
+
+def test_trending_name_alone_is_not_political(cfg):
+    """Political outlets also cover film stars: a Clint Eastwood quiz reached the live site."""
+    from polibot.relevance import TopicFilter
+    from polibot.text import KeywordMatcher
+
+    words = {c.slug: c.keywords + (["clint eastwood", "eastwood"] if c.slug == "other" else []) for c in cfg.categories}
+    f = TopicFilter(cfg, {k: KeywordMatcher(v) for k, v in words.items()}, ["clint eastwood", "eastwood"])
+    assert f.categories("Post your favourite Clint Eastwood role, no spaghetti westerns allowed.") == []
+    assert f.categories("Clint Eastwood says most politicians have never done an honest day of work") == ["other"]
+
+
+def test_news_names_are_remembered_after_they_leave_the_headlines():
+    old = {"red cross": (NOW - timedelta(days=3)).strftime("%Y-%m-%d"), "stale": "2020-01-01"}
+    assert set(remember_names(old, snapshot(NOW), NOW)) == {"red cross", "border bill"}
 
 
 def test_llm_skipped_without_key(cfg, tmp_path):
