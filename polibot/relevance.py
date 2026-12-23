@@ -22,7 +22,7 @@ With no topic keyword at all, a post is kept only for political framing or a tac
 `role: political` (discouraging voting), and goes to "other". Adult spam (`adult_terms`)
 is dropped unless it holds an anchor word. Posts that don't look like
 English are dropped (the word lists are English). In text written all in capitals, "ICE"
-is probably just ice, so acronyms count as everyday words there.
+may be just ice, so it counts as an everyday word there.
 """
 
 from __future__ import annotations
@@ -61,7 +61,6 @@ class TopicFilter:
         self.finance = KeywordMatcher(cfg.finance_terms)
         self.adult = KeywordMatcher([t for t in cfg.adult_terms if not t.startswith("#")])
         self.adult_tags = {t.lower() for t in cfg.adult_terms if t.startswith("#")}
-        self.acronyms = {k.lower() for c in cfg.categories for k in c.keywords if k.isupper()}
         self.weak |= {t for t in trending if " " not in t}
         # Trending words that aren't topic keywords themselves ("clint", "california").
         self.names = trending - _plain(k for c in cfg.categories for k in c.keywords)
@@ -83,7 +82,7 @@ class TopicFilter:
             # "other" matches only on what's trending, and political outlets also cover film
             # stars and storms, so there a trending name needs political words beside it.
             finance = self.finance.matches(text)
-            weak = self.weak | (self.acronyms if _all_capitals(text) else set()) | ({"doge"} if finance else set())
+            weak = self.weak | ({"ice"} if _all_capitals(text) else set()) | ({"doge"} if finance else set())
             specific = any(h in self.trending or h not in weak for h in hits)
             others = hits - self.product
             clear = others - self.ambiguous - self.names

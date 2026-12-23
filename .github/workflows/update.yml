@@ -1,8 +1,9 @@
 name: Update dashboard
 
 # Aims for an update every 3 hours. GitHub starts scheduled runs late and drops many of
-# them when it is busy (asked for 8 a day, it started 3 or 4), so this asks twice an hour. A run that comes less than 2.5 hours after the last update stops within
-# seconds. Can also be started by hand from the Actions tab.
+# them when it is busy (asked for 8 a day, it started 3 or 4), so this asks twice an hour.
+# A run that comes less than 2.5 hours after the last update stops within seconds.
+# Can also be started by hand from the Actions tab.
 on:
   schedule:
     - cron: "11,41 * * * *"

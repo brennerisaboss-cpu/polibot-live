@@ -95,7 +95,8 @@ _ENGLISH_COMMON = frozenset(
     """the a an of to and in is are was were be been it its that this these those for on with as at
     by from or but not no if so than then there their they them he she his her we our you your i my me
     have has had do does did will would can could should just about into over after what who which
-    when where why how all any some more most very also only out up""".split()
+    when where why how all any some more most very also only out up
+    says said new first before against because while now people""".split()
 )
 # Everyday words of other languages written in the Latin alphabet.
 _FOREIGN_COMMON = frozenset(
@@ -104,7 +105,7 @@ _FOREIGN_COMMON = frozenset(
     che non per sono della nel da os um uma não em na het een van niet op voor zijn och att det som är på
     w z na nie się jest ve bir bu için""".split()
 ) - _ENGLISH_COMMON
-_WORD_RE = re.compile(r"[^\W\d_][^\W\d_']*")
+_WORD_RE = re.compile(r"[^\W\d_](?:[^\W\d_]|['’])*")
 
 
 def looks_english(text: str) -> bool:

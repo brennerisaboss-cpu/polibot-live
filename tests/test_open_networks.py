@@ -335,6 +335,8 @@ def test_off_topic_posts_seen_on_the_new_networks():
     for text, topic in (
         ("ICE agents detained two people", "immigration"),
         ("STOP ICE NOW! TRUMP IS SENDING THEM TO OUR SCHOOLS", "immigration"),
+        ("RFK JR IS SOLELY RESPONSIBLE FOR THIS CATASTROPHE. HE MUST BE IMPEACHED!", "health"),
+        ("China weighs export curbs on rare earths", "foreign-policy"),
         ("China sanctions are a joke", "foreign-policy"),
         ("Congress should ban crypto mining", "government"),
         ("Russia is using bitcoin to get around the rules", "foreign-policy"),
@@ -357,6 +359,8 @@ def test_other_languages_are_recognised_without_a_language_tag():
         "𝗛𝗼𝘂𝘁𝗵𝗶 𝗿𝗲𝗯𝗲𝗹𝘀 have attacked another ship in the Red Sea",
         "Marine Le Pen and the National Rally lead in the polls ahead of the vote in France",
         "Resident Maria de la Cruz of El Paso said that ICE took her son",
+        "Trump greets Israel's Eisenkot before first face-to-face talks",
+        "Trump greets Israel’s Eisenkot, vows no retreat",
         "MAGA MAGA MAGA",
     ):
         assert looks_english(text), text
