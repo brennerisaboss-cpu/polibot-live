@@ -300,7 +300,7 @@
         h("div", { class: "section-head" }, h("div", null, h("h2", { text: "Phrases being pushed now" }), h("p", { text: PHRASE_NOTE })),
           h("a", { href: "#/phrases", text: "All phrases" })),
         phrasesTable((idx.phrases || []).slice(0, 8), null, true)),
-      idx.campaigns && idx.campaigns.length ? campaignsSection(idx.campaigns, "Biggest copied messages", true) : null,
+      idx.campaigns && idx.campaigns.length ? campaignsSection(idx.campaigns, "Top copied messages", true) : null,
       h("div", { class: "section card pad" },
         h("div", { class: "section-head" }, h("h2", { text: "Lean of flagged comments, past 7 days" }),
           h("p", { text: "Based on the framing words used, not on who wrote them." })),

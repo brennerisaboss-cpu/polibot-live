@@ -129,6 +129,15 @@ def test_trending_name_alone_is_not_political(cfg):
     assert f.categories("Clint Eastwood says most politicians have never done an honest day of work") == ["other"]
 
 
+def test_bot_like_copied_messages_come_first(cfg, tmp_path):
+    people = [make_post(f"h{i}", "Please sign the petition asking Congress to protect the national parks this winter",
+                        make_account(f"h{i}")) for i in range(5)]
+    bots = [make_post(f"b{i}", CAMPAIGN, make_account(f"b{i}", bot=True)) for i in range(3)]
+    run(cfg, tmp_path / "s", tmp_path / "o", env={}, now=NOW, sources=[ListSource(people + bots)], snapshot=snapshot(NOW))
+    camps = json.loads((tmp_path / "o" / "index.json").read_text())["campaigns"]
+    assert [(c["accounts"], c["suspicious"]) for c in camps] == [(3, 3), (5, 0)]
+
+
 def test_ai_adverts_are_not_political(cfg):
     from polibot.relevance import TopicFilter
     from polibot.text import KeywordMatcher

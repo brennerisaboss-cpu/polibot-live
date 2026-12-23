@@ -61,7 +61,7 @@ To test every connection without saving anything, run **Actions → Check source
 
 ## What's on the site
 
-- **Topics:** the phrases being pushed now, the biggest copied messages, and a card per topic with flagged-comment counts, a 14-day trend and the lean split.
+- **Topics:** the phrases being pushed now, the top copied messages (most bot-like accounts first), and a card per topic with flagged-comment counts, a 14-day trend and the lean split.
 - **Topic dashboard:**
   - AI summary of the narratives and their apparent goals (if enabled)
   - **Phrases being pushed:** what accounts with bot-like signals say much more than everyone else, with a 14-day trend. Click one to see the flagged comments that use it.

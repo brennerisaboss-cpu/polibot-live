@@ -146,10 +146,10 @@ def _campaign_view(camp: dict[str, Any]) -> dict[str, Any]:
 
 
 def _campaigns(store: Store, cat: str | None, days: set[str], limit: int) -> list[dict[str, Any]]:
-    """Campaigns active in the given days, biggest first."""
+    """Campaigns active in the given days: most bot-like accounts first, then biggest."""
     camps = [_campaign_view(c) for c in store.campaigns.values()
              if c["last_seen"][:10] in days and (cat is None or cat in c.get("categories", []))]
-    return sorted(camps, key=lambda c: (-c["accounts"], -c["posts"], c["text"]))[:limit]
+    return sorted(camps, key=lambda c: (-c["suspicious"], -c["accounts"], -c["posts"], c["text"]))[:limit]
 
 
 def _lean_counts(recs: list[dict[str, Any]]) -> dict[str, int]:
