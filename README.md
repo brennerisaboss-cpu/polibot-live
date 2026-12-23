@@ -63,7 +63,7 @@ The flagging bar is `scoring.flag_threshold` (default 50). Each run's log record
 
 ### 4. Run it once
 
-**Actions → Update dashboard → Run workflow.** It takes a few minutes. After that it runs by itself. It aims for every 3 hours. GitHub starts scheduled runs late and drops some, so there are two chances in each 3 hours (a run that comes too soon stops within seconds), and each update collects everything since the previous one, up to 12 hours back. The site address appears under **Settings → Pages**.
+**Actions → Update dashboard → Run workflow.** It takes a few minutes. After that it runs by itself. It aims for every 3 hours. GitHub starts scheduled runs late and drops many of them, so it is asked twice an hour (a run that comes too soon stops within seconds; you'll see plenty of those in the Actions list), and each update collects everything since the previous one, up to 12 hours back. The site address appears under **Settings → Pages**.
 
 To test every connection without saving anything, run **Actions → Check sources** (tick **full** to also list the 40 highest-scoring posts with the reasons, which is the quickest way to see what a threshold change would do). To wipe the collected history and start over (for example after changing the scoring), run **Update dashboard** with **Start fresh** ticked.
 
