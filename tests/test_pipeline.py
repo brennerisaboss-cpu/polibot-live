@@ -129,6 +129,20 @@ def test_trending_name_alone_is_not_political(cfg):
     assert f.categories("Clint Eastwood says most politicians have never done an honest day of work") == ["other"]
 
 
+def test_ai_adverts_are_not_political(cfg):
+    from polibot.relevance import TopicFilter
+    from polibot.text import KeywordMatcher
+
+    f = TopicFilter(cfg, {c.slug: KeywordMatcher(c.keywords) for c in cfg.categories})
+    for ad in ("Learn about AI tools for making images for your business and social media in this article. #AI",
+               "Artificial intelligence changed a lot recently. Ten new charts show all the major shifts.",):
+        assert f.categories(ad) == []
+    for post in ("We need AI regulation before these companies wreck everything we have built",
+                 "Congress keeps letting AI companies write the rules for all of us",
+                 "AI is driving unemployment up and nobody in charge of this country seems to care"):
+        assert "tech-media" in f.categories(post), post
+
+
 def test_news_names_are_remembered_after_they_leave_the_headlines():
     old = {"red cross": (NOW - timedelta(days=3)).strftime("%Y-%m-%d"), "stale": "2020-01-01"}
     assert set(remember_names(old, snapshot(NOW), NOW)) == {"red cross", "border bill"}

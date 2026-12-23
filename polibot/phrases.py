@@ -70,7 +70,7 @@ class Names:
         self.multi = sorted((n for n in split if len(n) > 1), key=lambda n: (-len(n), n))
 
     def only(self, phrase: str) -> bool:
-        left = f" {phrase} "
+        left = f" {phrase} ".replace("'s ", " ")
         for n in self.multi:
             left = left.replace(f" {' '.join(n)} ", " ")
         return all(w in self.single for w in left.split())

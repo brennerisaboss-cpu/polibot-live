@@ -275,7 +275,7 @@ def test_names_are_not_listed_as_pushed_phrases():
     before = {r["phrase"] for r in _rows(store)}
     known = Names(names)
     uses = {ph: v[0] for ph, v in store.signals[DAY]["immigration"]["df"].items()}
-    assert before and all(known.only(p) for p in ("white house", "donald trump", "red cross"))
+    assert before and all(known.only(p) for p in ("white house", "donald trump", "donald trump's", "red cross"))
     assert known.cuts("cross headquarters", uses)                 # really "red cross headquarters"
     assert not known.only("red cross headquarters") and not known.cuts("red cross headquarters", uses)
     assert not known.cuts("house republicans", {"house republicans": 5})   # not a cut-off "white house"

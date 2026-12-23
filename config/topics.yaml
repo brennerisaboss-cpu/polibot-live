@@ -23,11 +23,15 @@
 weak_terms: [vote, voting, polls, primary, primaries, campaign, candidate, border, visa, visas,
   prices, jobs, wages, taxes, gas, oil, solar, hurricane, wildfire, wildfires, carbon, court,
   judge, judges, ruling, lawsuit, constitutional, =House, President, budget, cabinet,
-  AI, EV, EVs, =Meta, Facebook, Twitter, TikTok, crime, police, shooting, shootings, gun, guns,
+  AI, artificial intelligence, X.com, EV, EVs, =Meta, Facebook, Twitter, TikTok, crime, police, shooting, shootings, gun, guns,
   firearm, firearms, vaccine, vaccines, pandemic, measles, healthcare, health care, trans, gay,
   diversity, racism, racist, censorship, emissions, renewable, renewables, economy, economic,
   inflation, recession, unemployment, deficit, =Fed, climate, social media, media, wind power, woke,
   stock market, interest rates, insurance premiums, drug prices, public health, free speech]
+
+# Weak terms that only name a product. Two of them together ("AI tools for social media")
+# are still an advert, so they need a different topic keyword or political words.
+product_terms: [AI, artificial intelligence, social media, media, TikTok, =Meta, Facebook, Twitter, X.com]
 
 political_anchors: [Trump, Biden, Harris, Vance, Obama, Congress, Senate, senator, senators,
   congressman, congresswoman, Democrats, Democrat, Republicans, Republican, GOP, MAGA,
@@ -150,7 +154,7 @@ categories:
   - slug: tech-media
     name: Tech, AI & Media
     description: AI policy, social-media platforms, misinformation, journalism and big tech regulation.
-    keywords: [AI, artificial intelligence, TikTok, =Meta, Facebook, Twitter, X.com, Musk, Zuckerberg,
+    keywords: [AI, artificial intelligence, AI regulation, AI policy, AI bill, AI Act, TikTok ban, TikTok, =Meta, Facebook, Twitter, X.com, Musk, Zuckerberg,
                misinformation, disinformation, deepfake, deepfakes, social media, Big Tech, antitrust,
                journalists, press freedom, FCC]
     search_terms: ["AI regulation", "misinformation", "TikTok ban", "Big Tech", "deepfake", "press freedom"]

@@ -138,7 +138,7 @@ phrases:
   max_ngram: 3
   # Phrases made only of names say what a post is about, not what it pushes, so they are
   # not listed. Capitalised keywords in topics.yaml and recent news names are added to these.
-  names: [United States, Donald, President, Vice President, Prime Minister, Joe, Kamala, JD,
+  names: [United States, Donald, Administration, President, Vice President, Prime Minister, Joe, Kamala, JD,
           Middle East, New York, Los Angeles, Washington, America, American, U.S., US, UK, EU]
   top_n: 30
   keep_days: 14

@@ -57,6 +57,7 @@ class Config:
     config_dir: Path = field(default=DEFAULT_CONFIG_DIR)
     anchors: list[str] = field(default_factory=list)
     weak_terms: list[str] = field(default_factory=list)
+    product_terms: list[str] = field(default_factory=list)
 
     @property
     def rules_id(self) -> str:
@@ -152,4 +153,5 @@ def load_config(config_dir: str | os.PathLike | None = None) -> Config:
         config_dir=base,
         anchors=_str_list(topics.get("political_anchors")),
         weak_terms=_str_list(topics.get("weak_terms")),
+        product_terms=_str_list(topics.get("product_terms")),
     )
