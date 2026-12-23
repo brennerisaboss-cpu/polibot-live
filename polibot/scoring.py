@@ -1,9 +1,9 @@
 """Bot-likeness scoring.
 
 Each post gets 0-100 points from independent signals about the account and about how
-the message was posted. No single signal is enough to be flagged on its own; a post
-needs several to cross the threshold. Every point is recorded with a plain-language
-reason.
+the message was posted. No single signal is enough to be flagged on its own, except
+pasting the same comment again and again; otherwise a post needs several to cross the
+threshold. Every point is recorded with a plain-language reason.
 
 Scoring also finds campaigns: the same message from several accounts. A campaign is
 reported whether or not the individual accounts look automated, because the repetition
@@ -13,7 +13,7 @@ itself is the evidence.
 from __future__ import annotations
 
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime, timedelta
 from typing import Any, Callable
 
@@ -50,7 +50,10 @@ ACCOUNT_SIGNALS = {
     "no_avatar", "no_bio", "generated_handle", "declared_bot", "negative_karma", "established",
 }
 PROMO_TACTICS = {"spam_promo", "engagement_bait"}
-BURST_POSTS, BURST_WINDOW = 8, timedelta(hours=6)
+BURST_POSTS, BURST_WINDOW = 12, timedelta(hours=6)
+# An account's comments that are copies of another of its own: more than a person repeating
+# a point, and what reply spam looks like.
+PASTE_MANY, PASTE_FLOOD = 6, 10
 # How often one account must repeat a link before it counts as pushing it.
 LINK_REPEATS = 5
 
@@ -111,6 +114,9 @@ class Scorer:
             ref: sum(1 for p in mine if _has_link(p)) / len(mine) for ref, mine in per_account.items()
         }
         bursts = {ref: b for ref, mine in per_account.items() if (b := _burst(mine))}
+        pasted: Counter = Counter()        # account -> its comments that it posted 3+ times
+        for g in groups:
+            pasted.update({ref: n for ref, n in Counter(refs[i] for i in g).items() if n >= 3})
         declared = {p.account.ref for p in posts if p.account.declared_bot}
         account_points: dict[str, int] = {}
         crowds: dict[int, dict[str, set[str]]] = {}
@@ -140,7 +146,10 @@ class Scorer:
                 crowds[i] = crowd
             post.cluster_accounts = n_acc if coordinated else 1
             if repeats >= 3:
-                self._add(post, "copy_paste", f"This account posted near-identical text {repeats} times")
+                n = pasted[a.ref]
+                self._add(post, "copy_paste_flood" if n >= PASTE_FLOOD else "copy_paste_many" if n >= PASTE_MANY
+                          else "copy_paste", f"This account posted near-identical text {repeats} times"
+                          + (f" ({n} pasted comments in all)" if n > repeats else ""))
             if a.ref in bursts:
                 count, span = bursts[a.ref]
                 self._add(post, "burst", f"{count} posts from this account within {_fmt_span(span)}")

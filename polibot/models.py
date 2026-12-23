@@ -7,6 +7,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any
 
+from .text import clean_display, mask_mentions
+
 
 def utcnow() -> datetime:
     return datetime.now(timezone.utc)
@@ -90,6 +92,15 @@ class Account:
         return self.posts / max(age, 1.0)
 
 
+REPLY_PREFIX = "Reply to: "
+
+
+def is_comment(context: str) -> bool:
+    """True for anything written under something else: a reply, or a comment on a story or
+    video. Collectors mark everything that stands on its own with the context "post"."""
+    return context != "post"
+
+
 @dataclass
 class Post:
     platform: str
@@ -106,6 +117,10 @@ class Post:
     has_link: bool = False
     # Title of the linked page, when the platform provides it (link cards).
     link_title: str = ""
+    # For replies: the id of the post that started the thread, and that post's topics. A
+    # reply under a political post is political even if it only says "lock him up".
+    thread: str = ""
+    thread_topics: list[str] = field(default_factory=list)
 
     # Filled in by the analysis steps.
     score: int = 0
@@ -122,3 +137,13 @@ class Post:
     @property
     def key(self) -> str:
         return post_key(self.platform, self.id)
+
+    @property
+    def is_comment(self) -> bool:
+        return is_comment(self.context)
+
+    def reply_to(self, text: str, topics: list[str]) -> None:
+        """Marks this as a reply under a post with this text and these topics."""
+        excerpt = clean_display(mask_mentions(text), 120)
+        self.context = REPLY_PREFIX + excerpt if excerpt else "reply"
+        self.thread_topics = list(topics)

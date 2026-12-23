@@ -8,6 +8,7 @@ from polibot.sources import (BlueskySource, CategoryPlan, CollectionPlan, Deadli
 from polibot.text import KeywordMatcher
 
 from .conftest import NOW
+from .test_keyless_sources import topic_filter
 
 
 def plan(**overrides):
@@ -28,7 +29,8 @@ def bsky_post(n, did="did:plc:abc", minutes_ago=20, reply=False):
     rec = {"$type": "app.bsky.feed.post", "text": f"Post number {n} about the border", "createdAt": iso(minutes_ago),
            "langs": ["en"]}
     if reply:
-        rec["reply"] = {"root": {}, "parent": {}}
+        above = {"uri": reply if isinstance(reply, str) else "at://did:plc:other/app.bsky.feed.post/1"}
+        rec["reply"] = {"root": above, "parent": above}
     return {"uri": f"at://{did}/app.bsky.feed.post/3k{n}", "cid": "bafy", "record": rec, "indexedAt": iso(minutes_ago),
             "author": {"did": did, "handle": "someone.bsky.social", "displayName": "S", "createdAt": iso(60 * 24 * 400)}}
 
@@ -39,7 +41,8 @@ def test_bluesky_anonymous(fake_http):
     def search(url, kw):
         calls.setdefault("search", []).append(kw["params"])
         assert url.startswith("https://api.bsky.app/")
-        return {"posts": [bsky_post(1), bsky_post(2, reply=True), bsky_post(3, minutes_ago=60 * 10)]}
+        return {"posts": [bsky_post(1), bsky_post(2, reply=True), bsky_post(3, minutes_ago=60 * 10, reply=True),
+                          bsky_post(4, reply="at://did:plc:abc/app.bsky.feed.post/3k1")]}
 
     def profiles(url, kw):
         assert url.startswith("https://public.api.bsky.app/")
@@ -51,14 +54,55 @@ def test_bluesky_anonymous(fake_http):
     src = BlueskySource(http, {"queries_per_category": 1, "results_per_query": 100}, {})
     posts, status = src.collect(plan(), Deadline(60))
     assert status.status == "ok", status.errors
-    # The 10-hour-old post is outside the window.
-    assert sorted(p.id.rsplit("/", 1)[-1] for p in posts) == ["3k1", "3k2"]
+    # Not kept: a standalone post, a 10-hour-old reply, and someone continuing their own thread.
+    assert [p.id.rsplit("/", 1)[-1] for p in posts] == ["3k2"]
     p = posts[0]
     assert p.url.startswith("https://bsky.app/profile/did:plc:abc/post/")
     assert p.account.followers == 5 and p.account.posts == 12000 and p.account.has_avatar is False
     assert p.account.has_bio is False
     assert all("cursor" not in params for params in calls["search"])  # no paging when anonymous
-    assert calls["search"][0]["lang"] == "en" and calls["search"][0]["sort"] == "latest"
+    assert {(params["lang"], params["sort"]) for params in calls["search"]} == {("en", "top"), ("en", "latest")}
+
+
+def test_bluesky_opens_comment_sections(fake_http):
+    root = "at://did:plc:news/app.bsky.feed.post/3k50"
+    big = {**bsky_post(50, did="did:plc:news", minutes_ago=60 * 20), "replyCount": 40}      # older, still busy
+    big["record"]["text"] = "ICE raids in Ohio"
+    quiet = {**bsky_post(51), "replyCount": 2}
+    quiet["record"]["text"] = "ICE raids in Iowa"
+    cats = {**bsky_post(52), "replyCount": 900}
+    cats["record"]["text"] = "Cute cat"
+
+    def answer(n, text, replies=(), **kw):
+        post = bsky_post(n, did=f"did:plc:u{n}", reply=root, **kw)
+        post["record"]["text"] = text
+        return {"$type": "app.bsky.feed.defs#threadViewPost", "post": post, "replies": list(replies)}
+
+    own = answer(60, "Update from me")
+    own["post"] = {**bsky_post(60, did="did:plc:news", reply=root)}
+    spanish = answer(61, "Qué vergüenza")
+    spanish["post"]["record"]["langs"] = ["es"]
+    opened = []
+
+    def thread(url, kw):
+        opened.append(kw["params"]["uri"])
+        return {"thread": {"post": big, "replies": [
+            answer(53, "Shameful", [answer(54, "Cry more", [answer(55, "Both of you stop")])]),
+            answer(56, "too old", minutes_ago=60 * 9), own, spanish,
+            {"$type": "app.bsky.feed.defs#blockedPost", "uri": "at://x", "blocked": True}]}}
+
+    http = fake_http({"searchPosts": {"posts": [big, quiet, cats]}, "getPostThread": thread,
+                      "getProfiles": {"profiles": [{"did": "did:plc:u54", "postsCount": 7}]}})
+    posts, status = BlueskySource(http, {"queries_per_category": 1}, {}, topic_filter=topic_filter()).collect(
+        plan(), Deadline(60))
+    assert status.status == "ok", status.errors
+    assert opened == [root]                                 # political, and busy enough
+    by_text = {p.text: p for p in posts}
+    assert set(by_text) == {"Shameful", "Cry more", "Both of you stop"}
+    deep = by_text["Cry more"]
+    assert deep.context == "Reply to: ICE raids in Ohio" and deep.thread_topics == ["immigration"]
+    assert deep.account.posts == 7
+    assert "Opened 1 political threads and read 3 comments in them" in status.message
 
 
 def test_bluesky_login_uses_pds_and_reports_refusal(fake_http):
@@ -70,7 +114,7 @@ def test_bluesky_login_uses_pds_and_reports_refusal(fake_http):
     def search(url, kw):
         assert url.startswith("https://pds.example/xrpc/")
         assert kw["headers"]["Authorization"] == "Bearer TOKEN"
-        return {"posts": [bsky_post(1)], "cursor": None}
+        return {"posts": [bsky_post(1, reply=True)], "cursor": None}
 
     http = fake_http({"createSession": session, "searchPosts": search, "getProfiles": {"profiles": []}})
     src = BlueskySource(http, {}, {"BSKY_HANDLE": "me.bsky.social", "BSKY_APP_PASSWORD": "x"})
@@ -89,7 +133,7 @@ def masto_status(n, minutes_ago=10, lang="en", reblog=None, bot=False, uri_host=
         "id": str(1000 - n), "created_at": iso(minutes_ago), "language": lang, "reblog": reblog,
         "uri": f"https://{uri_host}/users/u{n}/statuses/{n}", "url": f"https://{uri_host}/@u{n}/{n}",
         "content": f"<p>Toot {n} about <a href='#'>#immigration</a> policy</p>", "spoiler_text": "",
-        "in_reply_to_id": None,
+        "in_reply_to_id": None, "in_reply_to_account_id": None,
         "account": {"id": str(n), "username": f"u{n}", "acct": f"u{n}@{uri_host}", "url": f"https://{uri_host}/@u{n}",
                     "created_at": "2025-01-01T00:00:00.000Z", "followers_count": 10, "following_count": 20,
                     "statuses_count": 300, "avatar": "https://a.social/avatars/original/missing.png",
@@ -100,6 +144,9 @@ def masto_status(n, minutes_ago=10, lang="en", reblog=None, bot=False, uri_host=
 def test_mastodon_dedupes_federated_copies_and_filters(fake_http):
     page = [masto_status(1), masto_status(2, lang="de"), masto_status(3, reblog={"id": "9"}),
             masto_status(4, bot=True), masto_status(5, minutes_ago=60 * 12)]
+    for st in page:
+        st.update(in_reply_to_id="1", in_reply_to_account_id="99")
+    page += [masto_status(6), {**masto_status(7), "in_reply_to_id": "2", "in_reply_to_account_id": "7"}]
 
     def tag(url, kw):
         if "refuses.example" in url:
@@ -204,7 +251,7 @@ def test_x_budget_and_parse(fake_http):
     p = posts[0]
     assert p.url == "https://x.com/i/web/status/111"
     assert p.account.has_avatar is False and p.account.following == 800
-    assert seen_params[0]["query"] == "(immigration) -is:retweet lang:en"
+    assert seen_params[0]["query"] == "(immigration) -is:retweet is:reply lang:en"
     assert seen_params[0]["max_results"] == 15
     assert len(seen_params) == 2  # second query asks for the remaining 14; then budget < 10 stops
 
@@ -215,7 +262,7 @@ def test_link_detection(fake_http):
     assert _has_web_link('<p>Read <a href="https://news.example/x" rel="nofollow">news.example/x</a></p>')
     assert not _has_web_link('<p><a href="https://a.social/tags/vote" class="mention hashtag">#vote</a> '
                              '<span class="h-card"><a href="https://a.social/@u" class="u-url mention">@u</a></span></p>')
-    post = bsky_post(7)
+    post = bsky_post(7, reply=True)
     post["record"]["embed"] = {"$type": "app.bsky.embed.external", "external": {"uri": "https://n.example", "title": "Big story"}}
     http = fake_http({"searchPosts": {"posts": [post]}, "getProfiles": {"profiles": []}})
     posts, _ = BlueskySource(http, {"queries_per_category": 1}, {}).collect(plan(), Deadline(60))

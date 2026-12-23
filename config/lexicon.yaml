@@ -193,6 +193,26 @@ leans:
       - anti-china forces
       - color revolution
 
+# A comment with none of the phrases above still takes a side when it attacks one: when one
+# of these words is said about figures of one side and nobody from the other is named.
+# This only sets the label shown; it plays no part in what is flagged.
+attacks:
+  words: [corrupt, corruption, crook, crooks, crooked, criminal, criminals, traitor, traitors, treason, treasonous,
+          liar, liars, lies, lying, lied, felon, felons, rapist, rapists, predator, pedophile, pedophiles, pedo, pedos,
+          thief, thieves, grifter, grifters, grift, con man, conman, buffoon, buffoons, clown, clowns, moron, morons,
+          idiot, idiots, lunatic, lunatics, psycho, psychopath, sociopath, dictator, tyrant, evil, scum, disgrace,
+          disgraceful, disgusting, pathetic, coward, cowards, shameful, incompetent, incompetence, senile, demented,
+          deranged, crime family, mobster, fraudster, hypocrite, hypocrites, worst president, destroy our democracy,
+          destroying our democracy, destroy our country, destroying our country, destroying this country,
+          ruining our country, belongs in prison, belongs in jail]
+  # Attacking these is left-leaning framing...
+  left: [Trump, Trumps, Vance, MAGA, Republican, Republicans, GOP, Rubio, Hegseth, Musk, Melania, Noem, Bondi,
+         Kash Patel, Stephen Miller, RFK, Mike Johnson, McConnell, DeSantis, Fox News]
+  # ...and attacking these is right-leaning framing.
+  # (Left out: Schumer, Jeffries, Sanders and "liberals", whom the left attacks at least as often.)
+  right: [Biden, Bidens, Obama, Kamala, Hillary, Clinton, Clintons, Pelosi, Newsom, AOC, Democrat, Democrats, Dem, Dems,
+          Antifa, Walz, Mamdani, Ilhan Omar, Schiff, Fauci]
+
 # Persuasion tactics. Each has regular expressions (case-insensitive) and a short
 # explanation of the likely motive, which is shown on the site.
 tactics:
@@ -287,4 +307,8 @@ tactics:
       - "\\b(dm|message|text|contact) me\\b"
       - "\\b(join|add|message|text|contact) (me|us|my|our)( [a-z]+)? (on )?(telegram|whatsapp|signal)\\b"
       - "\\b(telegram|whatsapp)\\s*[:@]\\s*\\S+"
-      - "\\b(airdrop|giveaway|investment coach|passive income|forex signals|crypto signals|guaranteed returns)\\b"
+      # "airdrop" alone may be aid over Gaza.
+      - "\\b(crypto|token|eth|btc|sol|nft|free|live)\\s+(airdrop|bonus|reward)s?\\b"
+      - "\\bwallet (snapshot|qualifies)\\b|\\b(scan|connect|verify) (your )?wallet\\b|\\breward pool\\b"
+      - "\\bon-chain activity\\b|\\bclaim your (airdrop|allocation|reward|bonus|tokens?)\\b"
+      - "\\b(giveaway|investment coach|passive income|forex signals|crypto signals|guaranteed returns)\\b"

@@ -32,10 +32,13 @@ sources:
     # repository secrets BSKY_HANDLE and BSKY_APP_PASSWORD (a free app password
     # from Bluesky Settings → Privacy and security → App passwords).
     enabled: true
-    queries_per_category: 3
+    queries_per_category: 3     # each is run twice: most popular posts, and newest
     results_per_query: 100
     pages_per_query: 2          # only used when logged in
-    max_profiles: 2500          # author profiles looked up per run
+    threads: 400                # political posts whose whole comment section is read
+    min_replies: 5              # ...if they have at least this many replies
+    thread_age_hours: 24        # ...and were posted at most this long before the last update
+    max_profiles: 8000          # author profiles looked up per run
 
   mastodon:
     # No credentials needed. Servers that refuse anonymous reads are skipped.
@@ -45,8 +48,8 @@ sources:
                 social.vivaldi.net, mindly.social, mstdn.social, masto.ai, mstdn.party]
     hashtags_per_category: 4
     pages_per_hashtag: 2        # 40 posts per page
-    trending_threads: 60        # trending political posts whose replies are read (max 60 replies each)
     public_samples: 10          # samples of 40 posts per server from its public timeline
+    threads: 150                # political posts whose replies are read (max 60 replies each)
 
   nostr:
     # An open network of relays: no accounts, no company, no keys. Many bots, and a crowd
@@ -87,17 +90,18 @@ sources:
 
   bluesky_live:
     # Bluesky's public live stream of every new post (Jetstream). No credentials needed.
-    # Each run replays short slices spread across the time since the previous run (24 x 3
-    # minutes takes about 2-3 minutes). More slices find more copied messages and phrases.
-    # and keeps English posts that match a topic (see political_anchors in topics.yaml).
+    # Each run replays short slices spread across the time since the previous run and keeps
+    # the English replies that match a topic or sit under a post that does. More slices find
+    # more comments, copied messages and phrases, and take longer.
     enabled: true
     hosts: [jetstream2.us-east.bsky.network, jetstream1.us-east.bsky.network,
             jetstream1.us-west.bsky.network, jetstream2.us-west.bsky.network]
-    slices: 24
+    slices: 40
     slice_minutes: 3
     max_seconds_per_slice: 90   # stop reading a slice after this long, whatever is left
-    max_posts: 8000             # topic posts kept per run
-    max_profiles: 5000          # author profiles looked up per run (public, no login)
+    max_thread_lookups: 15000   # posts being replied to that are looked up, busiest first
+    max_posts: 20000            # political replies kept per run
+    max_profiles: 12000         # author profiles looked up per run (public, no login)
 
   lemmy:
     # Lemmy: Reddit-like communities with real comment threads. No credentials needed.
@@ -143,8 +147,10 @@ scoring:
     declared_bot: 40            # account marks itself as automated
     coordinated: 35             # same message from >= coordination_min_accounts accounts
     coordinated_large: 40       # same message from >= 10 accounts
-    copy_paste: 20              # same account repeats near-identical text 3+ times
-    burst: 15                   # 8+ posts within 6 hours in our sample
+    copy_paste: 20              # same account pastes near-identical text: 3 to 5 comments
+    copy_paste_many: 35         # ...6 to 9 comments
+    copy_paste_flood: 50        # ...10 or more, which is enough to be flagged by itself
+    burst: 15                   # 12+ comments within 6 hours in our sample
     hashtag_stuffing: 5         # 5 or more hashtags
     tactic: 5                   # per tactic matched (max 2)
     negative_karma: 5           # Reddit only

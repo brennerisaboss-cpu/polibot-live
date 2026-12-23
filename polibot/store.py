@@ -33,7 +33,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Iterable
 
-from .models import Post, iso, parse_time
+from .models import Post, is_comment, iso, parse_time
 from .text import clean_display, fingerprint, mask_mentions, shingles
 
 BASELINE_KEEP_DAYS = 8
@@ -190,6 +190,20 @@ class Store:
         _write_json(self.dir / "phrase_log.json", self.phrase_log)
         _write_json(self.dir / "topics.json", self.topics)
         _write_json(self.dir / "llm.json", self.llm)
+
+    def keep_only_comments(self) -> int:
+        """Early versions also counted standalone posts. Their counts can't be separated
+        from the comments', so on the first run after the change everything but the flagged
+        comments starts again. Returns how many flagged posts were removed."""
+        if self.history.get("counts") == "comments":
+            return 0
+        before = len(self.flagged)
+        self.flagged = {k: r for k, r in self.flagged.items() if is_comment(r.get("context", ""))}
+        for data in (self.seen, self.texts, self.campaigns, self.baseline, self.signals, self.phrase_log):
+            data.clear()
+        self.history["days"] = {}
+        self.history["counts"] = "comments"
+        return before - len(self.flagged)
 
     # ---------- updates ----------
     def is_seen(self, key: str) -> bool:

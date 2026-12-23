@@ -111,18 +111,19 @@ _WORD_RE = re.compile(r"[^\W\d_](?:[^\W\d_]|['’])*")
 def looks_english(text: str) -> bool:
     """False for text that clearly isn't English: mostly another alphabet, or among 8 or more
     words, under 1 in 10 is a common English word (English prose runs at 30-50%) or
-    another language's common words are more frequent. Short posts and hashtag strings are
-    given the benefit of the doubt."""
+    another language's common words are more frequent. Shorter posts and hashtag strings are
+    given the benefit of the doubt unless they hold two such words and fewer English ones."""
     # NFKC turns fancy "bold" letters into plain ones.
     plain = unicodedata.normalize("NFKC", URL_RE.sub(" ", HASHTAG_RE.sub(" ", text or "")))
     letters = [c for c in plain if c.isalpha()]
     if sum(1 for c in letters if c > "\u024f") > len(letters) / 2:
         return False
     words = [w.lower() for w in _WORD_RE.findall(plain)]
-    if len(words) < 8:
-        return True
     english = sum(1 for w in words if w in _ENGLISH_COMMON)
-    return english / len(words) >= 0.10 and english >= sum(1 for w in words if w in _FOREIGN_COMMON)
+    foreign = sum(1 for w in words if w in _FOREIGN_COMMON)
+    if len(words) < 8:
+        return foreign < 2 or english >= foreign
+    return english / len(words) >= 0.10 and english >= foreign
 
 
 def opinion_cues(text: str) -> list[str]:

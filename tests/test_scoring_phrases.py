@@ -247,14 +247,38 @@ def test_boilerplate_feed_is_not_a_repeated_message(cfg):
 
 def test_burst_uses_the_busiest_six_hours(cfg):
     a = make_account("b")
-    # 8 posts in 70 minutes, plus one 11 hours earlier (runs can look back 12 hours).
-    posts = [make_post(i, f"opinion number {i}", a, minutes_ago=10 * i) for i in range(8)]
+    # 12 posts in 110 minutes, plus one 11 hours earlier (runs can look back 12 hours).
+    posts = [make_post(i, f"opinion number {i}", a, minutes_ago=10 * i) for i in range(12)]
     posts.append(make_post("old", "earlier opinion", a, minutes_ago=11 * 60))
     scorer(cfg).score_all(posts, NOW)
-    assert any(r["code"] == "burst" and "8 posts" in r["label"] for r in posts[0].reasons)
-    slow = [make_post(i, f"opinion number {i}", make_account("s"), minutes_ago=80 * i) for i in range(8)]
+    assert any(r["code"] == "burst" and "12 posts" in r["label"] for r in posts[0].reasons)
+    slow = [make_post(i, f"opinion number {i}", make_account("s"), minutes_ago=60 * i) for i in range(12)]
     scorer(cfg).score_all(slow, NOW)
     assert not any(r["code"] == "burst" for r in slow[0].reasons)
+
+
+def test_pasting_one_comment_many_times_weighs_more(cfg):
+    text = "He is corrupt and has no compassion, aren't we all tired of the lies by now"
+
+    def points(times):
+        posts = [make_post(i, text, make_account("p"), minutes_ago=10 * i) for i in range(times)]
+        scorer(cfg).score_all(posts, NOW)
+        return {r["code"]: r["points"] for r in posts[0].reasons}
+
+    assert points(2) == {} and points(5) == {"copy_paste": 20} and points(6) == {"copy_paste_many": 35}
+    # Ten times or more is reply spam, whoever does it.
+    fan = make_account("fan")
+    fan.followers = 40000
+    flood = [make_post(i, text, fan, minutes_ago=5 * i) for i in range(12)]
+    scorer(cfg).score_all(flood, NOW)
+    assert flood[0].score == 50 and not flood[0].set_aside                  # 50, +15 burst, -15 established
+    # Two texts pasted five times each count together.
+    two = [make_post((n, i), t, make_account("two"), minutes_ago=9 * i)
+           for n, t in enumerate((text, "The new Congress must stop the looting and serve the people for once"))
+           for i in range(5)]
+    scorer(cfg).score_all(two, NOW)
+    reason = next(r for r in two[0].reasons if r["code"] == "copy_paste_flood")
+    assert reason["label"] == "This account posted near-identical text 5 times (10 pasted comments in all)"
 
 
 def test_established_audience_lowers_the_score(cfg):

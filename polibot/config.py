@@ -15,7 +15,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG_DIR = ROOT / "config"
 # Raise this when code changes what gets flagged, so stored flags are re-checked once.
-RULES_VERSION = 4
+RULES_VERSION = 5
 
 
 @dataclass
@@ -46,6 +46,8 @@ class Lexicon:
     leans: dict[str, list[str]]
     lean_labels: dict[str, str]
     tactics: dict[str, Tactic]
+    # "words" (what is said) and, per lean, the figures it is said about.
+    attacks: dict[str, list[str]] = field(default_factory=dict)
 
 
 @dataclass
@@ -151,7 +153,8 @@ def load_config(config_dir: str | os.PathLike | None = None) -> Config:
     return Config(
         settings=settings,
         categories=categories,
-        lexicon=Lexicon(leans=leans, lean_labels=lean_labels, tactics=tactics),
+        lexicon=Lexicon(leans=leans, lean_labels=lean_labels, tactics=tactics,
+                        attacks={k: [t.lower() for t in _str_list(v)] for k, v in (lex.get("attacks") or {}).items()}),
         feeds=feeds,
         config_dir=base,
         anchors=_str_list(topics.get("political_anchors")),

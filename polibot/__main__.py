@@ -99,11 +99,13 @@ def _cmd_check(args: argparse.Namespace) -> int:
         plan.since = now - timedelta(hours=2)
     env = dict(os.environ)
     small = {
-        "bluesky": {"queries_per_category": 1, "results_per_query": 10, "pages_per_query": 1, "max_profiles": 25},
-        "mastodon": {"hashtags_per_category": 1, "pages_per_hashtag": 1, "trending_threads": 3, "public_samples": 1},
+        "bluesky": {"queries_per_category": 1, "results_per_query": 10, "pages_per_query": 1, "threads": 5,
+                    "max_profiles": 25},
+        "mastodon": {"hashtags_per_category": 1, "pages_per_hashtag": 1, "threads": 3, "public_samples": 1},
         "nostr": {"slices": 2, "tag_pages": 1, "notes_per_request": 100, "max_profiles": 40},
         "hackernews": {"max_pages": 1, "max_profiles": 20},
-        "bluesky_live": {"slices": 1, "slice_minutes": 2, "max_seconds_per_slice": 45, "max_profiles": 100},
+        "bluesky_live": {"slices": 1, "slice_minutes": 2, "max_seconds_per_slice": 45, "max_thread_lookups": 250,
+                         "max_profiles": 100},
         "lemmy": {"pages_per_community": 1, "comments_per_page": 20, "network_pages": 4, "max_profiles": 10},
         "reddit": {"max_subreddits_per_run": 1, "comments_per_subreddit": 10, "max_profiles": 20},
         "youtube": {"categories_per_run": 1, "videos_per_category": 1, "comments_per_video": 10},

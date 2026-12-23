@@ -71,7 +71,8 @@ class FakeRelaySocket:
         hits = [e for e in self.server.relays[self.host] if e["kind"] in q["kinds"]
                 and e["created_at"] >= q.get("since", 0) and e["created_at"] <= q.get("until", T + 9999)
                 and ("authors" not in q or e["pubkey"] in q["authors"])
-                and ("#t" not in q or any(t[0] == "t" and t[1] in q["#t"] for t in e["tags"]))]
+                and ("#t" not in q or any(t[0] == "t" and t[1] in q["#t"] for t in e["tags"]))
+                and ("#e" not in q or any(t[0] == "e" and t[1] in q["#e"] for t in e["tags"]))]
         hits = sorted(hits, key=lambda e: -e["created_at"])[: q.get("limit", 500)]
         self.queue = [["NOTICE", "hello"], *(["EVENT", sub, e] for e in hits), ["EOSE", sub]]
 
@@ -94,28 +95,37 @@ def test_nostr_links_follow_the_standard():
     assert note_link("ab" * 32, "nos.lol").startswith("https://njump.me/nevent1")
 
 
-def test_nostr_reads_tags_and_samples_and_skips_the_rest():
+def test_nostr_reads_comments_on_political_notes_and_skips_the_rest():
     profile = note(90, json.dumps({"name": "Bot Bob", "picture": "", "about": "hi", "bot": True}), kind=0)
     old_profile = note(91, json.dumps({"name": "Older", "picture": "https://x/y.png"}), minutes_ago=900, kind=0)
+    on = [("e", "f" * 64, "", "root")]
+    raid = f"{10:064x}"
     events = [
-        note(1, "ICE raids again https://img.example/a.jpg", tags=[("t", "immigration")]),
-        note(2, "The Supreme Court ruled on it, see https://n.example/story", 200, author="b", tags=[("e", "ff")]),
-        note(3, "gm everyone, coffee time"),
-        note(4, "Deportation numbers", tags=[("proxy", "https://m.example/1", "activitypub")]),   # Mastodon copy
-        note(5, "Deportation story from a feed", author="c", tags=[("proxy", "https://f.example", "rss")]),
-        note(6, "ICE picture", tags=[("content-warning", "nsfw")]),
-        note(7, '{"ICE": "Supreme Court"}'),
-        note(8, "ICE too old", 60 * 9),
-        note(9, "ICE from the future", -60),
+        note(10, "ICE raids in Ohio", 100, author="d", tags=[("t", "immigration")]),              # starts a thread
+        note(1, "ICE raids again https://img.example/a.jpg", tags=on),
+        note(2, "The Supreme Court ruled on it, see https://n.example/story", 200, author="b", tags=on),
+        note(3, "gm everyone, coffee time", tags=on),
+        note(4, "Deportation numbers", tags=[*on, ("proxy", "https://m.example/1", "activitypub")]),   # Mastodon copy
+        note(5, "Deportation story from a feed", author="c", tags=[*on, ("proxy", "https://f.example", "rss")]),
+        note(6, "ICE picture", tags=[*on, ("content-warning", "nsfw")]),
+        note(7, '{"ICE": "Supreme Court"}', tags=on),
+        note(8, "ICE too old", 60 * 9, tags=on),
+        note(9, "ICE from the future", -60, tags=on),
+        note(11, "Shameful, all of it", 90, author="b", tags=[("e", raid, "", "root"), ("p", "d" * 64)]),
+        note(12, "More on this", 95, author="d", tags=[("e", raid, "", "root")]),            # their own thread
+        note(13, "ICE raids, see also", 95, author="b", tags=[("e", raid, "", "mention")]),  # only mentions it
         profile, old_profile,
     ]
-    relay = FakeRelay({"one.example": events, "two.example": events[:1]})
+    relay = FakeRelay({"one.example": events, "two.example": events[:2]})
     posts, status = nostr(relay).collect(plan(), Deadline(60))
     by_text = {p.text: p for p in posts}
     assert status.status == "ok", status.errors
-    assert len(posts) == 3                                   # the copy on the second relay is the same note
+    assert len(posts) == 4                                   # the copy on the second relay is the same note
+    shame = by_text["Shameful, all of it"]
+    assert shame.categories == ["immigration"] and shame.context == "Reply to: ICE raids in Ohio"
+    assert shame.thread == raid
     raids = by_text["ICE raids again"]                       # picture address dropped
-    assert raids.categories == ["immigration"] and not raids.has_link and raids.context == "post"
+    assert raids.categories == ["immigration"] and not raids.has_link and raids.context == "reply"
     court = next(p for p in posts if p.text.startswith("The Supreme"))
     assert court.has_link and court.context == "reply" and court.categories == ["courts-justice"]
     assert by_text["Deportation story from a feed"].account.declared_bot is True
@@ -130,13 +140,13 @@ def test_nostr_reads_tags_and_samples_and_skips_the_rest():
 
 
 def test_nostr_pages_back_through_busy_hashtags():
-    events = [note(i, f"ICE story number {i}", i, tags=[("t", "border")]) for i in range(1, 121)]
+    events = [note(i, f"ICE story number {i}", i, tags=[("t", "border"), ("e", "f" * 64)]) for i in range(1, 121)]
     posts, _ = nostr(FakeRelay({"one.example": events}), slices=1).collect(plan(), Deadline(60))
     assert len(posts) == 120
 
 
 def test_nostr_relays_failing():
-    events = [note(1, "ICE raids again", tags=[("t", "border")])]
+    events = [note(1, "ICE raids again", tags=[("t", "border"), ("e", "f" * 64)])]
     down = FakeRelay({"one.example": events, "two.example": events}, broken=["two.example"])
     posts, status = nostr(down).collect(plan(), Deadline(60))
     assert len(posts) == 1 and status.status == "ok" and "1 of 2 relays" in status.message
@@ -202,19 +212,37 @@ def test_hackernews(fake_http):
     assert posts == [] and status.status == "error"
 
 
+def test_scams_under_political_posts_are_dropped():
+    f = topic_filter()
+    for scam in ("🎁 Exclusive ETH Giveaway: Check if your wallet qualifies for the latest reward pool. Scan wallet",
+                 "🚨 Wallet Snapshot Ready: Verify your on-chain activity to claim your allocation.",
+                 "🔥 ETH Reward Alert: see if you are eligible", "Check my profile for more"):
+        assert f.reply_categories(scam, ["elections"]) == [], scam
+    for fine in ("They should airdrop food instead", "Crypto is how they launder it", "Lock him up"):
+        assert f.reply_categories(fine, ["elections"])[0] == "elections", fine
+
+
 # ---------------- Mastodon beyond hashtags ----------------
-def test_mastodon_reads_replies_and_public_timelines(fake_http):
+def test_mastodon_opens_the_comment_sections_of_political_posts(fake_http):
     def status_(n, text, minutes_ago=10, **kw):
         return {**masto_status(n, minutes_ago), "content": f"<p>{text}</p>", **kw}
 
     trending = [status_(1, "ICE raids in Ohio", 60 * 20, replies_count=2),
                 status_(2, "Cute cat", replies_count=50),
                 status_(3, "Supreme Court news", replies_count=0)]
+    sampled = status_(6, "Border bill and ICE", replies_count=1)
+    tagged = status_(8, "Deportation flights", replies_count=1)
+    more = status_(9, "and another thing", in_reply_to_id="1", in_reply_to_account_id="1")
+    more["account"]["id"] = "1"                                            # the thread's author, continuing it
+    answers = {
+        trending[0]["id"]: [status_(4, "Agreed, shameful", in_reply_to_id="1"), more,
+                            status_(5, "old reply", 60 * 9, in_reply_to_id="1")],
+        sampled["id"]: [status_(10, "Finally", in_reply_to_id="6")],
+        tagged["id"]: [status_(11, "Who pays for it", in_reply_to_id="8")],
+    }
 
     def context(url, kw):
-        assert url.endswith(f"/statuses/{trending[0]['id']}/context")      # only political posts with replies
-        return {"ancestors": [], "descendants": [status_(4, "Agreed, shameful", in_reply_to_id="1"),
-                                                 status_(5, "old reply", 60 * 9, in_reply_to_id="1")]}
+        return {"ancestors": [], "descendants": answers[url.split("/")[-2]]}      # only political posts with replies
 
     asked = []
 
@@ -222,19 +250,19 @@ def test_mastodon_reads_replies_and_public_timelines(fake_http):
         if "closed.example" in url:
             raise HttpError("HTTP 422", 422, url)
         asked.append(kw["params"]["max_id"])
-        return [status_(6, "Border bill and ICE"), status_(7, "lunch"), status_(4, "Agreed, shameful")]
+        return [sampled, status_(7, "lunch", replies_count=9), status_(4, "Agreed, shameful")]
 
-    http = fake_http({"/timelines/tag/": [], "/trends/statuses": trending, "/context": context,
+    http = fake_http({"/timelines/tag/": [tagged], "/trends/statuses": trending, "/context": context,
                       "/timelines/public": public})
     src = MastodonSource(http, {"instances": ["open.example", "closed.example"], "public_samples": 3}, {},
                          topic_filter=topic_filter())
     posts, status = src.collect(plan(), Deadline(60))
     assert status.status == "ok", status.errors
     by_text = {p.text: p for p in posts}
-    assert set(by_text) == {"Agreed, shameful", "Border bill and ICE"}
+    assert set(by_text) == {"Agreed, shameful", "Finally", "Who pays for it"}
     assert by_text["Agreed, shameful"].categories == ["immigration"]
     assert by_text["Agreed, shameful"].context == "Reply to: ICE raids in Ohio"
-    assert "1 replies to trending political posts, 1 from public timelines" in status.message
+    assert "Opened 3 political threads and read 3 comments in them" in status.message
     # Three samples, two hours apart, asked for by the time held in the status id.
     assert [int(i) >> 16 for i in asked] == [(T - h * 3600) * 1000 for h in (0, 2, 4)]
 

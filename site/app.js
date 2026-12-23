@@ -293,9 +293,15 @@
       h("div", { class: "tiles" },
         tile("Flagged comments, past 7 days", fmt(t.flagged_7d), "from " + fmt(t.accounts_7d) + " bot-like accounts"),
         tile("Copied messages, past 7 days", fmt(t.campaigns_7d), "each posted by " + minAccounts() + "+ accounts"),
-        tile("Political posts read, past 2 days", fmt(t.collected_2d), "across all platforms"),
+        tile("Political comments read, past 2 days", fmt(t.collected_2d), "across all platforms"),
         tile("Sources working", String((idx.sources || []).filter(function (x) { return x.status === "ok" || x.status === "partial"; }).length),
           "of " + (idx.sources || []).length + ", details at the bottom")),
+      idx.comments && idx.comments.length ? h("div", { class: "section" },
+        h("div", { class: "section-head" }, h("h2", { text: "Newest flagged comments" }), h("p", { text: "One per account. Open a topic below to see them all." })),
+        h("div", { class: "card" }, idx.comments.map(function (c) { return commentRow(c, true); }))) : null,
+      h("div", { class: "section" },
+        h("div", { class: "section-head" }, h("h2", { text: "Topics" }), h("p", { text: "Sorted by flagged comments in the past 2 days." })),
+        h("div", { class: "topic-grid" }, cats.map(topicCard))),
       h("div", { class: "section card pad" },
         h("div", { class: "section-head" }, h("div", null, h("h2", { text: "Phrases being pushed now" }), h("p", { text: PHRASE_NOTE })),
           h("a", { href: "#/phrases", text: "All phrases" })),
@@ -305,9 +311,6 @@
         h("div", { class: "section-head" }, h("h2", { text: "Lean of flagged comments, past 7 days" }),
           h("p", { text: "Based on the framing words used, not on who wrote them." })),
         segBar(t.lean_7d || {}, { tall: true }), h("div", { style: "margin-top:10px" }, leanLegend())),
-      h("div", { class: "section" },
-        h("div", { class: "section-head" }, h("h2", { text: "Topics" }), h("p", { text: "Sorted by flagged comments in the past 2 days." })),
-        h("div", { class: "topic-grid" }, cats.map(topicCard))),
       idx.daily && idx.daily.length ? h("div", { class: "section" }, chartWithTable(idx.daily, "Flagged comments per day, all topics", "Each comment counted once, by the day it was posted.")) : null,
       statusSection(idx));
     return frag;
@@ -343,9 +346,9 @@
         (idx.sources || []).map(function (src) {
           return h("div", { class: "card status-item" },
             h("div", { class: "st" }, h("span", { class: "st-icon", "aria-hidden": "true", text: icons[src.status] || "?" }), (src.label || platformName(src.platform)) + " — " + (words[src.status] || src.status)),
-            h("div", { class: "msg", text: (src.posts ? fmt(src.posts) + " posts last run. " : "") + (src.message || "") }));
+            h("div", { class: "msg", text: (src.posts ? fmt(src.posts) + " comments last run. " : "") + (src.message || "") }));
         })),
-      lastRun && lastRun.set_aside ? h("p", { class: "small muted", style: "margin-top:10px", text: "Last update: " + fmt(lastRun.collected) + " political posts read, " + fmt(lastRun.flagged) + " flagged, " + fmt(lastRun.set_aside) + " bot-like posts set aside as news relays (see How it works)." }) : null,
+      lastRun && lastRun.set_aside ? h("p", { class: "small muted", style: "margin-top:10px", text: "Last update: " + fmt(lastRun.collected) + " political comments read, " + fmt(lastRun.flagged) + " flagged, " + fmt(lastRun.set_aside) + " bot-like comments set aside as news relays (see How it works)." }) : null,
       h("p", { class: "small muted", style: "margin-top:10px", text: "News feeds used to detect trending topics: " + feeds.map(function (f) { return f.name + (f.ok ? "" : " (failed)"); }).join(", ") }));
   }
 
@@ -354,7 +357,7 @@
     if (!data) { data = await getJSON("categories/" + encodeURIComponent(slug) + ".json"); state.cats[slug] = data; }
     var st = data.stats || {};
     var filters = { lean: "", platform: "", minScore: 0, q: "", phrase: "" };
-    var shown = 40;
+    var FIRST = 10, shown = FIRST;    // the rest of the page comes after the comments
 
     var commentsBox = h("div", { class: "card" });
     var filterChip = h("span");
@@ -363,7 +366,7 @@
       filterChip.textContent = "";
       if (filters.phrase) {
         filterChip.appendChild(h("span", { class: "active-filter" }, "Containing “" + filters.phrase + "”",
-          h("button", { type: "button", "aria-label": "Clear phrase filter", text: "×", onclick: function () { filters.phrase = ""; shown = 40; renderComments(); } })));
+          h("button", { type: "button", "aria-label": "Clear phrase filter", text: "×", onclick: function () { filters.phrase = ""; shown = FIRST; renderComments(); } })));
       }
       var re = filters.phrase ? phraseRegex(filters.phrase) : null;
       var q = norm(filters.q.trim());
@@ -387,18 +390,18 @@
       return (data.comments || []).filter(function (c) { return re.test(norm(c.text)); }).length;
     }
     function setPhrase(p) {
-      filters.phrase = p; shown = 40; renderComments();
+      filters.phrase = p; shown = FIRST; renderComments();
       document.getElementById("comments").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     var platforms = Object.keys(data.platforms_7d || {});
     var filterRow = h("div", { class: "filters" },
-      h("input", { type: "search", placeholder: "Search comment text", "aria-label": "Search comment text", oninput: function (e) { filters.q = e.target.value; shown = 40; renderComments(); } }),
-      h("select", { "aria-label": "Lean", onchange: function (e) { filters.lean = e.target.value; shown = 40; renderComments(); } },
+      h("input", { type: "search", placeholder: "Search comment text", "aria-label": "Search comment text", oninput: function (e) { filters.q = e.target.value; shown = FIRST; renderComments(); } }),
+      h("select", { "aria-label": "Lean", onchange: function (e) { filters.lean = e.target.value; shown = FIRST; renderComments(); } },
         h("option", { value: "", text: "All leans" }), LEANS.map(function (l) { return h("option", { value: l, text: LEAN_LABEL[l] }); })),
-      h("select", { "aria-label": "Platform", onchange: function (e) { filters.platform = e.target.value; shown = 40; renderComments(); } },
+      h("select", { "aria-label": "Platform", onchange: function (e) { filters.platform = e.target.value; shown = FIRST; renderComments(); } },
         h("option", { value: "", text: "All platforms" }), platforms.map(function (p) { return h("option", { value: p, text: platformName(p) }); })),
-      h("select", { "aria-label": "Minimum score", onchange: function (e) { filters.minScore = Number(e.target.value); shown = 40; renderComments(); } },
+      h("select", { "aria-label": "Minimum score", onchange: function (e) { filters.minScore = Number(e.target.value); shown = FIRST; renderComments(); } },
         h("option", { value: "0", text: "All flagged" }), h("option", { value: String(state.index.settings.high_threshold || 70), text: "Highly bot-like only" })),
       filterChip);
 
@@ -412,6 +415,10 @@
         tile("Flagged comments, past 7 days", fmt(st.flagged_7d), fmt(st.high_7d) + " highly bot-like"),
         tile("Bot-like accounts, past 7 days", fmt(st.accounts_7d), "distinct accounts"),
         tile("Copied messages, past 7 days", fmt(st.campaigns_7d), "each posted by " + minAccounts() + "+ accounts")),
+      h("div", { class: "section", id: "comments" },
+        h("div", { class: "section-head" }, h("h2", { text: "Flagged comments" }),
+          h("p", { text: "Newest first. Open “Why flagged” to see each signal. Click a phrase below to filter." })),
+        filterRow, commentsBox),
       narrativesSection(data, setPhrase),
       phrasesSection(data, setPhrase, countPhrase),
       campaignsSection(data.campaigns || [], "Copied messages", false),
@@ -422,11 +429,7 @@
           h("p", { class: "small muted", style: "margin:4px 0 12px", text: "Share of flagged comments by framing." }),
           segBar(data.lean_7d || {}, { tall: true }), h("div", { style: "margin:10px 0 18px" }, leanLegend()),
           tacticsBlock(data.tactics_7d || [], st.flagged_7d || 0))),
-      newsSection(data),
-      h("div", { class: "section", id: "comments" },
-        h("div", { class: "section-head" }, h("h2", { text: "Flagged comments" }),
-          h("p", { text: "Newest first. Open “Why flagged” to see each signal. Click a phrase above to filter." })),
-        filterRow, commentsBox));
+      newsSection(data));
     renderComments();
     return page;
   }
@@ -545,9 +548,9 @@
     var heads = data.headlines || [];
     var terms = data.trending_terms || [];
     if (!heads.length && !terms.length) return null;
-    return h("div", { class: "section card pad" },
-      h("div", { class: "section-head" }, h("h2", { text: "In the news" }),
-        h("p", { text: "What outlets across the spectrum are reporting. Trending terms are added to the searches automatically." })),
+    return h("details", { class: "section card pad" },
+      h("summary", null, h("strong", { text: "Background: today's news headlines" }), h("span", { class: "muted small", text: "  ·  from news outlets, not flagged comments" })),
+      h("p", { class: "small muted", style: "margin:10px 0", text: "What outlets across the spectrum are reporting. The site uses these to know which subjects to look for in comment sections." }),
       terms.length ? h("div", { class: "terms" }, terms.map(function (t) { return h("span", { class: "chip", title: t.outlets + " outlets", text: t.term }); })) : null,
       h("ul", { class: "headlines" }, heads.map(function (x) {
         return h("li", null, x.link ? h("a", { href: x.link, target: "_blank", rel: "noopener noreferrer", text: x.title }) : h("span", { text: x.title }),
@@ -555,7 +558,16 @@
       })));
   }
 
-  function commentRow(c) {
+  // What the comment was written under: a post, or a forum thread, story or video.
+  function contextLine(c) {
+    var ctx = c.context || "";
+    if (!ctx || ctx === "post" || ctx === "Demo data") return null;
+    if (ctx === "reply") return h("div", { class: "ctx", text: "In reply to a post" });
+    var post = ctx.indexOf("Reply to: ") === 0;
+    return h("div", { class: "ctx" }, post ? "In reply to: " : "Comment on: ", h("q", { text: post ? ctx.slice(10) : ctx }));
+  }
+
+  function commentRow(c, showTopics) {
     var high = c.score >= (state.index.settings.high_threshold || 70);
     var lean = c.llm_lean || c.lean;
     var a = c.account || {};
@@ -571,6 +583,7 @@
         h("span", { text: "·" }), h("time", { datetime: c.created_at, title: c.created_at, text: ago(c.created_at) }),
         h("span", { text: "·" }), h("span", { text: "Account " + (a.ref || "?").slice(0, 6) }),
         c.url ? [h("span", { text: "·" }), h("a", { href: c.url, target: "_blank", rel: "noopener noreferrer nofollow", text: "View original" })] : null),
+      contextLine(c),
       h("p", { class: "text", text: c.text }),
       h("div", { class: "tags" },
         leanChip(lean, !!c.llm_lean, c.lean_terms && c.lean_terms.length ? "Matched: " + c.lean_terms.join(", ") : LEAN_LONG[lean]),
@@ -579,7 +592,7 @@
         (c.tactics || []).map(function (t) { return h("span", { class: "chip tactic", title: (state.index.tactics[t] || {}).motive || "", text: tacticLabel(t) }); })),
       h("details", null, h("summary", { text: "Why flagged" + (facts.length ? " · " + facts.join(", ") : "") }),
         h("ul", null, (c.reasons || []).map(function (r) { return h("li", null, r.label + " ", h("span", { class: "muted", text: "(" + (r.points > 0 ? "+" : "−") + Math.abs(r.points) + ")" })); }))),
-      c.context && c.context !== "post" && c.context !== "reply" ? h("div", { class: "ctx", text: c.context }) : null);
+      showTopics && c.categories && c.categories.length ? h("div", { class: "small muted", style: "margin-top:6px" }, "Topics: ", topicLinks(c.categories)) : null);
   }
 
   async function viewPhrases() {
@@ -614,8 +627,10 @@
       ["Account says it is automated", "declared_bot"],
       ["Same message from " + set.coordination_min_accounts + " to 9 accounts on one platform", "coordinated"],
       ["Same message from 10+ accounts on one platform", "coordinated_large"],
-      ["Same account repeats near-identical text 3+ times", "copy_paste"],
-      ["8+ posts from one account within 6 hours in our sample", "burst"],
+      ["Same account pastes near-identical text: 3 to 5 comments", "copy_paste"],
+      ["Same account pastes near-identical text: 6 to 9 comments", "copy_paste_many"],
+      ["Same account pastes near-identical text: 10 or more comments", "copy_paste_flood"],
+      ["12+ comments from one account within 6 hours in our sample", "burst"],
       ["5 or more hashtags in one post", "hashtag_stuffing"],
       ["Each known persuasion tactic, up to 2", "tactic"],
       ["Negative comment karma (Reddit)", "negative_karma"],
@@ -627,18 +642,19 @@
       h("h2", { text: "1. Find what's in the news" }),
       h("p", { text: "It reads political news feeds from outlets across the spectrum and picks out terms that at least two different outlets are using. Those terms are added to each topic's searches, so the site follows the news without anyone updating it." }),
       h("h2", { text: "2. Collect comments" }),
-      h("p", { text: "It reads public posts and replies from Bluesky (its search and its public live stream of every new post), Mastodon (topic hashtags, public timelines and the replies under trending political posts), Nostr (an open network with no owner), Lemmy (a network of forums) and Hacker News. Reddit, YouTube and X are added when the site owner has API keys for them. Everything is read through interfaces the networks offer for this. It keeps only English posts that are clearly about a topic: a topic word plus a political word, a specific term, or two topic words. Only public content is read." }),
+      h("p", { text: "It looks for political posts that people are replying to, opens them and reads the comments underneath. It does this on Bluesky (from searches and the public live stream), Mastodon and Nostr (an open network with no owner), and reads every new comment on Lemmy (a network of forums) and Hacker News. Reddit, YouTube and X are added when the site owner has API keys for them. Everything is read through interfaces the networks offer for this, and only public content is read." }),
+      h("p", { text: "Only comments count: replies to someone else, and comments on a story, thread or video. Standalone posts, which is where the headlines and news feeds are, are used to find political conversations and then dropped. So are people adding to their own thread." }),
       h("h2", { text: "3. Score how bot-like each comment is" }),
-      h("p", { text: "Each comment gets points for the signals below. A comment is flagged at " + set.flag_threshold + " points and called highly bot-like at " + set.high_threshold + ". No single signal is enough: a comment needs several." }),
+      h("p", { text: "Each comment gets points for the signals below. A comment is flagged at " + set.flag_threshold + " points and called highly bot-like at " + set.high_threshold + ". No single signal is enough, except pasting the same text 10 or more times; otherwise a comment needs several." }),
       h("table", null, h("thead", null, h("tr", null, h("th", { text: "Signal" }), h("th", { class: "num", text: "Points" }))),
         h("tbody", null, rows.map(function (r) { return h("tr", null, h("td", { text: r[0] }), h("td", { class: "num", text: r[1] })); }))),
-      h("p", { text: "Only clearly political posts are kept: a specific topic keyword, or an everyday one (court, border, prices…) backed by a second keyword, a political word like “Congress”, or political framing. Posts not in English are dropped." }),
-      h("p", { text: "Most accounts that score as bots only relay the news: headline bots, RSS mirrors, bill trackers. Their posts are counted but not shown unless they push a message, meaning a persuasion tactic or two different loaded terms. Posts that just repeat the headline of the page they link to are treated the same way, whoever posts them." }),
+      h("p", { text: "Only political comments are kept. A post or comment counts as political if it has a specific topic keyword, or an everyday one (court, border, prices…) backed by a second keyword, a political word like “Congress”, or political framing. A reply under a political post counts too, whatever it says, because “lock him up” only makes sense with the post above it. Comments not in English are dropped." }),
+      h("p", { text: "Most accounts that score as bots only relay the news: headline bots, RSS mirrors, bill trackers. Their comments are counted but not shown unless they push a message, meaning a persuasion tactic or two different loaded terms. Comments that just repeat the headline of the page they link to are treated the same way, whoever posts them." }),
       h("h2", { text: "4. Find copied messages and pushed phrases" }),
       h("p", { text: "A copied message is the same text from at least " + set.coordination_min_accounts + " accounts on one platform within three days. Shared headlines don't count, and neither do items that only news feeds carry or one person posting to several networks. Real people also copy messages, for petitions or call-your-senator drives, so each one shows how many of its accounts look bot-like." }),
       h("p", { text: "A pushed phrase is one that accounts with bot-like signals (" + set.signal_threshold + "+ points, news relays excluded) use much more than everyone else on the same topic, by a margin unlikely to be chance. The comparison allows for each network having its own vocabulary. Names on their own, like “White House”, are left out. That bar is lower than the one for flagging a comment, because it compares groups and says nothing about any single account. A few phrases will still be coincidences." }),
       h("h2", { text: "5. Label the lean and tactic" }),
-      h("p", { text: "The lean label describes the framing of a comment — the loaded terms it uses — using public word lists for each side. It does not say who wrote it: bots often pose as the other side, and terms get used ironically. “Other” covers disengagement messages (“both parties are the same, don't vote”) and phrasing typical of foreign state media. Tactics (identity claims, discouraging voting, dehumanizing language, conspiracy framing, and more) come from patterns documented in research on influence operations; each one shows why it is used." }),
+      h("p", { text: "The lean label describes the framing of a comment — the loaded terms it uses, or which side's politicians it attacks — using public word lists for each side. It does not say who wrote it: bots often pose as the other side, and terms get used ironically. “Other” covers disengagement messages (“both parties are the same, don't vote”) and phrasing typical of foreign state media. Tactics (identity claims, discouraging voting, dehumanizing language, conspiracy framing, and more) come from patterns documented in research on influence operations; each one shows why it is used." }),
       h("p", { text: "If the site owner has added a Claude API key, Claude also reads each busy topic's flagged comments once a day, summarises the narratives and their apparent goals, and labels each comment's lean. Those labels are marked “AI”." }),
       h("h2", { text: "Limits — please read" }),
       h("ul", null,
@@ -647,7 +663,7 @@
         h("li", { text: "Platforms differ in what they reveal about accounts, so scores are most informative within a platform. Nostr has no sign-up dates or follower counts, and Hacker News has no profile pictures or follower counts." }),
         h("li", { text: "Word lists and patterns are English and U.S.-focused." })),
       h("h2", { text: "Privacy" }),
-      h("p", { text: "Usernames are not shown: each account appears as a short code, and @mentions inside comments are masked. Each shown comment does link to the original so anyone can check it in context, and that link leads to the account that posted it (on Mastodon the address itself contains the username). For posts that aren't shown, only phrase counts and one-way codes are kept, not the text, the author or the address. Shown comments are removed after " + set.retention_days + " days." }),
+      h("p", { text: "Usernames are not shown: each account appears as a short code, and @mentions inside comments are masked. Each shown comment does link to the original so anyone can check it in context, and that link leads to the account that posted it (on Mastodon the address itself contains the username). Each comment is shown with the first words of the post it answers, also without a name. For comments that aren't shown, only phrase counts and one-way codes are kept, not the text, the author or the address. Shown comments are removed after " + set.retention_days + " days." }),
       h("h2", { text: "Code" }),
       h("p", null, "Everything — the word lists, weights and topics — is in plain configuration files in the project's ", h("code", { text: "config/" }), " folder and can be adjusted."));
   }

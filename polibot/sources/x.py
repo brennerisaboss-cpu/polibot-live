@@ -36,7 +36,7 @@ class XSource(Source):
                 if remaining < 10 or deadline.passed():
                     return list(posts.values())
                 quoted = f'"{term}"' if " " in term else term
-                query = f"({quoted}) -is:retweet"
+                query = f"({quoted}) -is:retweet is:reply"
                 if plan.language:
                     query += f" lang:{plan.language}"
                 params = {

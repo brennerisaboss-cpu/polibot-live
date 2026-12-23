@@ -3,9 +3,9 @@
 Jetstream's `/subscribe` endpoint streams the network's records as JSON and can replay
 recent history (up to about 36 hours) from a timestamp cursor. Instead of listening only
 to the last few minutes, each run replays several short slices spread across the time
-since the previous run, so the sample covers the whole gap. Only English posts that are clearly
-political (polibot/relevance.py) are kept; their authors' public profiles are then looked
-up (no login needed).
+since the previous run, so the sample covers the whole gap. Only English replies are kept,
+when they are clearly political (polibot/relevance.py) or sit under a post that is. The
+posts they answer and their authors' public profiles are then looked up (no login needed).
 
 Protocol reference: https://github.com/bluesky-social/jetstream (the v1 `/subscribe`
 JSON wire, which the project keeps frozen for existing clients).
@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from typing import Any, Callable
 
@@ -23,7 +24,7 @@ from ..models import Account, Post, parse_time
 from ..relevance import TopicFilter
 from ..text import URL_RE
 from .base import CollectionPlan, Deadline, Source, SourceStatus
-from .bluesky import PUBLIC_PROFILE_BASE, embed_title, enrich_profiles
+from .bluesky import PUBLIC_PROFILE_BASE, embed_title, enrich_profiles, place_in_threads, replies_to_others
 
 COLLECTION = "app.bsky.feed.post"
 DEFAULT_HOSTS = [
@@ -86,26 +87,50 @@ class BlueskyFirehoseSource(Source):
 
     def _collect(self, plan: CollectionPlan, deadline: Deadline, status: SourceStatus) -> list[Post]:
         hosts = [str(h).strip() for h in self.settings.get("hosts", DEFAULT_HOSTS) if str(h).strip()] or DEFAULT_HOSTS
-        hosts = hosts[plan.run_slot % len(hosts):] + hosts[: plan.run_slot % len(hosts)]
         max_posts = int(self.settings.get("max_posts", 5000))
         per_slice_s = float(self.settings.get("max_seconds_per_slice", 90))
 
-        kept: dict[str, Post] = {}
-        scanned = 0
         windows = self.slices(plan)
-        for start, end in windows:
-            if deadline.passed() or len(kept) >= max_posts:
-                break
-            scanned += self._read_slice(start, end, hosts, plan, kept, status, deadline, per_slice_s, max_posts)
+        # Leave time to look up the threads and the authors.
+        reading = Deadline((deadline.end - time.monotonic()) * 0.6)
+
+        def read(job: tuple[int, tuple[int, int]]) -> tuple[int, dict[str, Post]]:
+            i, (start, end) = job
+            found: dict[str, Post] = {}
+            if reading.passed():
+                return 0, found
+            first = (plan.run_slot + i) % len(hosts)
+            order = hosts[first:] + hosts[:first]
+            return self._read_slice(start, end, order, plan, found, status, reading, per_slice_s), found
+
+        # One connection per server at a time.
+        with ThreadPoolExecutor(max_workers=len(hosts)) as pool:
+            results = list(pool.map(read, enumerate(windows)))
+        scanned = sum(n for n, _ in results)
+        replies = {key: p for _, found in results for key, p in found.items()}
+        posts = self._political(replies, deadline, status)[:max_posts]
         status.message = (
-            f"Read {scanned:,} new English posts in {len(windows)} slices of the live stream; "
-            f"{len(kept):,} matched a topic"
+            f"Read {scanned:,} new English posts in {len(windows)} slices of the live stream; {len(replies):,} were "
+            f"replies, {len(posts):,} of them political or under a political post"
         )
-        posts = list(kept.values())
         if posts:
             enrich_profiles(self.http, posts, PUBLIC_PROFILE_BASE, {}, int(self.settings.get("max_profiles", 3000)),
                             deadline, status)
         return posts
+
+    def _political(self, replies: dict[str, Post], deadline: Deadline, status: SourceStatus) -> list[Post]:
+        """The replies that are political themselves or sit under a political post."""
+        place_in_threads(self.http, list(replies.values()), self.topic_filter,
+                         int(self.settings.get("max_thread_lookups", 5000)), deadline, status)
+        kept = []
+        for p in replies.values():
+            if p.thread_topics:
+                p.categories = self.topic_filter.reply_categories(p.text, p.thread_topics)
+            else:
+                p.categories = self.topic_filter.categories(p.text)
+            if p.categories:
+                kept.append(p)
+        return kept
 
     def _read_slice(
         self,
@@ -117,7 +142,6 @@ class BlueskyFirehoseSource(Source):
         status: SourceStatus,
         deadline: Deadline,
         per_slice_s: float,
-        max_posts: int,
     ) -> int:
         """Reads events from `start` until `end` (unix µs). Returns posts scanned. If a
         connection fails, the next host is tried from the last position reached."""
@@ -130,7 +154,7 @@ class BlueskyFirehoseSource(Source):
             try:
                 with self.connect(url) as ws:
                     while True:
-                        if deadline.passed() or time.monotonic() - began > per_slice_s or len(kept) >= max_posts:
+                        if deadline.passed() or time.monotonic() - began > per_slice_s:
                             return scanned
                         try:
                             raw = ws.recv(timeout=20)
@@ -149,7 +173,7 @@ class BlueskyFirehoseSource(Source):
                         if post is None:
                             continue
                         scanned += 1
-                        if post.categories and post.key not in kept:
+                        if post.is_comment and post.key not in kept:
                             kept[post.key] = post
             except Exception as exc:  # network errors, handshake refusals, closed sockets
                 status.error(f"{host}: {type(exc).__name__}: {str(exc)[:160]}")
@@ -157,7 +181,7 @@ class BlueskyFirehoseSource(Source):
         return scanned
 
     def _parse(self, event: dict[str, Any], plan: CollectionPlan) -> Post | None:
-        """A Post for a newly created English post (categories empty if off-topic), else None."""
+        """A Post for a newly created English post, else None. Its topics are set later."""
         if event.get("kind") != "commit":
             return None  # #account / #identity events arrive whatever the filter
         commit = event.get("commit") or {}
@@ -193,9 +217,9 @@ class BlueskyFirehoseSource(Source):
             text=text,
             created_at=created,
             account=Account(platform="bluesky", id=did),
-            categories=self.topic_filter.categories(text) if self.topic_filter else [],
             query="live stream",
-            context="reply" if record.get("reply") else "post",
+            context="reply" if replies_to_others(record, did) else "post",
+            thread=str(((record.get("reply") or {}).get("root") or {}).get("uri") or ""),
             lang=langs[0] if langs else None,
             has_link=link_facet or "external" in embed_type or bool(URL_RE.search(text)),
             link_title=embed_title(record),

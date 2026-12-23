@@ -279,6 +279,44 @@ def test_nothing_identifying_is_stored(cfg, tmp_path):
         assert b"janedoe" not in raw, f.name
 
 
+def test_only_comments_count(cfg, tmp_path):
+    headline = make_post("head", "Senate passes border bill after overnight session", make_account("head", bot=True))
+    headline.context = "post"
+    angry = make_post("angry", "Vote them all out, every last one of them, wake up", make_account("angry", bot=True))
+    angry.reply_to("Congress votes on the border bill tonight @jane", ["immigration"])
+    chat = make_post("chat", "Lovely photo", make_account("chat"))
+    chat.reply_to("My garden", [])
+    entry = run(cfg, tmp_path / "s", tmp_path / "o", env={}, now=NOW, sources=[ListSource([headline, angry, chat])],
+                snapshot=snapshot(NOW))
+    assert (entry["collected"], entry["standalone_dropped"], entry["off_topic_dropped"]) == (1, 1, 1)
+    idx = json.loads((tmp_path / "o" / "index.json").read_text())
+    assert [c["text"] for c in idx["comments"]] == [angry.text]
+    assert idx["comments"][0]["context"] == "Reply to: Congress votes on the border bill tonight @user"
+    assert idx["comments"][0]["categories"] == ["immigration"]
+    # A later rule change must not drop it for lacking a topic word of its own.
+    cfg.settings["scoring"]["weights"]["hashtag_stuffing"] = 4
+    assert _later(cfg, tmp_path)["removed_by_recheck"] == 0
+
+
+def test_counts_from_before_the_change_to_comments_start_again(cfg, tmp_path):
+    from polibot.store import Store
+
+    old, reply = _flagged_bot_post("old", CAMPAIGN), _flagged_bot_post("reply", CAMPAIGN)
+    old.context, reply.context = "post", "reply"
+    state = _stored(tmp_path, old, reply)
+    store = Store.load(state)
+    store.history["days"] = {"2026-12-18": {"__all__": {"collected": 5000, "flagged": 2}}}
+    store.history["runs"] = [{"at": "2026-12-18T10:00:00Z", "collected": 5000}]
+    store.campaigns = {"x": {"text": "a headline"}}
+    store.save()
+    entry = _later(cfg, tmp_path, posts=batch(NOW, 0))
+    after = Store.load(state)
+    assert entry["removed_by_recheck"] == 1 and old.key not in after.flagged and reply.key in after.flagged
+    assert "x" not in after.campaigns and len(after.history["runs"]) == 2
+    assert after.history["days"]["2026-12-18"]["__all__"]["collected"] == 17
+    assert _later(cfg, tmp_path, hours=2)["removed_by_recheck"] == 0
+
+
 def test_old_state_is_upgraded(tmp_path):
     from polibot.models import post_key
     from polibot.store import Store

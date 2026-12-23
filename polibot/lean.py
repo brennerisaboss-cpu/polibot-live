@@ -17,6 +17,13 @@ def _term_regex(term: str) -> str:
     return escaped.replace("\x00", r"[\s\-]?").replace("\x01", r"[\s\-]+")
 
 
+# Words that break the link between a figure and the word said about them: "lying about Biden",
+# "Biden is not a crook", "Trump says the press is corrupt".
+_LINK_WORDS = (r"(?:not|never|no|isn['’]?t|aren['’]?t|wasn['’]?t|say|says|said|saying|call|calls|called|calling|claims?|"
+               r"claimed|accuses?|accused|accusing|against|den(?:y|ies|ied)|warns?|warned|blames?|blamed|about|to the|"
+               r"prosecut\w*|than|or|if|with|by|from|for)\b")
+
+
 class LeanTagger:
     def __init__(self, lexicon: Lexicon):
         self.lexicon = lexicon
@@ -33,6 +40,39 @@ class LeanTagger:
                 parts.append(r"(?<![\w#])#(?:" + "|".join(tags) + r")(?![\w])")
             if parts:
                 self._patterns[lean] = re.compile("|".join(parts), re.IGNORECASE)
+
+        words = "|".join(_term_regex(t) for t in lexicon.attacks.get("words", []))
+        self._attacks: dict[str, tuple[re.Pattern, list[re.Pattern]]] = {}
+        for lean, figures in lexicon.attacks.items():
+            if lean == "words" or not words or not figures:
+                continue
+            who = "|".join(_term_regex(t) for t in figures)
+            self._attacks[lean] = re.compile(rf"\b(?:{who})\b", re.IGNORECASE), [re.compile(p, re.IGNORECASE) for p in (
+                # "corrupt Trump", "this lying old Biden", but not "lying about Biden"
+                rf"\b(?P<word>{words})\W+(?:(?!{_LINK_WORDS})[\w'’]+\W+)?(?P<who>{who})\b",
+                # "Trump's corruption", "Trump and his criminal friends"
+                rf"\b(?P<who>{who})(?:['’]s?)?\W+(?:and\W+(?:his|her|their)\W+|(?!{_LINK_WORDS})[\w'’]+\W+)?(?P<word>{words})\b",
+                # "Trump is the most dishonest, corrupt...", "Trump has spent a decade trying to destroy our democracy"
+                rf"\b(?P<who>{who})\W+(?:is|are|was|were|has\W+(?:been|spent|become|always)|have\W+(?:been|become|always))"
+                rf"\W+(?:(?!{_LINK_WORDS})[\w'’]+\W+){{0,6}}?(?P<word>{words})\b",
+            )]
+
+    def label(self, text: str) -> tuple[str, list[str]]:
+        """The lean to show: from loaded phrases, or else from whom the comment attacks."""
+        lean, terms = self.lean(text)
+        return (lean, terms) if lean != "unclear" or terms else self.attack(text)
+
+    def attack(self, text: str) -> tuple[str, list[str]]:
+        """(lean, [figure, word]) when a comment attacks figures of one side only."""
+        norm = normalize(text).replace("_", " ")
+        named = [lean for lean, (figures, _) in self._attacks.items() if figures.search(norm)]
+        if len(named) != 1:
+            return "unclear", []
+        for sentence in re.split(r"[.!?\n]+", norm):
+            for pattern in self._attacks[named[0]][1]:
+                if m := pattern.search(sentence):
+                    return named[0], [m.group("who").lower(), m.group("word").lower()]
+        return "unclear", []
 
     def lean(self, text: str) -> tuple[str, list[str]]:
         """Returns (lean, matched_terms). A lean needs more matches than any other lean."""

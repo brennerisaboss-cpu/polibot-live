@@ -279,6 +279,11 @@ def build(
         row["categories"] = [slug for slug, n in uses.most_common(3) if n]
     _write(out / "phrases.json", {"generated_at": iso(now), "phrases": global_phr})
 
+    # The front page's newest flagged comments: one per account, so nobody fills the list.
+    newest: dict[str, dict[str, Any]] = {}
+    for r in _collapse_repeats(sorted(all_recs_7d, key=lambda r: r.get("created_at", ""), reverse=True)):
+        newest.setdefault(r["account"]["ref"], r)
+
     runs = store.history.get("runs", [])
     index = {
         "generated_at": iso(now),
@@ -304,6 +309,7 @@ def build(
             "platforms_7d": dict(Counter(r.get("platform") for r in all_recs_7d)),
             "campaigns_7d": len(_campaigns(store, None, days_7, 10**6)),
         },
+        "comments": [{**_comment_view(r), "categories": r["categories"]} for r in list(newest.values())[:6]],
         "phrases": global_phr[:10],
         "campaigns": _campaigns(store, None, days_7, 6),
         "daily": _daily(store, "__all__", chart_days),

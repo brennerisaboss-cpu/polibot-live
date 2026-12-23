@@ -1,9 +1,9 @@
-"""Mastodon collector, no credentials needed. Reads three things from public servers:
+"""Mastodon collector: the comment sections of political posts. No credentials needed.
 
-- hashtag timelines for each topic;
-- the replies under political posts that are trending (real comment sections);
-- short samples of the public timeline, spread over the time since the last run, for
-  political posts that carry no hashtag.
+Political posts with replies are found in three places on public servers: hashtag timelines
+for each topic, trending posts, and short samples of the public timeline spread over the
+time since the last run. The replies under the busiest ones are then read. Replies that
+carry a topic hashtag are kept too.
 
 The same post shows up on many servers (federation), so posts are identified by their
 canonical ActivityPub URI, not by each server's local id.
@@ -21,7 +21,7 @@ from urllib.parse import quote
 from ..http import HttpError
 from ..models import Account, Post, parse_time
 from ..relevance import TopicFilter
-from ..text import clean_display, html_to_text, mask_mentions
+from ..text import html_to_text
 from .base import CollectionPlan, Deadline, Source, SourceStatus
 
 
@@ -33,6 +33,8 @@ class MastodonSource(Source):
         super().__init__(*args, **kwargs)
         self.topic_filter = topic_filter
         self._lock = threading.Lock()
+        # Post uri -> (replies, server, post, topics, text)
+        self._threads: dict[str, tuple[int, str, dict[str, Any], list[str], str]] = {}
 
     def _collect(self, plan: CollectionPlan, deadline: Deadline, status: SourceStatus) -> list[Post]:
         instances = [str(i).strip().removeprefix("https://").strip("/") for i in self.settings.get("instances", [])]
@@ -63,54 +65,78 @@ class MastodonSource(Source):
         with ThreadPoolExecutor(max_workers=6) as pool:
             list(pool.map(read_pair, enumerate(pairs)))
         tagged = len(posts)
-        replies = sampled = 0
-        if self.topic_filter is not None:
-            replies = self._read_replies(instances, plan, posts, deadline, status)
-            sampled = self._read_public(instances, plan, posts, deadline, status)
-        status.message = (f"{tagged:,} from hashtags, {replies:,} replies to trending political posts, "
-                          f"{sampled:,} from public timelines")
+        self._find_trending(instances, plan, deadline, status)
+        self._sample_public(instances, plan, deadline, status)
+        opened = self._read_threads(plan, posts, deadline, status)
+        status.message = (f"Opened {opened:,} political threads and read {len(posts) - tagged:,} comments in them, "
+                          f"plus {tagged:,} replies with topic hashtags")
         if refusing and len(refusing) == len(instances):
             status.message += ". Every listed server refused anonymous hashtag reads"
         elif refusing:
             status.message += f". No anonymous hashtag reads on {', '.join(sorted(refusing))}"
         return list(posts.values())
 
-    # ---------- replies to trending posts ----------
-    def _read_replies(
-        self, instances: list[str], plan: CollectionPlan, posts: dict[str, Post], deadline: Deadline,
-        status: SourceStatus,
-    ) -> int:
-        """Reads the replies under political posts that are trending on any listed server.
-        Without an account, a server returns at most 60 replies per post."""
-        max_threads = int(self.settings.get("trending_threads", 60))
-        if max_threads <= 0:
-            return 0
+    # ---------- political threads ----------
+    def _add_thread(self, instance: str, st: dict[str, Any], plan: CollectionPlan) -> None:
+        """Remembers a political post that has replies, to read its comment section later."""
+        uri, replies = str(st.get("uri") or ""), _int(st.get("replies_count")) or 0
+        if not uri or replies < 1 or self.topic_filter is None:
+            return
+        top = self._parse_status(st, parse_time(st.get("created_at")), "", "", plan.language)
+        title = str((st.get("card") or {}).get("title") or "")
+        topics = self.topic_filter.categories(f"{top.text} {title}".strip()) if top and not top.is_comment else []
+        if topics:
+            with self._lock:
+                if replies > self._threads.get(uri, (0,))[0]:
+                    self._threads[uri] = (replies, instance, st, topics, top.text)
 
-        def trending(instance: str) -> list[tuple[str, dict[str, Any]]]:
+    def _find_trending(self, instances: list[str], plan: CollectionPlan, deadline: Deadline, status: SourceStatus) -> None:
+        def read(instance: str) -> None:
             if deadline.passed():
-                return []
+                return
             status.requests += 1
             try:
                 data = self.http.get_json(f"https://{instance}/api/v1/trends/statuses", params={"limit": 40})
             except HttpError:
-                return []           # trends are switched off on some servers
-            return [(instance, st) for st in data if isinstance(st, dict)] if isinstance(data, list) else []
+                return              # trends are switched off on some servers
+            for st in data if isinstance(data, list) else []:
+                self._add_thread(instance, st, plan)
 
-        threads: dict[str, tuple[str, dict[str, Any], list[str], str]] = {}
         with ThreadPoolExecutor(max_workers=8) as pool:
-            for found in pool.map(trending, instances):
-                for instance, st in found:
-                    uri = str(st.get("uri") or "")
-                    if not uri or uri in threads or not st.get("replies_count"):
-                        continue
-                    top = self._parse_status(st, parse_time(st.get("created_at")), "", "trending", plan.language)
-                    cats = self.topic_filter.categories(top.text) if top else []
-                    if top and cats:
-                        threads[uri] = (instance, st, cats, top.text)
-        ranked = sorted(threads.values(), key=lambda t: -int(t[1].get("replies_count") or 0))[:max_threads]
+            list(pool.map(read, instances))
 
-        def replies(thread: tuple[str, dict[str, Any], list[str], str]) -> list[Post]:
-            instance, st, cats, text = thread
+    def _sample_public(self, instances: list[str], plan: CollectionPlan, deadline: Deadline, status: SourceStatus) -> None:
+        """Looks for more threads in each server's public timeline, at evenly spaced times."""
+        samples = int(self.settings.get("public_samples", 10))
+        step = (plan.now - plan.since) / max(samples, 1)
+
+        def read(instance: str) -> None:
+            for i in range(samples):
+                if deadline.passed():
+                    return
+                status.requests += 1
+                try:
+                    data = self.http.get_json(f"https://{instance}/api/v1/timelines/public", params={
+                        "limit": 40, "max_id": _id_at(plan.now - i * step)})
+                except HttpError:
+                    return          # many servers only show this to people who are logged in
+                if not isinstance(data, list) or not data:
+                    return
+                for st in data:
+                    self._add_thread(instance, st, plan)
+
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            list(pool.map(read, instances))
+
+    def _read_threads(
+        self, plan: CollectionPlan, posts: dict[str, Post], deadline: Deadline, status: SourceStatus,
+    ) -> int:
+        """Reads the replies under the busiest threads. Without an account, a server
+        returns at most 60 replies per post. Returns how many threads were opened."""
+        chosen = sorted(self._threads.values(), key=lambda t: -t[0])[: int(self.settings.get("threads", 150))]
+
+        def replies(thread: tuple[int, str, dict[str, Any], list[str], str]) -> list[Post]:
+            _, instance, st, topics, text = thread
             if deadline.passed():
                 return []
             status.requests += 1
@@ -118,71 +144,27 @@ class MastodonSource(Source):
                 data = self.http.get_json(f"https://{instance}/api/v1/statuses/{quote(str(st.get('id')))}/context")
             except HttpError:
                 return []
+            starter = (st.get("account") or {}).get("id")
             out = []
             for reply in (data or {}).get("descendants") or []:
                 created = parse_time(reply.get("created_at"))
-                if created is None or created < plan.since:
+                author = (reply.get("account") or {}).get("id")
+                own_thread = author == starter and reply.get("in_reply_to_account_id") == starter
+                if created is None or created < plan.since or own_thread:
                     continue
-                post = self._parse_status(reply, created, cats[0], "", plan.language)
+                post = self._parse_status(reply, created, topics[0], "", plan.language)
                 if post is not None:
-                    post.categories = list(cats)
-                    post.query = "replies to trending posts"
-                    post.context = "Reply to: " + clean_display(mask_mentions(text), 120)
+                    post.query = "comment section"
+                    post.thread = str(st.get("uri"))
+                    post.reply_to(text, topics)
                     out.append(post)
             return out
 
-        added = 0
         with ThreadPoolExecutor(max_workers=8) as pool:
-            for found in pool.map(replies, ranked):
+            for found in pool.map(replies, chosen):
                 for post in found:
-                    if post.key not in posts:
-                        posts[post.key] = post
-                        added += 1
-        return added
-
-    # ---------- public timelines ----------
-    def _read_public(
-        self, instances: list[str], plan: CollectionPlan, posts: dict[str, Post], deadline: Deadline,
-        status: SourceStatus,
-    ) -> int:
-        """Samples each server's public timeline at evenly spaced times."""
-        samples = int(self.settings.get("public_samples", 10))
-        if samples <= 0:
-            return 0
-        step = (plan.now - plan.since) / samples
-
-        def sample(instance: str) -> list[Post]:
-            out: list[Post] = []
-            for i in range(samples):
-                if deadline.passed():
-                    break
-                status.requests += 1
-                try:
-                    data = self.http.get_json(f"https://{instance}/api/v1/timelines/public", params={
-                        "limit": 40, "max_id": _id_at(plan.now - i * step)})
-                except HttpError:
-                    break           # many servers only show this to people who are logged in
-                if not isinstance(data, list) or not data:
-                    break
-                for st in data:
-                    created = parse_time(st.get("created_at"))
-                    if created is None or created < plan.since:
-                        continue
-                    post = self._parse_status(st, created, "", "", plan.language)
-                    cats = self.topic_filter.categories(post.text) if post else []
-                    if post and cats:
-                        post.categories, post.query = cats, "public timeline"
-                        out.append(post)
-            return out
-
-        added = 0
-        with ThreadPoolExecutor(max_workers=8) as pool:
-            for found in pool.map(sample, instances):
-                for post in found:
-                    if post.key not in posts:
-                        posts[post.key] = post
-                        added += 1
-        return added
+                    posts[post.key] = post
+        return len(chosen)
 
     def _read_tag(
         self,
@@ -221,8 +203,9 @@ class MastodonSource(Source):
                 if created < plan.since:
                     reached_old = True
                     continue
+                self._add_thread(instance, st, plan)
                 post = self._parse_status(st, created, category, tag, plan.language)
-                if post is None:
+                if post is None or not post.is_comment:
                     continue
                 with self._lock:
                     existing = posts.setdefault(post.key, post)
@@ -274,7 +257,8 @@ class MastodonSource(Source):
             account=account,
             categories=[category],
             query=f"#{tag}",
-            context="reply" if st.get("in_reply_to_id") else "post",
+            # People continuing their own post are not commenting on anything.
+            context="reply" if st.get("in_reply_to_id") and st.get("in_reply_to_account_id") != acct.get("id") else "post",
             lang=lang,
         )
 

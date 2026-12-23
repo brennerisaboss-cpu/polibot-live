@@ -49,6 +49,37 @@ def test_lean_tagger(cfg):
     assert t.lean("I'm prolife and proud")[0] == "right"  # hyphen optional
 
 
+def test_lean_from_attacks_on_one_side(cfg):
+    t = LeanTagger(cfg.lexicon)
+    for text, lean in {
+        "Trump has spent a decade trying to destroy our democracy": "left",
+        "#pedo_felon_rapist_trump #article2": "left",
+        "Impeach this corrupt Trump clan": "left",
+        "Crooked Biden sold us out": "right",
+        "The Democrats are a pack of liars. Every one": "right",
+        "Trump says the press is corrupt": "unclear",
+        "Biden is not a crook": "unclear",
+        "Trump calls Democrats corrupt": "unclear",             # both sides are named
+        "Trump signs the bill. The weather was disgusting": "unclear",
+        "This is corrupt": "unclear",
+        "Trump meets Eisenkot in Florida": "unclear",
+        "Trump is the most corrupt, dishonest president in US history": "left",
+        "TRUMP CRIME FAMILY IN JAIL": "left",
+        "Donald J. Trump and his criminal band will last for years": "left",
+        # Real comments that a looser rule got wrong.
+        "clowns to the left of me, jokers to the right": "unclear",
+        "The Dems are not idiots and actually know the laws": "unclear",
+        "To make Zelensky sorry for not lying about Biden for him": "unclear",
+        "Trump proved that any moron can be president": "unclear",
+        "Zelenskyy refused to give dirt on the Bidens, well, that explains how Dictator in Chief is siding": "unclear",
+        "Trump's garbage was approved by a corrupt congress": "unclear",
+    }.items():
+        assert t.label(text)[0] == lean, text
+    assert t.label("Crooked Biden sold us out")[1] == ["biden", "crooked"]
+    assert t.label("MAGA cult liars vs radical left")[0] == "unclear"       # a tie stays a tie
+    assert t.lean("Crooked Biden sold us out") == ("unclear", [])           # plays no part in flagging
+
+
 def test_tactics(cfg):
     t = LeanTagger(cfg.lexicon)
     assert "identity_claim" in t.tactics("As a lifelong Democrat I can't support this")
@@ -79,6 +110,10 @@ def test_looks_english():
     assert not looks_english("Além dos animais, a equipe da Delegacia de Proteção ao Meio Ambiente apreendeu duas armas")
     assert looks_english("#ICE #raids #Chicago")            # too short to judge
     assert looks_english("ICE raids continue in Chicago, Democrats object")
+    for reply in ("Lock him up", "Viva Trump", "Let them die in prison", "lol", "Um, no", "👏👏👏"):
+        assert looks_english(reply), reply
+    for reply in ("Esto es una vergüenza para todos", "C'est une honte pour la France", "Das ist nicht wahr"):
+        assert not looks_english(reply), reply
 
 
 def test_spam_pattern_ignores_news_about_apps(cfg):

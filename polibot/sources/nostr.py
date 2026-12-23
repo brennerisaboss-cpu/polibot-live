@@ -3,7 +3,10 @@
 Each relay is asked, over a websocket, for text notes (kind 1) and comments (kind 1111):
 
 - notes carrying one of our topic hashtags, over the whole window;
-- every note, in evenly spaced slices of the window, kept only when clearly political.
+- every note, in evenly spaced slices of the window;
+- the replies to the political notes found that way.
+
+Only replies are kept, when they are political themselves or answer a political note.
 
 Authors' profiles (kind 0) and how much each posted in the last 24 hours are then looked
 up. Nostr has no sign-up date or follower count, so the scoring relies on posting rate,
@@ -230,10 +233,41 @@ class NostrSource(Source):
             status.message = "No Nostr relay answered"
             return []
 
-        self._add_details(posts, home, relays, plan, deadline, status)
-        status.message = (f"Read {len(set().union(*(ids for _, ids, _ in results))):,} notes from {working} of {len(relays)} relays; "
-                          f"{len(posts):,} matched a topic")
-        return list(posts.values())
+        notes = {eid: p for eid, p in posts.items() if not p.is_comment}
+        comments = {eid: p for eid, p in posts.items() if p.is_comment}
+        with ThreadPoolExecutor(max_workers=len(relays)) as pool:
+            answers = list(pool.map(lambda r: self._read_replies(r, notes, plan, deadline, status), relays))
+        for relay, found in zip(relays, answers):
+            for eid, post in found.items():
+                comments[eid] = post           # knows what it replies to
+                home.setdefault(post.account.id, relay)
+        writers = {p.account.id for p in comments.values()}
+        self._add_details(comments, {a: r for a, r in home.items() if a in writers}, relays, plan, deadline, status)
+        status.message = (f"Read {len(set().union(*(ids for _, ids, _ in results))):,} notes from {working} of "
+                          f"{len(relays)} relays; {len(notes):,} started a political thread; {len(comments):,} "
+                          "political comments")
+        return list(comments.values())
+
+    def _read_replies(
+        self, relay: str, notes: dict[str, Post], plan: CollectionPlan, deadline: Deadline, status: SourceStatus,
+    ) -> dict[str, Post]:
+        """The replies to these notes that one relay has."""
+        found: dict[str, Post] = {}
+        ids = list(notes)
+        try:
+            with self.connect(f"wss://{relay}") as ws:
+                for i in range(0, len(ids), 50):
+                    if deadline.passed():
+                        break
+                    for ev in self._ask(ws, {"kinds": KINDS, "#e": ids[i:i + 50], "since": int(plan.since.timestamp()),
+                                             "limit": 500}, status):
+                        root = next((notes[t[1]] for t in _tags(ev) if len(t) > 1 and t[0] == "e" and t[1] in notes), None)
+                        post = self._parse(ev, relay, plan, "comment section", root)
+                        if post is not None and post.is_comment:
+                            found[post.id] = post
+        except Exception:  # noqa: BLE001 - another relay may have them
+            pass
+        return found
 
     def _add_details(
         self, posts: dict[str, Post], home: dict[str, str], relays: list[str], plan: CollectionPlan,
@@ -265,14 +299,17 @@ class NostrSource(Source):
             a.has_bio = bool(str(data.get("about") or "").strip())
             a.declared_bot = bool(a.declared_bot) or data.get("bot") is True
 
-    def _parse(self, ev: dict[str, Any], relay: str, plan: CollectionPlan, query: str) -> Post | None:
+    def _parse(
+        self, ev: dict[str, Any], relay: str, plan: CollectionPlan, query: str, root: Post | None = None,
+    ) -> Post | None:
+        """A Post for a political note, or for a reply to the political note `root`."""
         eid, author = str(ev.get("id") or ""), str(ev.get("pubkey") or "")
         if ev.get("kind") not in KINDS or not _HEX64.match(eid) or not _HEX64.match(author):
             return None
         created = parse_time(ev.get("created_at"))
         if created is None or created < plan.since or created > plan.now + timedelta(minutes=5):
             return None
-        tags = [t for t in (ev.get("tags") or []) if isinstance(t, list) and t]
+        tags = _tags(ev)
         names = {str(t[0]) for t in tags}
         proxied = {str(t[2]).lower() for t in tags if t[0] == "proxy" and len(t) > 2}
         if "content-warning" in names or proxied - {"rss"}:
@@ -280,10 +317,18 @@ class NostrSource(Source):
         text = _MEDIA_RE.sub(" ", str(ev.get("content") or ""))[:MAX_TEXT].strip()
         if not text or text[0] in "{[":
             return None             # machine data, not a message
-        cats = self.topic_filter.categories(text) if self.topic_filter else []
+        if root is not None:
+            cats = self.topic_filter.reply_categories(text, root.categories)
+        else:
+            cats = self.topic_filter.categories(text)
         if not cats:
             return None
-        return Post(
+        # An "e" tag names the note being answered, or one only mentioned (NIP-10). Someone
+        # who names nobody but themselves is continuing their own thread.
+        answers = ev.get("kind") == 1111 or any(t[0] == "e" and (len(t) < 4 or t[3] != "mention") for t in tags)
+        people = {str(t[1]) for t in tags if t[0] == "p" and len(t) > 1}
+        own_thread = people == {author} or (root is not None and root.account.id == author and not people - {author})
+        post = Post(
             platform=self.name,
             id=eid,
             url=note_link(eid, relay),
@@ -292,6 +337,14 @@ class NostrSource(Source):
             account=Account(platform=self.name, id=author, declared_bot=True if proxied else None),
             categories=cats,
             query=query,
-            context="reply" if names & {"e", "E"} else "post",
+            context="reply" if answers and not own_thread else "post",
             has_link=bool(URL_RE.search(text)),
         )
+        if root is not None and post.is_comment:
+            post.thread = root.id
+            post.reply_to(root.text, root.categories)
+        return post
+
+
+def _tags(ev: dict[str, Any]) -> list[list[Any]]:
+    return [t for t in (ev.get("tags") or []) if isinstance(t, list) and t]

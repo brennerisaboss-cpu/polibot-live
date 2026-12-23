@@ -94,7 +94,8 @@ def firehose(stream, http=None, **settings):
 
     http = http or FakeHttp({"getProfiles": {"profiles": [
         {"did": "did:plc:a", "followersCount": 3, "followsCount": 900, "postsCount": 9000,
-         "createdAt": (NOW - timedelta(days=5)).isoformat()}]}})
+         "createdAt": (NOW - timedelta(days=5)).isoformat()}]},
+        "getPosts": {"posts": []}})
     cfg = {"hosts": ["h1.example", "h2.example"], "slices": 3, "slice_minutes": 2, **settings}
     return BlueskyFirehoseSource(http, cfg, {}, topic_filter=topic_filter(), connect=stream)
 
@@ -128,15 +129,16 @@ def test_slices_spread_over_the_window():
     assert 1 <= len(short) <= 2
 
 
-def test_collects_only_topical_english_posts_and_skips_other_events():
+def test_collects_only_topical_english_replies_and_skips_other_events():
     start = 6 * 60  # first slice starts 6 hours ago
     events = [
         {"did": "did:plc:a", "time_us": us(start - 0.5), "kind": "identity", "identity": {}},
         {"did": "did:plc:a", "time_us": us(start - 0.6), "kind": "account", "account": {}},
         post_event(1, "ICE raids continue in Chicago, Democrats object", start - 0.7, reply=True),
         post_event(2, "ICE raids continúan", start - 0.8, langs=("es",)),
-        post_event(3, "what a nice day", start - 0.9),
-        post_event(4, "Trump says deportation flights will double", start - 1.0, link=True),
+        post_event(3, "what a nice day", start - 0.9, reply=True),
+        post_event(4, "Trump says deportation flights will double", start - 1.0, link=True),       # a headline
+        post_event(6, "Trump says deportation flights will double", start - 1.05, link=True, reply=True),
         {"did": "did:plc:a", "time_us": us(start - 1.1), "kind": "commit",
          "commit": {"operation": "delete", "collection": "app.bsky.feed.post", "rkey": "k1"}},
         post_event(5, "ICE again", start - 5),  # after this slice ends (2 minutes long)
@@ -146,6 +148,7 @@ def test_collects_only_topical_english_posts_and_skips_other_events():
     assert status.status == "ok", status.errors
     texts = sorted(p.text for p in posts)
     assert texts == ["ICE raids continue in Chicago, Democrats object", "Trump says deportation flights will double"]
+    assert "3 were replies, 2 of them political" in status.message
     p1 = next(p for p in posts if p.text.startswith("ICE"))
     assert p1.platform == "bluesky" and p1.context == "reply"
     assert p1.id == "at://did:plc:a/app.bsky.feed.post/k1"
@@ -154,12 +157,11 @@ def test_collects_only_topical_english_posts_and_skips_other_events():
     assert next(p for p in posts if p.text.startswith("Trump")).has_link
     assert "wantedCollections=app.bsky.feed.post" in stream.urls[0]
     assert f"cursor={us(start)}" in stream.urls[0]
-    assert "matched a topic" in status.message
 
 
 def test_reconnects_on_next_host_from_last_position():
     start = 6 * 60
-    events = [post_event(i, f"ICE update number {i}", start - 0.1 * (i + 1)) for i in range(6)]
+    events = [post_event(i, f"ICE update number {i}", start - 0.1 * (i + 1), reply=True) for i in range(6)]
     stream = FakeStream(events, broken_hosts={"h1.example"}, drop_first_connection_after=None)
     posts, status = firehose(stream, slices=1).collect(plan(), Deadline(60))
     assert len(posts) == 6
@@ -174,10 +176,53 @@ def test_reconnects_on_next_host_from_last_position():
 
 
 def test_post_with_future_created_at_uses_stream_time():
-    ev = post_event(1, "ICE raids reported, Congress silent", 6 * 60 - 0.5)
+    ev = post_event(1, "ICE raids reported, Congress silent", 6 * 60 - 0.5, reply=True)
     ev["commit"]["record"]["createdAt"] = "2031-01-01T00:00:00Z"
     posts, _ = firehose(FakeStream([ev]), slices=1).collect(plan(), Deadline(60))
     assert posts[0].created_at < NOW
+
+
+def test_live_replies_take_the_topic_of_the_post_they_answer():
+    def reply(n, text, root, parent=None):
+        ev = post_event(n, text, 6 * 60 - 0.1 * n)
+        ev["commit"]["record"]["reply"] = {"root": {"uri": root}, "parent": {"uri": parent or root}}
+        return ev
+
+    politics, cats = "at://did:plc:z/app.bsky.feed.post/root1", "at://did:plc:z/app.bsky.feed.post/root2"
+    mine, shy = "at://did:plc:a/app.bsky.feed.post/k0", "at://did:plc:y/app.bsky.feed.post/root3"
+    events = [
+        reply(1, "Lock him up already", politics),
+        reply(2, "So fluffy", cats),
+        reply(3, "ICE raids again, and nobody in Congress cares", cats),
+        reply(4, "ICE thread, part two", mine),                       # continuing their own post
+        reply(5, "Esto es una vergüenza para todos nosotros", politics),
+        reply(7, "He should resign", shy),
+    ]
+    asked = []
+
+    def get_posts(url, kw):
+        asked.extend(kw["params"]["uris"])
+        return {"posts": [{"uri": politics, "record": {"text": "The Supreme Court ruled for @someone.example today"}},
+                          {"uri": cats, "record": {"text": "Cute cat"}},
+                          {"uri": shy, "record": {"text": "The Supreme Court is broken"},
+                           "author": {"labels": [{"val": "!no-unauthenticated"}]}}]}
+
+    from .conftest import FakeHttp
+
+    http = FakeHttp({"getPosts": get_posts, "getProfiles": {"profiles": []}})
+    posts, status = firehose(FakeStream(events), http, slices=1).collect(plan(), Deadline(60))
+    assert status.status == "ok", status.errors
+    by_text = {p.text: p for p in posts}
+    assert set(by_text) == {"Lock him up already", "ICE raids again, and nobody in Congress cares", "He should resign"}
+    # That author asks not to be shown to people who aren't logged in: used, but not quoted.
+    assert by_text["He should resign"].categories == ["courts-justice"]
+    assert by_text["He should resign"].context == "reply"
+    lock = by_text["Lock him up already"]
+    assert lock.categories == ["courts-justice"] and lock.thread == politics
+    assert lock.context == "Reply to: The Supreme Court ruled for @user today"
+    aside = by_text["ICE raids again, and nobody in Congress cares"]        # political on its own
+    assert aside.context == "Reply to: Cute cat" and aside.thread_topics == []
+    assert sorted(asked) == sorted({politics, cats, shy})
 
 
 # ---------------- Lemmy ----------------

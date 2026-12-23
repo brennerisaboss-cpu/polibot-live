@@ -258,7 +258,7 @@ td.num, th.num { text-align: right; }
 .comment details { margin-top: 8px; font-size: 13px; }
 .comment summary { cursor: pointer; color: var(--ink-2); }
 .comment ul { margin: 6px 0 0; padding-left: 18px; }
-.comment .ctx { font-size: 12px; color: var(--ink-2); margin-top: 6px; }
+.comment .ctx { font-size: 12px; color: var(--ink-2); margin: 0 0 6px; padding-left: 8px; border-left: 2px solid var(--grid); overflow-wrap: anywhere; }
 .score { font-weight: 650; border-radius: 4px; padding: 2px 6px; font-variant-numeric: tabular-nums; }
 .score.high { background: var(--tier-high-bg); color: var(--tier-high-ink); }
 .score.mid { background: var(--tier-mid-bg); color: var(--tier-mid-ink); }

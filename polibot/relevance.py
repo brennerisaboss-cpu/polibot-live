@@ -66,13 +66,32 @@ class TopicFilter:
         self.names = trending - _plain(k for c in cfg.categories for k in c.keywords)
         self.tagger = LeanTagger(cfg.lexicon)
 
+    def readable(self, text: str) -> bool:
+        """False for text that isn't English and for adult spam."""
+        if not looks_english(text):
+            return False
+        adult = self.adult.matches(text) or bool(self.adult_tags & set(hashtags(text)))
+        return not adult or self.anchor.matches(text)
+
+    def reply_categories(self, text: str, thread_topics: list[str]) -> list[str]:
+        """Topics for a reply under a political post: the thread's, then its own. "Lock him
+        up" says nothing by itself, but under a post about the DOJ it is about the DOJ.
+        Adverts and crypto scams dropped into political threads aren't about anything."""
+        if not self.readable(text):
+            return []
+        own = self.categories(text)
+        if not own and "promo" in self._roles(text):
+            return []
+        return list(dict.fromkeys([*thread_topics, *own]))[:3]
+
+    def _roles(self, text: str) -> set[str]:
+        return {self.tagger.lexicon.tactics[t].role for t in self.tagger.tactics(text)}
+
     def categories(self, text: str) -> list[str]:
         """Topics for a post (at most 3), or [] if it isn't clearly political."""
-        if not looks_english(text):
+        if not self.readable(text):
             return []
         anchored = self.anchor.matches(text)
-        if not anchored and (self.adult.matches(text) or self.adult_tags & set(hashtags(text))):
-            return []
         hits_by_cat = {slug: set(m.find(text)) for slug, m in self.matchers.items()}
         hits: set[str] = set().union(*hits_by_cat.values()) if hits_by_cat else set()
         cats = [slug for slug, h in hits_by_cat.items() if h and slug != "other"]
@@ -91,7 +110,7 @@ class TopicFilter:
             if anchored or (cats != ["other"] and (specific or pair)):
                 return cats[:3]
         lean, _ = self.tagger.lean(text)
-        roles = {self.tagger.lexicon.tactics[t].role for t in self.tagger.tactics(text)}
+        roles = self._roles(text)
         if lean != "unclear" or "political" in roles:
             return cats[:3] or ["other"]
         return cats[:3] if hits and roles - {"promo"} else []

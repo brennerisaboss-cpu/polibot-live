@@ -18,8 +18,8 @@ from .phrases import features
 from .relevance import TopicFilter
 from .report import build as build_report, compute_phrases
 from .scoring import Scorer, total
-from .sources import (ALL_SOURCES, BlueskyFirehoseSource, CategoryPlan, CollectionPlan, Deadline, HackerNewsSource,
-                      LemmySource, MastodonSource, NostrSource, RedditSource, Source)
+from .sources import (ALL_SOURCES, BlueskyFirehoseSource, BlueskySource, CategoryPlan, CollectionPlan, Deadline,
+                      HackerNewsSource, LemmySource, MastodonSource, NostrSource, RedditSource, Source)
 from .store import Store
 from .text import URL_RE, KeywordMatcher, fingerprint
 from .topics import TopicSnapshot, discover
@@ -85,7 +85,7 @@ def default_sources(
             out.append(cls(http, settings, env, matchers=matchers))
         elif cls is LemmySource:
             out.append(cls(http, settings, env, matchers=matchers, topic_filter=topic_filter))
-        elif cls in (BlueskyFirehoseSource, HackerNewsSource, MastodonSource, NostrSource):
+        elif cls in (BlueskySource, BlueskyFirehoseSource, HackerNewsSource, MastodonSource, NostrSource):
             out.append(cls(http, settings, env, topic_filter=topic_filter))
         else:
             out.append(cls(http, settings, env))
@@ -136,6 +136,7 @@ def recheck_stored(store: Store, cfg: Config, tagger: LeanTagger, scorer: Scorer
         rec["score"] = total(rec["reasons"])
         aside = scorer.set_aside_reason(lean=rec["lean"], lean_terms=rec["lean_terms"], tactics=rec["tactics"],
                                         text=text, **facts)
+        rec["lean"], rec["lean_terms"] = tagger.label(text)
         if not cats or aside or rec["score"] < threshold:
             del store.flagged[key]
             removed += 1
@@ -146,7 +147,7 @@ def recheck_stored(store: Store, cfg: Config, tagger: LeanTagger, scorer: Scorer
         cats = static.categories(camp["text"])
         if cats or (camp.get("from_news") and (camp["categories"] != ["other"] or static.anchor.matches(camp["text"]))):
             camp["categories"] = cats or camp["categories"]
-            camp["lean"], camp["lean_terms"] = tagger.lean(camp["text"])
+            camp["lean"], camp["lean_terms"] = tagger.label(camp["text"])
             camp["tactics"] = tagger.tactics(camp["text"])
         else:
             del store.campaigns[cid]
@@ -168,11 +169,14 @@ def _facts_from_old_record(rec: dict[str, Any], coord_min: int) -> dict[str, Any
 
 
 def categorize(posts: list[Post], topic_filter: TopicFilter) -> list[Post]:
-    """Keeps only clearly political posts and sets their topics from what they say
-    (plus the thread or video title, for comment sources). Returns the kept posts."""
+    """Keeps only clearly political comments and sets their topics from what they say and
+    what they reply to (the post, story or video). Returns the kept ones."""
     kept = []
     for p in posts:
-        cats = topic_filter.categories(f"{_context_text(p.context)} {p.text}".strip())
+        if p.thread_topics:
+            cats = topic_filter.reply_categories(p.text, p.thread_topics)
+        else:
+            cats = topic_filter.categories(f"{_context_text(p.context)} {p.text}".strip())
         if cats:
             p.categories = cats
             kept.append(p)
@@ -229,10 +233,13 @@ def run(
                 existing.categories = list(dict.fromkeys(existing.categories + p.categories))
             else:
                 merged[p.key] = p
-    collected = len(merged)
+    # Only what people write under something else counts. Standalone posts are where the
+    # news feeds and headlines are; the collectors read them to find political threads.
+    comments = [p for p in merged.values() if p.is_comment]
+    collected = len(comments)
 
-    # 3. Analyse: keep only clearly political posts, then label and score them.
-    posts = categorize(list(merged.values()), topic_filter)
+    # 3. Analyse: keep only clearly political comments, then label and score them.
+    posts = categorize(comments, topic_filter)
     tagger = LeanTagger(cfg.lexicon)
     for p in posts:
         p.lean, p.lean_terms = tagger.lean(p.text)
@@ -241,9 +248,9 @@ def run(
     scoring = cfg.get("scoring", {}) or {}
     threshold = int(scoring.get("flag_threshold", 50))
     scorer = Scorer(scoring, {k: t.label for k, t in cfg.lexicon.tactics.items()})
-    rechecked_out = 0
+    rechecked_out = 0 if demo else store.keep_only_comments()
     if store.history.get("rules") != cfg.rules_id:
-        rechecked_out = recheck_stored(store, cfg, tagger, scorer, threshold)
+        rechecked_out += recheck_stored(store, cfg, tagger, scorer, threshold)
         store.history["rules"] = cfg.rules_id
     match_hours = float(cfg.get("campaigns.match_hours", 72))
     recent_cut = iso(now - timedelta(hours=match_hours)) or ""
@@ -252,6 +259,8 @@ def run(
         if r["key"] not in keys and (r.get("created_at") or "") >= recent_cut
     ]
     scorer.score_all(posts, now, recent, headline_titles, store.known_accounts)
+    for p in posts:
+        p.lean, p.lean_terms = tagger.label(p.text)       # after scoring: it plays no part in it
 
     # 4. Store.
     static = TopicFilter(cfg, {c.slug: KeywordMatcher(c.keywords) for c in cfg.categories})
@@ -319,6 +328,7 @@ def run(
         "seconds": round(time.monotonic() - started, 1),
         "collected": len(posts),
         "off_topic_dropped": collected - len(posts),
+        "standalone_dropped": len(merged) - collected,
         "new": new_posts,
         "flagged": flagged_now,
         "flagged_new": flagged_new,
