@@ -290,3 +290,6 @@ td.num, th.num { text-align: right; }
   .nav a { white-space: nowrap; padding: 6px 8px; font-size: 14px; }
   h1 { font-size: 22px; }
 }
+
+/* Without a minimum, phones squeeze this column to one word per line and rows get very tall. */
+.topics-cell { min-width: 220px; }

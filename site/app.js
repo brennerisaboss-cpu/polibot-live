@@ -488,7 +488,7 @@
           h("td", { class: "num", text: fmt(r.uses) }),
           h("td", { class: "num", text: lift }),
           h("td", null, sparkline(r.daily || [], 100, 24)),
-          showCats ? h("td", { class: "small" }, topicLinks(r.categories)) : null);
+          showCats ? h("td", { class: "small topics-cell" }, topicLinks(r.categories)) : null);
       }))));
   }
 
