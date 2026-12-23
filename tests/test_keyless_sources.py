@@ -224,6 +224,21 @@ def test_live_replies_take_the_topic_of_the_post_they_answer():
     assert aside.context == "Reply to: Cute cat" and aside.thread_topics == []
     assert sorted(asked) == sorted({politics, cats, shy})
 
+    # With no room to look up every thread, the busiest go first; afterwards the comments
+    # that were political by themselves still find out what they answer.
+    quiet = "at://did:plc:q/app.bsky.feed.post/root4"
+    known = {politics: "The Supreme Court ruled today", quiet: "Deportation flights again"}
+    http = FakeHttp({"getProfiles": {"profiles": []}, "getPosts": lambda url, kw: {
+        "posts": [{"uri": u, "record": {"text": known[u]}} for u in kw["params"]["uris"]]}})
+    events = [reply(1, "Lock him up already", politics), reply(2, "Shameful", politics),
+              reply(3, "The Supreme Court won't stop this", quiet), reply(4, "How sad", quiet + "x")]
+    posts, _ = firehose(FakeStream(events), http, slices=1, max_thread_lookups=1).collect(plan(), Deadline(60))
+    assert {p.text: p.context for p in posts} == {
+        "Lock him up already": "Reply to: The Supreme Court ruled today",
+        "Shameful": "Reply to: The Supreme Court ruled today",
+        "The Supreme Court won't stop this": "Reply to: Deportation flights again"}
+    assert next(p for p in posts if p.thread == quiet).categories == ["immigration", "courts-justice"]
+
 
 # ---------------- Lemmy ----------------
 def v4_view(n, content, minutes_ago, title="Border bill debate", bot=False, removed=False):

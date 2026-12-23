@@ -63,6 +63,10 @@ def test_lean_from_attacks_on_one_side(cfg):
         "Trump signs the bill. The weather was disgusting": "unclear",
         "This is corrupt": "unclear",
         "Trump meets Eisenkot in Florida": "unclear",
+        "Trump tries hard to win. Trump has spent a decade trying to destroy our democracy. When the Democrats "
+        "take power, they must act": "left",
+        "Trump is corrupt. Biden is corrupt": "unclear",
+        "Biden is senile. The Republicans must act": "right",
         "Trump is the most corrupt, dishonest president in US history": "left",
         "TRUMP CRIME FAMILY IN JAIL": "left",
         "Donald J. Trump and his criminal band will last for years": "left",

@@ -65,14 +65,16 @@ class LeanTagger:
     def attack(self, text: str) -> tuple[str, list[str]]:
         """(lean, [figure, word]) when a comment attacks figures of one side only."""
         norm = normalize(text).replace("_", " ")
-        named = [lean for lean, (figures, _) in self._attacks.items() if figures.search(norm)]
-        if len(named) != 1:
-            return "unclear", []
+        found: dict[str, list[str]] = {}
         for sentence in re.split(r"[.!?\n]+", norm):
+            named = [lean for lean, (figures, _) in self._attacks.items() if figures.search(sentence)]
+            if len(named) != 1 or named[0] in found:
+                continue                # "Trump calls Democrats corrupt": who says what is unclear
             for pattern in self._attacks[named[0]][1]:
                 if m := pattern.search(sentence):
-                    return named[0], [m.group("who").lower(), m.group("word").lower()]
-        return "unclear", []
+                    found[named[0]] = [m.group("who").lower(), m.group("word").lower()]
+                    break
+        return next(iter(found.items())) if len(found) == 1 else ("unclear", [])
 
     def lean(self, text: str) -> tuple[str, list[str]]:
         """Returns (lean, matched_terms). A lean needs more matches than any other lean."""

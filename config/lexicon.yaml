@@ -194,7 +194,8 @@ leans:
       - color revolution
 
 # A comment with none of the phrases above still takes a side when it attacks one: when one
-# of these words is said about figures of one side and nobody from the other is named.
+# of these words is said about figures of one side, in a sentence that names nobody from the
+# other, and the comment doesn't attack both.
 # This only sets the label shown; it plays no part in what is flagged.
 attacks:
   words: [corrupt, corruption, crook, crooks, crooked, criminal, criminals, traitor, traitors, treason, treasonous,

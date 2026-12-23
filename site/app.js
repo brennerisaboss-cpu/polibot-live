@@ -721,7 +721,7 @@
     root.dataset.theme = dark ? "light" : "dark";
     try { localStorage.setItem("polibot-theme", root.dataset.theme); } catch (e) {}
   });
-  window.addEventListener("hashchange", function () { route().then(function () { if (!/^#\/topic/.test(location.hash)) window.scrollTo(0, 0); }); });
+  window.addEventListener("hashchange", function () { route().then(function () { window.scrollTo(0, 0); }); });
   document.addEventListener("scroll", hideTip, { passive: true });
 
   loadIndex().then(route);

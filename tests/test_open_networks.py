@@ -218,7 +218,9 @@ def test_scams_under_political_posts_are_dropped():
                  "🚨 Wallet Snapshot Ready: Verify your on-chain activity to claim your allocation.",
                  "🔥 ETH Reward Alert: see if you are eligible", "Check my profile for more"):
         assert f.reply_categories(scam, ["elections"]) == [], scam
-    for fine in ("They should airdrop food instead", "Crypto is how they launder it", "Lock him up"):
+    for empty in ("👍😨🤔🤫", "😂 https://example.com/a.gif", "@someone.example.com 👏"):       # nothing is said
+        assert f.reply_categories(empty, ["elections"]) == [], empty
+    for fine in ("Traitor! 😡", "#traitor_trump", "They should airdrop food instead", "Crypto is how they launder it", "Lock him up"):
         assert f.reply_categories(fine, ["elections"])[0] == "elections", fine
 
 

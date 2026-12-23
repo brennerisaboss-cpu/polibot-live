@@ -108,6 +108,11 @@ _FOREIGN_COMMON = frozenset(
 _WORD_RE = re.compile(r"[^\W\d_](?:[^\W\d_]|['’])*")
 
 
+def has_words(text: str) -> bool:
+    """False for comments of only emoji, links or @names: they say nothing by themselves."""
+    return bool(re.search(r"[^\W\d_]{2}", MENTION_RE.sub(" ", URL_RE.sub(" ", text or ""))))
+
+
 def looks_english(text: str) -> bool:
     """False for text that clearly isn't English: mostly another alphabet, or among 8 or more
     words, under 1 in 10 is a common English word (English prose runs at 30-50%) or

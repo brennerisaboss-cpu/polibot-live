@@ -32,7 +32,7 @@ from typing import Iterable
 
 from .config import Config
 from .lean import LeanTagger
-from .text import KeywordMatcher, hashtags, looks_english
+from .text import KeywordMatcher, has_words, hashtags, looks_english
 
 
 LONG_TEXT = 100      # words
@@ -67,8 +67,9 @@ class TopicFilter:
         self.tagger = LeanTagger(cfg.lexicon)
 
     def readable(self, text: str) -> bool:
-        """False for text that isn't English and for adult spam."""
-        if not looks_english(text):
+        """False for text without a single word (only emoji, links or names), text that isn't
+        English, and adult spam."""
+        if not has_words(text) or not looks_english(text):
             return False
         adult = self.adult.matches(text) or bool(self.adult_tags & set(hashtags(text)))
         return not adult or self.anchor.matches(text)

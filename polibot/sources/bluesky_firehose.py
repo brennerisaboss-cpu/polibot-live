@@ -130,6 +130,12 @@ class BlueskyFirehoseSource(Source):
                 p.categories = self.topic_filter.categories(p.text)
             if p.categories:
                 kept.append(p)
+        # Comments in quieter threads, which were political by themselves: what do they answer?
+        unplaced = [p for p in kept if p.context == "reply" and not p.thread_topics]
+        place_in_threads(self.http, unplaced, self.topic_filter, len(unplaced), deadline, status)
+        for p in unplaced:
+            if p.thread_topics:
+                p.categories = self.topic_filter.reply_categories(p.text, p.thread_topics) or p.categories
         return kept
 
     def _read_slice(
