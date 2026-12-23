@@ -135,12 +135,19 @@ jobs:
 
       - name: Keep the schedule alive
         # GitHub pauses scheduled workflows in public repositories after 60 days without
-        # activity. Re-enabling the workflow through the API counts as activity.
+        # activity. Re-enabling the workflow through the API counts as activity. Once a month
+        # is enough: doing it after every update may restart GitHub's wait for the next
+        # scheduled start (none ever came within 4 hours of an update when it did).
         if: always()
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/update.yml/enable"
+        run: |
+          workflow="repos/${GITHUB_REPOSITORY}/actions/workflows/update.yml"
+          last=$(gh api "$workflow" --jq .updated_at)
+          days=$(( ($(date +%s) - $(date -d "$last" +%s)) / 86400 ))
+          echo "The schedule was last switched on or changed $days days ago"
+          if [ "$days" -ge 30 ]; then gh api -X PUT "$workflow/enable"; fi
 
   deploy:
     # Skipped (not failed) while GitHub Pages is switched off, so you don't get a
