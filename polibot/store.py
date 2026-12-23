@@ -112,6 +112,12 @@ def _keep_days(data: dict[str, Any], now: datetime, days: int) -> dict[str, Any]
     return {d: v for d, v in data.items() if d in keep}
 
 
+def _match_platforms(entry: dict[str, Any]) -> None:
+    """Drops from the per-platform counts the phrases no longer in the overall ones."""
+    for on in entry.get("by", {}).values():
+        on["df"] = {p: n for p, n in on["df"].items() if p in entry["df"]}
+
+
 class Store:
     def __init__(self, root: str | os.PathLike):
         self.dir = Path(root)
@@ -200,9 +206,11 @@ class Store:
         for cat in set(post.categories) | {"__all__"}:
             entry = bucket.setdefault(cat, {"docs": 0, "df": {}})
             entry["docs"] += 1
-            df = entry["df"]
-            for ph in phrases:
-                df[ph] = df.get(ph, 0) + 1
+            on = entry.setdefault("by", {}).setdefault(post.platform, {"docs": 0, "df": {}})
+            on["docs"] += 1
+            for df in (entry["df"], on["df"]):
+                for ph in phrases:
+                    df[ph] = df.get(ph, 0) + 1
 
     def add_signal(self, post: Post, phrases: set[str]) -> None:
         """Counts the phrases of a post from an account with bot-like signals."""
@@ -212,7 +220,10 @@ class Store:
         for cat in set(post.categories) | {"__all__"}:
             entry = bucket.setdefault(cat, {"docs": 0, "df": {}})
             entry["docs"] += 1
+            on = entry.setdefault("by", {}).setdefault(post.platform, {"docs": 0, "df": {}})
+            on["docs"] += 1
             for ph in phrases:
+                on["df"][ph] = on["df"].get(ph, 0) + 1
                 row = entry["df"].setdefault(ph, [0, [], {}])
                 row[0] += 1
                 if ref not in row[1] and len(row[1]) < 200:
@@ -336,6 +347,7 @@ class Store:
                     others = [c[cat]["df"] for d, c in self.signals.items() if d != day and cat in c]
                     entry["df"] = {p: v for p, v in entry["df"].items()
                                    if len(v[1]) > 1 or any(p in o for o in others)}
+                    _match_platforms(entry)
         for day, cats in self.baseline.items():
             for cat, entry in cats.items():
                 df = entry.get("df", {})
@@ -344,6 +356,7 @@ class Store:
                     for c in self.signals.values():
                         keep |= {p for p, v in c.get(cat, {}).get("df", {}).items() if len(v[1]) > 1}
                     entry["df"] = {p: c for p, c in df.items() if p in keep}
+                    _match_platforms(entry)
 
         oldest = (now - timedelta(days=history_days)).strftime("%Y-%m-%d")
         self.history["days"] = {d: v for d, v in self.history["days"].items() if d >= oldest}

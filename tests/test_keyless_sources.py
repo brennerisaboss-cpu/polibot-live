@@ -206,7 +206,7 @@ def v3_view(n, content, minutes_ago):
 
 def lemmy(http, communities=("politics@lemmy.world", "nope@lemmy.world")):
     return LemmySource(http, {"instances": ["down.example", "lemmy.world"], "communities": list(communities),
-                              "pages_per_community": 2}, {}, matchers=matchers())
+                              "pages_per_community": 2, "network_pages": 0}, {}, matchers=matchers())
 
 
 def test_lemmy_v4(fake_http):
@@ -254,7 +254,8 @@ def test_lemmy_v3_fallback(fake_http):
 
     http = fake_http({"/api/v4/comment/list": v4, "/api/v3/comment/list": v3,
                       "/api/v3/user": {"person_view": {"counts": {"post_count": 2, "comment_count": 5000}}}})
-    src = LemmySource(http, {"instances": ["lemmy.world"], "communities": ["politics@lemmy.world"]}, {},
+    src = LemmySource(http, {"instances": ["lemmy.world"], "communities": ["politics@lemmy.world"],
+                             "network_pages": 0}, {},
                       matchers=matchers())
     posts, status = src.collect(plan(), Deadline(60))
     assert status.status == "ok", status.errors

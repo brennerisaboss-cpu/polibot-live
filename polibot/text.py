@@ -12,6 +12,9 @@ from typing import Iterable
 # Links, including the shortened form apps display ("apnews.com/article/nvid...").
 URL_RE = re.compile(r"https?://\S+|www\.\S+|(?<![\w@#.])(?:[a-z0-9-]+\.)+[a-z]{2,}/\S*", re.IGNORECASE)
 MENTION_RE = re.compile(r"(?<![\w@])@[\w.\-]+(?:@[\w.\-]+)?")
+# Nostr's codes for people (npub, nprofile) and for posts (note, nevent, naddr).
+NOSTR_PERSON_RE = re.compile(r"@?(?:nostr:)?\b(?:npub|nprofile)1[02-9ac-hj-np-z]{20,}", re.IGNORECASE)
+NOSTR_POST_RE = re.compile(r"(?:nostr:)?\b(?:note|nevent|naddr)1[02-9ac-hj-np-z]{20,}", re.IGNORECASE)
 HASHTAG_RE = re.compile(r"(?<![\w#])#(\w{2,})")
 TOKEN_RE = re.compile(r"#?[a-z0-9]+(?:['’\-][a-z0-9]+)*")
 WS_RE = re.compile(r"\s+")
@@ -94,17 +97,31 @@ _ENGLISH_COMMON = frozenset(
     have has had do does did will would can could should just about into over after what who which
     when where why how all any some more most very also only out up""".split()
 )
-_WORD_RE = re.compile(r"[a-zA-Z']+")
+# Everyday words of other languages written in the Latin alphabet.
+_FOREIGN_COMMON = frozenset(
+    """de la el los las en que del por con para una un es se su al como más pero est le les des du et une dans
+    pour pas sur qui ce au aux avec sont der die das und ist nicht ein eine mit von zu auf den dem auch sich il di
+    che non per sono della nel da os um uma não em na het een van niet op voor zijn och att det som är på
+    w z na nie się jest ve bir bu için""".split()
+) - _ENGLISH_COMMON
+_WORD_RE = re.compile(r"[^\W\d_][^\W\d_']*")
 
 
 def looks_english(text: str) -> bool:
-    """False for text that clearly isn't English: among 8 or more words, under 1 in 10 is a
-    common English word (English prose runs at 30-50%). Short posts and hashtag strings
-    are given the benefit of the doubt."""
-    words = [w.lower() for w in _WORD_RE.findall(URL_RE.sub(" ", HASHTAG_RE.sub(" ", text or "")))]
+    """False for text that clearly isn't English: mostly another alphabet, or among 8 or more
+    words, under 1 in 10 is a common English word (English prose runs at 30-50%) or
+    another language's common words are more frequent. Short posts and hashtag strings are
+    given the benefit of the doubt."""
+    # NFKC turns fancy "bold" letters into plain ones.
+    plain = unicodedata.normalize("NFKC", URL_RE.sub(" ", HASHTAG_RE.sub(" ", text or "")))
+    letters = [c for c in plain if c.isalpha()]
+    if sum(1 for c in letters if c > "\u024f") > len(letters) / 2:
+        return False
+    words = [w.lower() for w in _WORD_RE.findall(plain)]
     if len(words) < 8:
         return True
-    return sum(1 for w in words if w in _ENGLISH_COMMON) / len(words) >= 0.10
+    english = sum(1 for w in words if w in _ENGLISH_COMMON)
+    return english / len(words) >= 0.10 and english >= sum(1 for w in words if w in _FOREIGN_COMMON)
 
 
 def opinion_cues(text: str) -> list[str]:
@@ -127,7 +144,8 @@ def opinion_cues(text: str) -> list[str]:
 
 def mask_mentions(text: str) -> str:
     """Replaces @usernames, so other people's names aren't stored or shown."""
-    return MENTION_RE.sub("@user", text or "")
+    text = NOSTR_POST_RE.sub("[quoted post]", NOSTR_PERSON_RE.sub("@user", text or ""))
+    return MENTION_RE.sub("@user", text)
 
 
 def fingerprint(text: str, min_words: int = 8) -> str:
@@ -165,6 +183,7 @@ def normalize(text: str) -> str:
     text = unicodedata.normalize("NFKC", text or "")
     text = text.replace("’", "'").replace("‘", "'")
     text = URL_RE.sub(" ", text)
+    text = NOSTR_POST_RE.sub(" ", NOSTR_PERSON_RE.sub(" ", text))
     text = MENTION_RE.sub(" ", text)
     return WS_RE.sub(" ", text.lower()).strip()
 

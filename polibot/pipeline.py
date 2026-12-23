@@ -18,8 +18,8 @@ from .phrases import features
 from .relevance import TopicFilter
 from .report import build as build_report, compute_phrases
 from .scoring import Scorer, total
-from .sources import (ALL_SOURCES, BlueskyFirehoseSource, CategoryPlan, CollectionPlan, Deadline, LemmySource,
-                      RedditSource, Source)
+from .sources import (ALL_SOURCES, BlueskyFirehoseSource, CategoryPlan, CollectionPlan, Deadline, HackerNewsSource,
+                      LemmySource, MastodonSource, NostrSource, RedditSource, Source)
 from .store import Store
 from .text import URL_RE, KeywordMatcher, fingerprint
 from .topics import TopicSnapshot, discover
@@ -81,9 +81,11 @@ def default_sources(
     out: list[Source] = []
     for cls in ALL_SOURCES:
         settings = cfg.get(f"sources.{cls.name}", {}) or {}
-        if cls in (RedditSource, LemmySource):
+        if cls is RedditSource:
             out.append(cls(http, settings, env, matchers=matchers))
-        elif cls is BlueskyFirehoseSource:
+        elif cls is LemmySource:
+            out.append(cls(http, settings, env, matchers=matchers, topic_filter=topic_filter))
+        elif cls in (BlueskyFirehoseSource, HackerNewsSource, MastodonSource, NostrSource):
             out.append(cls(http, settings, env, topic_filter=topic_filter))
         else:
             out.append(cls(http, settings, env))

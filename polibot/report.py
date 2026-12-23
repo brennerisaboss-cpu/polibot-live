@@ -18,7 +18,9 @@ from .store import Store
 PLATFORM_LABELS = {
     "bluesky": "Bluesky",
     "mastodon": "Mastodon",
+    "nostr": "Nostr",
     "lemmy": "Lemmy",
+    "hackernews": "Hacker News",
     "reddit": "Reddit",
     "youtube": "YouTube",
     "x": "X",

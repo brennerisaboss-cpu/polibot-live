@@ -67,6 +67,8 @@ class Account:
     followers: int | None = None
     following: int | None = None
     posts: int | None = None
+    # Posts in the last 24 hours, for networks that don't give a sign-up date (Nostr).
+    posts_24h: int | None = None
     has_avatar: bool | None = None
     has_bio: bool | None = None
     declared_bot: bool | None = None
@@ -84,7 +86,7 @@ class Account:
     def posts_per_day(self, now: datetime) -> float | None:
         age = self.age_days(now)
         if age is None or self.posts is None:
-            return None
+            return float(self.posts_24h) if self.posts_24h is not None else None
         return self.posts / max(age, 1.0)
 
 

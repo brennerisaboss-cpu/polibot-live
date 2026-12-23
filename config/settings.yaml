@@ -38,11 +38,34 @@ sources:
     max_profiles: 2500          # author profiles looked up per run
 
   mastodon:
-    # No credentials needed. Servers that refuse anonymous hashtag reads are skipped.
+    # No credentials needed. Servers that refuse anonymous reads are skipped.
     enabled: true
-    instances: [mastodon.social, mastodon.online, mstdn.social, mas.to, mastodon.world]
-    hashtags_per_category: 2
+    instances: [mastodon.social, mastodon.online, mas.to, mastodon.world, c.im, techhub.social, newsie.social,
+                journa.host, universeodon.com, mastodonapp.uk, mastodon.scot, kolektiva.social,
+                social.vivaldi.net, mindly.social, mstdn.social, masto.ai, mstdn.party]
+    hashtags_per_category: 4
     pages_per_hashtag: 2        # 40 posts per page
+    trending_threads: 60        # trending political posts whose replies are read (max 60 replies each)
+    public_samples: 10          # samples of 40 posts per server from its public timeline
+
+  nostr:
+    # An open network of relays: no accounts, no company, no keys. Many bots, and a crowd
+    # that leans more libertarian and right than Bluesky or Mastodon.
+    enabled: true
+    relays: [relay.ditto.pub, nos.lol, relay.damus.io, relay.primal.net, nostr.mom, nostr.bitcoiner.social]
+    profile_relays: [purplepag.es]
+    extra_hashtags: [trump, maga, democrats, republicans, usa, news, freedom, epstein, government]
+    notes_per_request: 500
+    tag_pages: 4                # pages of hashtagged notes per relay
+    slices: 36                  # samples of all notes per relay, spread over the window
+    max_profiles: 1200
+    retry_wait_seconds: 5       # before asking a relay that refused once more
+
+  hackernews:
+    # Comments on Hacker News. No keys needed. Only clearly political ones are kept.
+    enabled: true
+    max_pages: 8                # 1,000 comments per page (a day has about 5,000)
+    max_profiles: 400
 
   reddit:
     # Needs an approved Reddit API app: secrets REDDIT_CLIENT_ID, REDDIT_CLIENT_SECRET
@@ -78,14 +101,16 @@ sources:
 
   lemmy:
     # Lemmy: Reddit-like communities with real comment threads. No credentials needed.
-    # Reads the newest comments in these communities through the first server that answers.
+    # Reads the newest comments of the whole network, shared out between these servers.
     enabled: true
-    instances: [lemmy.world, lemmy.ml, sh.itjust.works, lemmy.ca]
+    instances: [lemmy.world, sh.itjust.works, lemmy.ca, lemmy.zip, lemmy.ml]
+    network_pages: 200          # 50 comments per page, about 4 minutes of the network each
+    # Used only if no server offers the network-wide list.
     communities: [politics@lemmy.world, news@lemmy.world, world@lemmy.world,
                   usnews@lemmy.world, conservative@lemmy.world]
     comments_per_page: 50
     pages_per_community: 2
-    max_profiles: 200           # older servers need one extra request per account
+    max_profiles: 600           # older servers need one extra request per account
 
   x:
     # Needs an X API bearer token: secret X_BEARER_TOKEN. X bills per post read,

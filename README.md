@@ -5,7 +5,7 @@
 Every few hours, on its own, and with no API keys required:
 
 1. It reads political news feeds from outlets across the spectrum to work out what's trending.
-2. It collects public posts and comments on each topic from Bluesky (its search and its public live stream of every new post), Mastodon and Lemmy, plus Reddit, YouTube and X if you add keys for them, and keeps only the ones that are clearly political.
+2. It collects public posts and comments on each topic from Bluesky (its search and its public live stream of every new post), Mastodon, Nostr, Lemmy and Hacker News, plus Reddit, YouTube and X if you add keys for them, and keeps only the ones that are clearly political.
 3. It scores every comment for bot-like behaviour: new accounts, inhuman posting rates, missing profiles, and above all the **same message posted by many different accounts**.
 4. It finds **copied messages** (the same text from several accounts, even spread over days) and the **phrases** that accounts with bot-like signals use far more than everyone else, and tags each comment's **lean** (left, right, other) and **persuasion tactic** (discouraging voting, identity claims, dehumanizing language, conspiracy framing…), with a short note on the motive behind each tactic.
 5. Optionally, Claude writes a short, neutral summary of the narratives on each busy topic and their apparent goals.
@@ -41,11 +41,21 @@ Not needed: Bluesky's public live stream works without it. Logging in makes Blue
 | `X_BEARER_TOKEN` | Posts from X (Twitter) | Paid: X bills per post read. Capped at 300 posts per run by default (`sources.x.max_posts_per_run`). |
 | `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET` (and optionally `REDDIT_USER_AGENT`) | Newest comments in the political subreddits listed per topic | Needs an **approved** Reddit API app. Reddit now requires approval for API access and reportedly stopped accepting new requests in late 2026, so this is mainly useful if you already have access. |
 
-Bluesky's live stream, Mastodon and Lemmy need nothing.
+Bluesky's live stream, Mastodon, Nostr, Lemmy and Hacker News need nothing.
+
+| Network | What is read |
+|---|---|
+| Bluesky | Searches for each topic, and slices of the live stream of every new post |
+| Mastodon | Topic hashtags, samples of public timelines, and the replies under trending political posts |
+| Nostr | Topic hashtags and samples of all notes on several public relays |
+| Lemmy | The newest comments across the whole network of forums |
+| Hacker News | Every new comment |
+
+Facebook, Instagram, Threads, TikTok and Truth Social have no open, permitted way to read public comments, so they aren't covered.
 
 ### What to expect
 
-With no keys at all, each run scans tens of thousands of Bluesky posts plus Mastodon and Lemmy, keeps the few thousand that are clearly political, and flags from a few to a few dozen. Most accounts that score as bots on these networks are harmless news relays, which are set aside. What gets flagged is mostly reply-spam (one account pasting the same message into many threads) and brand-new accounts posting far more than a person plausibly would. Phrases need a few days of data before many stand out.
+With no keys at all, each run scans tens of thousands of posts and comments, mostly from Bluesky, keeps the few thousand that are clearly political, and flags from a few to a few dozen. Most accounts that score as bots on these networks are harmless news relays, which are set aside. What gets flagged is mostly reply-spam (one account pasting the same message into many threads) and brand-new accounts posting far more than a person plausibly would. Phrases need a few days of data before many stand out.
 
 For more volume: a **YouTube API key** (free) adds comment sections where a lot of political bot activity happens, a **Bluesky app password** (free) doubles what Bluesky search returns, and X adds the most but costs money.
 
@@ -111,7 +121,7 @@ When a word list or scoring rule changes, the next run re-checks everything alre
 ### Limits
 
 - A flag means *behaves like a bot*, not *is a bot*. Real people get flagged; careful bots get missed.
-- The sample is what each platform's search returns, not everything posted.
+- It's a sample of what is posted on these networks, not everything.
 - Word lists and patterns are English and U.S.-focused.
 
 ### Privacy
@@ -130,7 +140,7 @@ All of it is in plain files under [`config/`](config/), read fresh on every run:
 
 | File | What it controls |
 |---|---|
-| `topics.yaml` | The topic categories: names, keywords, search terms, Mastodon hashtags, subreddits |
+| `topics.yaml` | The topic categories: names, keywords, search terms, Mastodon and Nostr hashtags, subreddits |
 | `lexicon.yaml` | Left / right / other word lists, and the persuasion-tactic patterns with their motives |
 | `news_feeds.yaml` | The news feeds used to detect trending stories |
 | `settings.yaml` | Scoring weights and thresholds, how much to collect from each platform, retention, AI summary limits |
@@ -184,7 +194,7 @@ python -m pytest -q
 ```
 polibot/
   topics.py        news feeds → trending terms per topic
-  sources/         Bluesky (search and live stream), Mastodon, Lemmy, Reddit, YouTube, X collectors
+  sources/         Bluesky (search and live stream), Mastodon, Nostr, Lemmy, Hacker News, Reddit, YouTube, X collectors
   relevance.py     keeps only clearly political posts and picks their topics
   scoring.py       bot-likeness signals, copied messages, news relays
   dedupe.py        near-duplicate (copy-paste) detection with MinHash

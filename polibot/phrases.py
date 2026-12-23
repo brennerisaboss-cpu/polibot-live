@@ -4,6 +4,9 @@ For a topic and a time window it compares how often a phrase appears in posts fr
 accounts with bot-like signals against all other posts on that topic, using a smoothed
 log-odds ratio with a z-score. A phrase must be used by several different accounts, so one
 prolific account can't make a phrase "trend" on its own.
+
+Networks have their own vocabulary ("bitcoin" is everywhere on Nostr), so "everyone else"
+is weighted to the same mix of platforms as the accounts it is compared with.
 """
 
 from __future__ import annotations
@@ -48,7 +51,7 @@ def _dedupe_related(main: str, related: list[str]) -> list[str]:
     return out
 
 
-def log_odds_z(f: int, n_f: int, r: int, n_r: int) -> float:
+def log_odds_z(f: float, n_f: float, r: float, n_r: float) -> float:
     """z-score of the log-odds ratio between two groups (Haldane-Anscombe smoothing)."""
     a, b = f + ALPHA, max(n_f - f, 0) + ALPHA
     c, d = r + ALPHA, max(n_r - r, 0) + ALPHA
@@ -118,6 +121,9 @@ def top_phrases(
     accounts: dict[str, set[str]] = {}
     leans: dict[str, Counter] = {}
     base: Counter = Counter()
+    sig_docs: Counter = Counter()                  # platform -> posts, for each side
+    rest_docs: Counter = Counter()
+    rest_by: dict[str, Counter] = {}               # platform -> phrase -> posts by others
     n_sig = n_all = 0
     for day in days:
         sig, bas = signals.get(day, {}).get(category), baseline.get(day, {}).get(category)
@@ -126,11 +132,28 @@ def top_phrases(
         n_sig += int(sig["docs"])
         n_all += int(bas["docs"])
         base.update(bas["df"])
+        for platform, on in bas.get("by", {}).items():
+            mine = sig.get("by", {}).get(platform, {"docs": 0, "df": {}})
+            sig_docs[platform] += mine["docs"]
+            rest_docs[platform] += on["docs"] - mine["docs"]
+            others = rest_by.setdefault(platform, Counter())
+            others.update(on["df"])
+            others.subtract(mine["df"])
         for ph, (n, refs, by_lean) in sig["df"].items():
             uses[ph] += n
             accounts.setdefault(ph, set()).update(refs)
             leans.setdefault(ph, Counter()).update(by_lean)
     n_rest = max(n_all - n_sig, 1)
+
+    def expected(ph: str) -> float:
+        """How many of the others' posts would hold the phrase if they came from the same
+        mix of platforms as the accounts with bot-like signals."""
+        rest = max(int(base.get(ph, 0)) - uses[ph], 0)
+        known_docs = sum(n for pl, n in sig_docs.items() if rest_docs[pl] >= 20)
+        if not known_docs:
+            return rest                            # too little to weigh by platform
+        return n_rest * sum(n / known_docs * max(rest_by[pl][ph], 0) / rest_docs[pl]
+                            for pl, n in sig_docs.items() if n and rest_docs[pl] >= 20)
 
     def loaded(ph: str) -> bool:
         return any(_contains(ph, t) for t in lex) or any(p.fullmatch(ph) for p in patterns)
@@ -145,7 +168,7 @@ def top_phrases(
             continue
         if not is_loaded and (known.only(ph) or known.cuts(ph, uses)):
             continue
-        rest = max(int(base.get(ph, 0)) - n, 0)
+        rest = expected(ph)
         z = log_odds_z(n, n_sig, rest, n_rest)
         lift = (n / n_sig) / (rest / n_rest) if rest else None
         if z < min_z or (lift is not None and lift < min_lift):

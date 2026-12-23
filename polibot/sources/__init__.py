@@ -3,13 +3,17 @@
 from .base import CategoryPlan, CollectionPlan, Deadline, Source, SourceStatus
 from .bluesky import BlueskySource
 from .bluesky_firehose import BlueskyFirehoseSource
+from .hackernews import HackerNewsSource
 from .lemmy import LemmySource
 from .mastodon import MastodonSource
+from .nostr import NostrSource
 from .reddit import RedditSource
 from .x import XSource
 from .youtube import YouTubeSource
 
-ALL_SOURCES = [BlueskySource, BlueskyFirehoseSource, MastodonSource, LemmySource, RedditSource, YouTubeSource, XSource]
+# The first six need no keys.
+ALL_SOURCES = [BlueskySource, BlueskyFirehoseSource, MastodonSource, NostrSource, LemmySource, HackerNewsSource,
+               RedditSource, YouTubeSource, XSource]
 
 __all__ = [
     "ALL_SOURCES",
@@ -18,8 +22,10 @@ __all__ = [
     "CategoryPlan",
     "CollectionPlan",
     "Deadline",
+    "HackerNewsSource",
     "LemmySource",
     "MastodonSource",
+    "NostrSource",
     "RedditSource",
     "Source",
     "SourceStatus",

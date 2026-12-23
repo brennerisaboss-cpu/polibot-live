@@ -17,7 +17,7 @@
     unclear: "No clear lean",
     mixed: "Used with several leans",
   };
-  var PLATFORM = { bluesky: "Bluesky", bluesky_live: "Bluesky (live stream)", mastodon: "Mastodon", lemmy: "Lemmy", reddit: "Reddit", youtube: "YouTube", x: "X", demo: "Demo" };
+  var PLATFORM = { bluesky: "Bluesky", bluesky_live: "Bluesky (live stream)", mastodon: "Mastodon", nostr: "Nostr", lemmy: "Lemmy", hackernews: "Hacker News", reddit: "Reddit", youtube: "YouTube", x: "X", demo: "Demo" };
   var REFRESH_MS = 5 * 60 * 1000;
 
   var state = { index: null, cats: {}, phrases: null, lastGenerated: null };
@@ -627,7 +627,7 @@
       h("h2", { text: "1. Find what's in the news" }),
       h("p", { text: "It reads political news feeds from outlets across the spectrum and picks out terms that at least two different outlets are using. Those terms are added to each topic's searches, so the site follows the news without anyone updating it." }),
       h("h2", { text: "2. Collect comments" }),
-      h("p", { text: "It reads public posts and replies from Bluesky (its search and its public live stream of every new post), Mastodon and Lemmy, plus Reddit, YouTube and X when the site owner has added API keys, always through each platform's official interfaces. From the live stream it keeps only English posts that are clearly about a topic: a topic word plus a political word, a specific term, or two topic words. Only public content is read." }),
+      h("p", { text: "It reads public posts and replies from Bluesky (its search and its public live stream of every new post), Mastodon (topic hashtags, public timelines and the replies under trending political posts), Nostr (an open network with no owner), Lemmy (a network of forums) and Hacker News. Reddit, YouTube and X are added when the site owner has API keys for them. Everything is read through interfaces the networks offer for this. It keeps only English posts that are clearly about a topic: a topic word plus a political word, a specific term, or two topic words. Only public content is read." }),
       h("h2", { text: "3. Score how bot-like each comment is" }),
       h("p", { text: "Each comment gets points for the signals below. A comment is flagged at " + set.flag_threshold + " points and called highly bot-like at " + set.high_threshold + ". No single signal is enough: a comment needs several." }),
       h("table", null, h("thead", null, h("tr", null, h("th", { text: "Signal" }), h("th", { class: "num", text: "Points" }))),
@@ -635,16 +635,16 @@
       h("p", { text: "Only clearly political posts are kept: a specific topic keyword, or an everyday one (court, border, prices…) backed by a second keyword, a political word like “Congress”, or political framing. Posts not in English are dropped." }),
       h("p", { text: "Most accounts that score as bots only relay the news: headline bots, RSS mirrors, bill trackers. Their posts are counted but not shown unless they push a message, meaning a persuasion tactic or two different loaded terms. Posts that just repeat the headline of the page they link to are treated the same way, whoever posts them." }),
       h("h2", { text: "4. Find copied messages and pushed phrases" }),
-      h("p", { text: "A copied message is the same text from at least " + set.coordination_min_accounts + " accounts on one platform within three days. Shared headlines don't count, and neither does one person posting to several networks. Real people also copy messages, for petitions or call-your-senator drives, so each one shows how many of its accounts look bot-like." }),
-      h("p", { text: "A pushed phrase is one that accounts with bot-like signals (" + set.signal_threshold + "+ points, news relays excluded) use much more than everyone else on the same topic, by a margin unlikely to be chance. Names on their own, like “White House”, are left out. That bar is lower than the one for flagging a comment, because it compares groups and says nothing about any single account. A few phrases will still be coincidences." }),
+      h("p", { text: "A copied message is the same text from at least " + set.coordination_min_accounts + " accounts on one platform within three days. Shared headlines don't count, and neither do items that only news feeds carry or one person posting to several networks. Real people also copy messages, for petitions or call-your-senator drives, so each one shows how many of its accounts look bot-like." }),
+      h("p", { text: "A pushed phrase is one that accounts with bot-like signals (" + set.signal_threshold + "+ points, news relays excluded) use much more than everyone else on the same topic, by a margin unlikely to be chance. The comparison allows for each network having its own vocabulary. Names on their own, like “White House”, are left out. That bar is lower than the one for flagging a comment, because it compares groups and says nothing about any single account. A few phrases will still be coincidences." }),
       h("h2", { text: "5. Label the lean and tactic" }),
       h("p", { text: "The lean label describes the framing of a comment — the loaded terms it uses — using public word lists for each side. It does not say who wrote it: bots often pose as the other side, and terms get used ironically. “Other” covers disengagement messages (“both parties are the same, don't vote”) and phrasing typical of foreign state media. Tactics (identity claims, discouraging voting, dehumanizing language, conspiracy framing, and more) come from patterns documented in research on influence operations; each one shows why it is used." }),
       h("p", { text: "If the site owner has added a Claude API key, Claude also reads each busy topic's flagged comments once a day, summarises the narratives and their apparent goals, and labels each comment's lean. Those labels are marked “AI”." }),
       h("h2", { text: "Limits — please read" }),
       h("ul", null,
         h("li", { text: "A flag means “behaves like a bot”, not “is a bot”. New, enthusiastic or very active real people can be flagged. Sophisticated bots that look human will be missed." }),
-        h("li", { text: "The sample is what each platform's search returns for our queries, not everything posted. Counts show relative activity, not totals." }),
-        h("li", { text: "Platforms differ in what they reveal about accounts, so scores are most informative within a platform." }),
+        h("li", { text: "This is a sample of what is posted on these networks, not everything. Facebook, Instagram, TikTok and Truth Social offer no open way to read them, so they are not covered. Counts show relative activity, not totals." }),
+        h("li", { text: "Platforms differ in what they reveal about accounts, so scores are most informative within a platform. Nostr has no sign-up dates or follower counts, and Hacker News has no profile pictures or follower counts." }),
         h("li", { text: "Word lists and patterns are English and U.S.-focused." })),
       h("h2", { text: "Privacy" }),
       h("p", { text: "Usernames are not shown: each account appears as a short code, and @mentions inside comments are masked. Each shown comment does link to the original so anyone can check it in context, and that link leads to the account that posted it (on Mastodon the address itself contains the username). For posts that aren't shown, only phrase counts and one-way codes are kept, not the text, the author or the address. Shown comments are removed after " + set.retention_days + " days." }),

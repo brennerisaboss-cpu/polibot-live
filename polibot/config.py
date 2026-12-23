@@ -15,7 +15,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG_DIR = ROOT / "config"
 # Raise this when code changes what gets flagged, so stored flags are re-checked once.
-RULES_VERSION = 3
+RULES_VERSION = 4
 
 
 @dataclass
@@ -58,6 +58,9 @@ class Config:
     anchors: list[str] = field(default_factory=list)
     weak_terms: list[str] = field(default_factory=list)
     product_terms: list[str] = field(default_factory=list)
+    ambiguous_terms: list[str] = field(default_factory=list)
+    finance_terms: list[str] = field(default_factory=list)
+    adult_terms: list[str] = field(default_factory=list)
 
     @property
     def rules_id(self) -> str:
@@ -154,4 +157,7 @@ def load_config(config_dir: str | os.PathLike | None = None) -> Config:
         anchors=_str_list(topics.get("political_anchors")),
         weak_terms=_str_list(topics.get("weak_terms")),
         product_terms=_str_list(topics.get("product_terms")),
+        ambiguous_terms=_str_list(topics.get("ambiguous_terms")),
+        finance_terms=_str_list(topics.get("finance_terms")),
+        adult_terms=_str_list(topics.get("adult_terms")),
     )

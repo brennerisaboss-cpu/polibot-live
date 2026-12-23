@@ -181,7 +181,11 @@ class Scorer:
             elif age < 90:
                 self._add(post, "new_account_90d", f"Account is {_days(age)} old")
         ppd = a.posts_per_day(now)
-        if ppd is not None and age is not None and age >= 1:
+        if age is None and a.posts_24h is not None:
+            if a.posts_24h > 72:
+                self._add(post, "very_high_volume" if a.posts_24h > 144 else "high_volume",
+                          f"At least {a.posts_24h} posts in the last 24 hours")
+        elif ppd is not None and age is not None and age >= 1:
             if ppd > 144:
                 self._add(post, "very_high_volume", f"Averages {ppd:,.0f} posts a day (one every {1440 / ppd:.0f} min)")
             elif ppd > 72:
@@ -215,7 +219,8 @@ class Scorer:
         self, posts: list[Post], group_of: dict[int, list[int]], crowds: dict[int, dict[str, set[str]]],
         prints: list[str], account_points: dict[str, int],
     ) -> list[dict[str, Any]]:
-        """One entry per message posted by at least coord_min accounts on one platform."""
+        """One entry per message posted by at least coord_min accounts on one platform,
+        except items that only news relays carry (the same rule as for single posts)."""
         out = []
         done: set[int] = set()
         for i, crowd in crowds.items():
@@ -224,6 +229,9 @@ class Scorer:
             members = [j for j in group_of.get(i, [i]) if j < len(posts)]
             done.update(members)
             mine = [posts[j] for j in members]
+            # News bots and link feeds carrying the same item, with no message of their own.
+            if all(p.set_aside for p in mine) and any(p.facts["automated"] or p.facts["feed"] for p in mine):
+                continue
             suspicious = {p.account.ref for p in mine if account_points.get(p.account.ref, 0) >= 20}
             out.append({
                 "posts": mine,

@@ -9,7 +9,7 @@
 #                        capitalization (so "my house" doesn't count as Congress).
 #   search_terms         queries sent to Bluesky / X / YouTube. A few are used per run,
 #                        rotating, plus whatever is trending in the news for this category.
-#   hashtags             Mastodon hashtag timelines to read (without the #).
+#   hashtags             Mastodon and Nostr hashtags to read (without the #).
 #   subreddits           Reddit communities to read (only used if Reddit credentials exist).
 #
 # The special category "other" collects trending political news that matches no
@@ -27,11 +27,30 @@ weak_terms: [vote, voting, polls, primary, primaries, campaign, candidate, borde
   firearm, firearms, vaccine, vaccines, pandemic, measles, healthcare, health care, trans, gay,
   diversity, racism, racist, censorship, emissions, renewable, renewables, economy, economic,
   inflation, recession, unemployment, deficit, =Fed, climate, social media, media, wind power, woke,
-  stock market, interest rates, insurance premiums, drug prices, public health, free speech]
+  stock market, interest rates, insurance premiums, drug prices, public health, free speech,
+  China, Chinese, Taiwan, undocumented, CRT, drilling]
 
 # Weak terms that only name a product. Two of them together ("AI tools for social media")
-# are still an advert, so they need a different topic keyword or political words.
+# are still an advert, and so is one beside an ambiguous word ("AI for your budget").
 product_terms: [AI, artificial intelligence, social media, media, TikTok, =Meta, Facebook, Twitter, X.com]
+
+# Weak terms with a common meaning outside politics ("primary colour", "price of oil").
+# Two of them count in a short post but not in a long one, where they turn up by chance.
+ambiguous_terms: [vote, voting, polls, primary, primaries, campaign, candidate, border, visa, visas, =House,
+  President, budget, cabinet, court, judge, judges, ruling, gun, guns, shooting, shootings, oil, gas, solar,
+  carbon, prices, wages, jobs, EV, EVs, China, Chinese, Taiwan, undocumented, CRT, trans, gay, healthcare,
+  health care, economic, vaccine, vaccines, drilling]
+
+# Crypto news is full of everyday topic words ("voting rights", "interest rates", DOGE).
+# A post with one of these words needs a specific topic keyword or a political word.
+finance_terms: [bitcoin, BTC, crypto, cryptocurrency, cryptocurrencies, stablecoin, stablecoins, blockchain,
+  Ethereum, ETH, tokenized, tokenization, altcoin, altcoins, memecoin, memecoins, dogecoin, NFT, NFTs, DeFi,
+  Binance, Coinbase, Solana, XRP, airdrop]
+
+# Adult spam often borrows topic words ("#trans"). A post with one of these words or hashtags
+# is dropped unless it also has a political word ("Congress debates an OnlyFans tax").
+adult_terms: [nsfw, onlyfans, chaturbate, fansly, hentai, femboy, shemale, ladyboy, tgirl, camgirl, camgirls,
+  transmodel, "#porn", "#xxx", "#nude", "#nudes", "#sexy", "#milf", "#onlyfans", "live sex"]
 
 political_anchors: [Trump, Biden, Harris, Vance, Obama, Congress, Senate, senator, senators,
   congressman, congresswoman, Democrats, Democrat, Republicans, Republican, GOP, MAGA,

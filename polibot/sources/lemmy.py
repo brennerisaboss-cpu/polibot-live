@@ -1,7 +1,9 @@
 """Lemmy: federated, Reddit-like communities with real comment threads. No credentials.
 
-Reads the newest comments in the configured communities through the first server that
-answers. Lemmy servers run one of two API generations, and this handles both:
+Servers copy each other's communities, so any big server lists the newest comments of
+the whole network. That list is read back to the previous run, with the pages shared out
+between the servers that answer. If none of them offers it, the communities named in the
+settings are read instead. Lemmy servers run one of two API generations, and this handles both:
 
 - v4 (Lemmy 1.x):  /api/v4/comment/list  -> {"items": [...], "next_page": cursor}
                    fields: published_at, creator.ap_id, creator.post_count/comment_count
@@ -14,10 +16,12 @@ Type references: https://github.com/LemmyNet/lemmy-js-client (main and release/v
 from __future__ import annotations
 
 import re
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 from ..http import HttpError
 from ..models import Account, Post, parse_time
+from ..relevance import TopicFilter
 from ..text import URL_RE, KeywordMatcher
 from .base import CollectionPlan, Deadline, Source, SourceStatus
 
@@ -28,24 +32,29 @@ class LemmySource(Source):
     name = "lemmy"
     label = "Lemmy"
 
-    def __init__(self, *args: Any, matchers: dict[str, KeywordMatcher] | None = None, **kwargs: Any):
+    def __init__(self, *args: Any, matchers: dict[str, KeywordMatcher] | None = None,
+                 topic_filter: TopicFilter | None = None, **kwargs: Any):
         super().__init__(*args, **kwargs)
+        self.topic_filter = topic_filter
         self.matchers = matchers or {}
         self.api: dict[str, str] = {}  # instance -> "v4" | "v3"
 
     def available(self) -> tuple[bool, str]:
-        if not self.settings.get("communities"):
+        if not self.settings.get("communities") and int(self.settings.get("network_pages", 150)) <= 0:
             return False, "No Lemmy communities listed in config/settings.yaml"
         return True, ""
 
     # ---------- requests ----------
     def _comments(self, instance: str, community: str, page: Any, status: SourceStatus) -> tuple[list[dict], Any]:
-        """One page of newest comments: (comment views, next page token or None)."""
+        """One page of newest comments: (comment views, next page token or None). An empty
+        community name means the whole network."""
         limit = max(1, min(int(self.settings.get("comments_per_page", 50)), 50))
         versions = [self.api[instance]] if instance in self.api else ["v4", "v3"]
         last_exc: HttpError | None = None
         for ver in versions:
-            params: dict[str, Any] = {"community_name": community, "limit": limit}
+            params: dict[str, Any] = {"limit": limit}
+            if community:
+                params["community_name"] = community
             if ver == "v4":
                 params.update({"sort": "new", "type_": "all"})
                 if page:
@@ -87,11 +96,90 @@ class LemmySource(Source):
         except (TypeError, ValueError):
             return None
 
+    # ---------- the whole network ----------
+    def _read_network(
+        self, instances: list[str], plan: CollectionPlan, deadline: Deadline, status: SourceStatus
+    ) -> tuple[dict[str, Post], int, list[str]]:
+        """(posts, comments read, servers used)"""
+        max_pages = int(self.settings.get("network_pages", 150))
+        if max_pages <= 0:
+            return {}, 0, []
+
+        def answers(instance: str) -> bool:
+            try:
+                return bool(self._comments(instance, "", None, status)[0])
+            except HttpError:
+                return False
+
+        with ThreadPoolExecutor(max_workers=max(len(instances), 1)) as pool:
+            up = [i for i, ok in zip(instances, pool.map(answers, instances)) if ok]
+        # Older servers (v3) use page numbers, so they can share the work. Newer ones must
+        # be read page after page, so there one server does it all.
+        numbered = [i for i in up if self.api.get(i) == "v3"]
+        servers = numbered or up[:1]
+
+        def read(job: tuple[int, str]) -> tuple[list[tuple[Post, Any]], int]:
+            offset, instance = job
+            found: list[tuple[Post, Any]] = []
+            seen = 0
+            page: Any = 1 + offset if numbered else None
+            step = len(servers)
+            for _ in range(max(max_pages // step, 1)):
+                if deadline.passed():
+                    break
+                try:
+                    items, following = self._comments(instance, "", page, status)
+                except HttpError as exc:
+                    status.error(f"{instance}: {exc}")
+                    break
+                seen += len(items)
+                for view in items:
+                    post = self._parse(view, plan)
+                    if post is not None:
+                        found.append((post, (view.get("creator") or {}).get("id")))
+                oldest = min((t for v in items if (t := _published(v))), default=None)
+                if not items or oldest is None or oldest < plan.since or not following:
+                    break
+                page = page + step if numbered else following
+            return found, seen
+
+        posts: dict[str, Post] = {}
+        people: dict[str, tuple[str, Any]] = {}     # account -> (server, its id there)
+        total = 0
+        with ThreadPoolExecutor(max_workers=max(len(servers), 1)) as pool:
+            for instance, (found, seen) in zip(servers, pool.map(read, enumerate(servers))):
+                total += seen
+                for post, person in found:
+                    if post.key not in posts:
+                        posts[post.key] = post
+                        if post.account.posts is None and person is not None:
+                            people.setdefault(post.account.id, (instance, person))
+
+        def count(account: str) -> tuple[str, int | None]:
+            return account, None if deadline.passed() else self._post_counts(*people[account], status)
+
+        with ThreadPoolExecutor(max_workers=max(len(servers), 1)) as pool:
+            counts = dict(pool.map(count, list(people)[: int(self.settings.get("max_profiles", 200))]))
+        for post in posts.values():
+            if post.account.posts is None:
+                post.account.posts = counts.get(post.account.id)
+        return posts, total, servers
+
     # ---------- collection ----------
     def _collect(self, plan: CollectionPlan, deadline: Deadline, status: SourceStatus) -> list[Post]:
         instances = [str(i).strip().removeprefix("https://").strip("/") for i in self.settings.get("instances", [])]
         communities = [str(c).strip().lstrip("!") for c in self.settings.get("communities", [])]
         pages = max(int(self.settings.get("pages_per_community", 2)), 1)
+        found, total, servers = self._read_network(instances, plan, deadline, status)
+        if found:
+            status.message = f"Read {total:,} comments across the network through {', '.join(servers)}"
+            return list(found.values())
+        if total or not communities:
+            status.message = "Nothing political in the newest comments" if total else "No listed Lemmy server answered"
+            if not total:
+                status.error(status.message)
+            return []
+
         posts: dict[str, Post] = {}
         need_counts: dict[str, list[Post]] = {}
         person_ids: dict[str, Any] = {}
@@ -177,7 +265,12 @@ class LemmySource(Source):
             return None
         text = _MD_LINK_RE.sub(lambda m: f"{m.group(1)} {m.group(2)}", content)
         title = str(post.get("name") or "")
-        cats = [slug for slug, m in self.matchers.items() if slug != "other" and m.matches(f"{title} {text}")]
+        if self.topic_filter is not None:
+            cats = self.topic_filter.categories(f"{title} {text}")
+            if not cats:
+                return None
+        else:
+            cats = [slug for slug, m in self.matchers.items() if slug != "other" and m.matches(f"{title} {text}")]
         if not cats:
             if "other" in self.matchers and self.matchers["other"].matches(f"{title} {text}"):
                 cats = ["other"]
@@ -212,6 +305,11 @@ class LemmySource(Source):
             context=f"{where}: {title}".strip(": "),
             has_link=bool(URL_RE.search(text)),
         )
+
+
+def _published(view: dict[str, Any]) -> Any:
+    c = view.get("comment") or {}
+    return parse_time(c.get("published_at") or c.get("published"))
 
 
 def _api_error(exc: HttpError) -> bool:
