@@ -1,0 +1,6 @@
+requests>=2.31,<3
+PyYAML>=6.0,<7
+numpy>=1.26
+defusedxml>=0.7,<1
+anthropic>=2.22,<3
+websockets>=13,<18

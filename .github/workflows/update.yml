@@ -1,0 +1,171 @@
+name: Update dashboard
+
+# Aims for an update every 3 hours. GitHub starts scheduled runs late and drops some when
+# it is busy, so there are two chances per 3 hours; a run that comes too soon after the
+# last update stops within seconds. Can also be started by hand from the Actions tab.
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+    - cron: "47 1-22/3 * * *"
+  workflow_dispatch:
+    inputs:
+      start_fresh:
+        description: "Ignore saved state and start again from scratch (deletes collected history)"
+        type: boolean
+        default: false
+
+# Never run two updates at once; a scheduled run waits for a running one to finish.
+concurrency:
+  group: polibot-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    permissions:
+      contents: write   # save state to the `data` branch
+      actions: write    # keep the schedule from being auto-disabled (see last step)
+      pages: read       # check whether GitHub Pages is switched on
+    outputs:
+      pages: ${{ steps.pages.outputs.enabled }}
+      healthy: ${{ steps.health.outputs.healthy }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Restore saved state from the data branch
+        id: state
+        env:
+          START_FRESH: ${{ inputs.start_fresh }}
+        run: |
+          mkdir -p .state
+          echo "due=true" >> "$GITHUB_OUTPUT"
+          if [ "$START_FRESH" = "true" ]; then
+            echo "Starting fresh: saved state ignored."
+          elif git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
+            git fetch --depth=1 origin data
+            git archive FETCH_HEAD | tar -x -C .state
+            age=$(( $(date +%s) - $(git log -1 --format=%ct FETCH_HEAD) ))
+            echo "Restored state: $(du -sh .state | cut -f1), saved $(( age / 60 )) minutes ago"
+            if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$age" -lt 9000 ]; then
+              echo "due=false" >> "$GITHUB_OUTPUT"
+              echo "::notice title=Nothing to do::The last update is less than 2.5 hours old."
+            fi
+          else
+            echo "No data branch yet: starting fresh."
+          fi
+
+      - uses: actions/setup-python@v7
+        if: steps.state.outputs.due == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        if: steps.state.outputs.due == 'true'
+        run: pip install -r requirements.txt
+
+      - name: Collect and analyse
+        if: steps.state.outputs.due == 'true'
+        env:
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          REDDIT_USER_AGENT: ${{ secrets.REDDIT_USER_AGENT }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          POLIBOT_CONTACT: ${{ vars.POLIBOT_CONTACT }}
+        run: python -m polibot run --state .state --out _site/data
+
+      - name: Save state to the data branch
+        if: steps.state.outputs.due == 'true'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # The data branch holds a single commit that is replaced on every run, so the
+          # repository does not grow with every update. Daily history lives inside the files.
+          cd .state
+          rm -rf .git
+          git init -q -b data
+          git add -A
+          git -c user.name="polibot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "State as of $(date -u +%Y-%m-%dT%H:%MZ)"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" \
+            push -q --force "https://github.com/${GITHUB_REPOSITORY}.git" data
+
+      - name: Assemble website
+        if: steps.state.outputs.due == 'true'
+        run: |
+          mkdir -p _site
+          tar -C site --exclude=./data -cf - . | tar -C _site -xf -
+          ls -la _site _site/data | head -20
+
+      - name: Is GitHub Pages switched on?
+        id: pages
+        if: steps.state.outputs.due == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Only a definite "not found" means Pages is off; on any other answer, try to
+          # publish so a permissions hiccup can never silently stop the site updating.
+          if out=$(gh api "repos/${GITHUB_REPOSITORY}/pages" 2>&1) || ! grep -q "HTTP 404" <<<"$out"; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Website not published::GitHub Pages is off. Turn it on in Settings → Pages → Source: GitHub Actions. Data is still being collected."
+          fi
+
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.pages.outputs.enabled == 'true'
+        with:
+          path: _site
+
+      - name: Check health
+        id: health
+        if: steps.state.outputs.due == 'true'
+        run: |
+          if python -m polibot health --state .state; then
+            echo "healthy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "healthy=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Keep the schedule alive
+        # GitHub pauses scheduled workflows in public repositories after 60 days without
+        # activity. Re-enabling the workflow through the API counts as activity.
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/update.yml/enable"
+
+  deploy:
+    # Skipped (not failed) while GitHub Pages is switched off, so you don't get a
+    # failure email every 3 hours before setup is finished.
+    needs: update
+    if: needs.update.outputs.pages == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  health:
+    # Fails, so GitHub emails the repository owner, when 3 updates in a row collected
+    # nothing. Separate from the update, so the site still publishes with its last data.
+    needs: [update, deploy]
+    if: always() && needs.update.outputs.healthy == 'false'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: |
+          echo "::error::The last 3 updates collected nothing. Run the Check sources workflow to see why."
+          exit 1

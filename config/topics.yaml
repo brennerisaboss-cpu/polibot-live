@@ -1,0 +1,166 @@
+# Topic categories that the dashboard is organized by.
+#
+# Each category has:
+#   name / description   shown on the site
+#   keywords             used to sort news headlines and comments into this category.
+#                        Matching is whole-word and case-insensitive, EXCEPT for short
+#                        ALL-CAPS acronyms (e.g. "ICE", "DOJ") and words written with a
+#                        leading "=" (e.g. "=House"), which must match with the exact
+#                        capitalization (so "my house" doesn't count as Congress).
+#   search_terms         queries sent to Bluesky / X / YouTube. A few are used per run,
+#                        rotating, plus whatever is trending in the news for this category.
+#   hashtags             Mastodon hashtag timelines to read (without the #).
+#   subreddits           Reddit communities to read (only used if Reddit credentials exist).
+#
+# The special category "other" collects trending political news that matches no
+# category; its search terms come entirely from the news.
+
+# Every collected post must be clearly political to be kept (see polibot/relevance.py).
+# A topic keyword is enough on its own unless it is listed under weak_terms: those are
+# everyday words that need backing from a second topic keyword, a political anchor word
+# below, or political framing / a persuasion tactic from lexicon.yaml. This keeps out
+# "basketball court", "Gingerbread House", "Vice President of Sales" and "vote for my cat".
+weak_terms: [vote, voting, polls, primary, primaries, campaign, candidate, border, visa, visas,
+  prices, jobs, wages, taxes, gas, oil, solar, hurricane, wildfire, wildfires, carbon, court,
+  judge, judges, ruling, lawsuit, constitutional, =House, President, budget, cabinet,
+  AI, EV, EVs, =Meta, Facebook, Twitter, TikTok, crime, police, shooting, shootings, gun, guns,
+  firearm, firearms, vaccine, vaccines, pandemic, measles, healthcare, health care, trans, gay,
+  diversity, racism, racist, censorship, emissions, renewable, renewables, economy, economic,
+  inflation, recession, unemployment, deficit, =Fed, climate, social media, media, wind power, woke,
+  stock market, interest rates, insurance premiums, drug prices, public health, free speech]
+
+political_anchors: [Trump, Biden, Harris, Vance, Obama, Congress, Senate, senator, senators,
+  congressman, congresswoman, Democrats, Democrat, Republicans, Republican, GOP, MAGA,
+  White House, presidential, administration, governor, lawmakers, legislation,
+  politics, political, politician, politicians, government, federal, election, liberal,
+  liberals, conservative, conservatives, progressive, progressives, left-wing, right-wing,
+  partisan, bipartisan, Supreme Court, constitution, constitutional, democracy, fascism,
+  socialist, socialism, communist, impeach, impeachment]
+
+categories:
+  - slug: elections
+    name: Elections & Voting
+    description: Campaigns, candidates, voting rules, election results and claims about fraud.
+    keywords: [election, elections, ballot, ballots, voter, voters, voting, vote, polls, polling place,
+               primary, primaries, midterm, midterms, campaign, candidate, electoral, redistricting,
+               gerrymander, gerrymandering, mail-in, voter ID, recount, swing state, 2028]
+    search_terms: ["election", "voting", "ballots", "voter fraud", "2028 election", "redistricting"]
+    hashtags: [election, vote, voting, elections]
+    subreddits: [politics, PoliticalDiscussion, Conservative, moderatepolitics]
+
+  - slug: immigration
+    name: Immigration & Border
+    description: Border policy, deportations, ICE enforcement, asylum and citizenship.
+    keywords: [immigration, immigrant, immigrants, migrant, migrants, border, deportation, deportations,
+               deport, asylum, ICE, CBP, refugee, refugees, undocumented, illegal immigration,
+               birthright citizenship, green card, visa, visas, sanctuary city]
+    search_terms: ["immigration", "deportation", "ICE raids", "border", "asylum", "birthright citizenship"]
+    hashtags: [immigration, ice, deportation, border]
+    subreddits: [immigration, politics, Conservative]
+
+  - slug: economy
+    name: Economy, Prices & Trade
+    description: Inflation, jobs, tariffs, taxes, the Fed and cost of living.
+    keywords: [economy, economic, inflation, prices, tariff, tariffs, trade war, jobs report, unemployment,
+               recession, =Fed, Federal Reserve, interest rates, taxes, tax cut, tax cuts, stock market,
+               cost of living, gas prices, grocery prices, deficit, national debt, wages, minimum wage]
+    search_terms: ["tariffs", "inflation", "economy", "cost of living", "tax cuts", "recession"]
+    hashtags: [economy, tariffs, inflation]
+    subreddits: [Economics, economy, politics]
+
+  - slug: foreign-policy
+    name: Foreign Policy & Conflicts
+    description: Wars, alliances and diplomacy — Ukraine & Russia, Israel & Gaza, Iran, China & Taiwan, NATO.
+    keywords: [Ukraine, Ukrainian, Russia, Russian, Putin, Zelensky, Kremlin, Israel, Israeli, Gaza,
+               Hamas, Netanyahu, Palestinian, Palestinians, Iran, Iranian, Hezbollah, China, Chinese,
+               Taiwan, Beijing, NATO, ceasefire, sanctions, foreign aid, Venezuela, North Korea, Greenland]
+    search_terms: ["Ukraine", "Gaza", "Israel", "Russia", "China Taiwan", "NATO", "Iran"]
+    hashtags: [ukraine, gaza, israel, russia, nato]
+    subreddits: [worldnews, geopolitics, politics]
+
+  - slug: abortion
+    name: Abortion & Reproductive Rights
+    description: Abortion laws, court rulings, IVF, contraception and related ballot measures.
+    keywords: [abortion, abortions, pro-life, pro-choice, Roe, Dobbs, reproductive rights, reproductive,
+               IVF, mifepristone, contraception, Planned Parenthood, unborn, heartbeat bill]
+    search_terms: ["abortion", "pro-life", "reproductive rights", "mifepristone", "Planned Parenthood"]
+    hashtags: [abortion, prochoice, prolife, roevwade]
+    subreddits: [prochoice, prolife, politics]
+
+  - slug: guns-crime
+    name: Guns, Crime & Policing
+    description: Gun laws, shootings, crime rates, policing and the National Guard in cities.
+    keywords: [gun, guns, firearm, firearms, shooting, shootings, mass shooting, Second Amendment, 2A,
+               NRA, gun control, assault weapon, assault weapons, crime, crime rate, police, policing,
+               National Guard, cartel, cartels, fentanyl]
+    search_terms: ["gun control", "Second Amendment", "mass shooting", "crime", "police", "National Guard"]
+    hashtags: [guncontrol, 2a, gunviolence, police]
+    subreddits: [guns, politics, Conservative]
+
+  - slug: health
+    name: Health Care & Public Health
+    description: Health insurance, Medicaid, Medicare, ACA, vaccines and public-health agencies.
+    keywords: [health care, healthcare, Medicaid, Medicare, Obamacare, ACA, Affordable Care Act, vaccine,
+               vaccines, vaccination, CDC, FDA, HHS, RFK, Kennedy, measles, pandemic, insurance premiums,
+               drug prices, public health]
+    search_terms: ["Medicaid", "vaccines", "health care", "RFK Jr", "Obamacare", "measles"]
+    hashtags: [healthcare, vaccines, medicaid, publichealth]
+    subreddits: [health, politics, medicine]
+
+  - slug: climate-energy
+    name: Climate & Energy
+    description: Climate change, oil and gas, renewables, EVs, disasters and environmental rules.
+    keywords: [climate, climate change, global warming, emissions, carbon, fossil fuel, fossil fuels, oil,
+               natural gas, drilling, renewable, renewables, solar, wind power, EV, EVs, electric vehicle, EPA,
+               hurricane, wildfire, wildfires, energy prices, nuclear power]
+    search_terms: ["climate change", "drilling", "renewable energy", "EPA", "electric vehicles", "wildfire"]
+    hashtags: [climate, climatechange, energy, climatecrisis]
+    subreddits: [climate, energy, politics]
+
+  - slug: courts-justice
+    name: Courts, DOJ & Rule of Law
+    description: Supreme Court, prosecutions, the Justice Department, FBI, pardons and investigations.
+    keywords: [Supreme Court, SCOTUS, court, judge, judges, ruling, lawsuit, indictment, indicted,
+               DOJ, Justice Department, FBI, attorney general, prosecutor, prosecution, pardon, pardons,
+               impeachment, impeach, Epstein, subpoena, contempt, constitutional, unconstitutional]
+    search_terms: ["Supreme Court", "DOJ", "FBI", "indictment", "pardon", "Epstein files"]
+    hashtags: [scotus, supremecourt, doj, ruleoflaw]
+    subreddits: [law, politics, Conservative]
+
+  - slug: culture-rights
+    name: Civil Rights & Culture War
+    description: Race, gender, LGBTQ issues, DEI, religion, education and free-speech fights.
+    keywords: [DEI, diversity, woke, transgender, trans, LGBTQ, gay, racism, racist, civil rights,
+               affirmative action, critical race theory, CRT, book ban, book bans, school board,
+               religious freedom, Christian nationalism, free speech, censorship, cancel culture]
+    search_terms: ["DEI", "transgender", "woke", "free speech", "civil rights", "book bans"]
+    hashtags: [lgbtq, trans, dei, freespeech]
+    subreddits: [politics, Conservative, lgbt]
+
+  - slug: government
+    name: Congress, White House & Government
+    description: Congress, the President, the cabinet, shutdowns, budgets and federal workforce changes.
+    keywords: [Congress, Senate, =House, House Speaker, Speaker of the House, White House, President, executive order, executive orders,
+               shutdown, government shutdown, budget, spending bill, filibuster, cabinet, federal workers,
+               federal employees, DOGE, Republicans, Democrats, GOP]
+    search_terms: ["Congress", "White House", "executive order", "government shutdown", "Senate", "Trump"]
+    hashtags: [congress, senate, whitehouse, uspolitics]
+    subreddits: [politics, Conservative, moderatepolitics]
+
+  - slug: tech-media
+    name: Tech, AI & Media
+    description: AI policy, social-media platforms, misinformation, journalism and big tech regulation.
+    keywords: [AI, artificial intelligence, TikTok, =Meta, Facebook, Twitter, X.com, Musk, Zuckerberg,
+               misinformation, disinformation, deepfake, deepfakes, social media, Big Tech, antitrust,
+               journalists, press freedom, FCC]
+    search_terms: ["AI regulation", "misinformation", "TikTok ban", "Big Tech", "deepfake", "press freedom"]
+    hashtags: [ai, misinformation, bigtech, disinformation]
+    subreddits: [technology, politics, technews]
+
+  - slug: other
+    name: Other Trending
+    description: Trending political stories that don't fit the categories above, picked up from the news automatically.
+    keywords: []
+    search_terms: []
+    hashtags: [politics, uspol]
+    subreddits: [politics, news]

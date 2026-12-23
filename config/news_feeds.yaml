@@ -1,0 +1,39 @@
+# News feeds used to work out which political stories are trending right now.
+# The list deliberately mixes outlets from across the spectrum so that no single
+# outlet decides what counts as "trending". A term only counts as trending when
+# at least two different outlets use it.
+#
+# A feed that fails (moved, blocked, down) is skipped and reported on the site's
+# status panel; it never stops the run. Run `python -m polibot check-sources` to test.
+
+feeds:
+  - name: Google News (Politics search)
+    url: https://news.google.com/rss/search?q=politics+when:1d&hl=en-US&gl=US&ceid=US:en
+  - name: Google News (U.S.)
+    url: https://news.google.com/rss/headlines/section/topic/NATION?hl=en-US&gl=US&ceid=US:en
+  - name: AP News (via Google News)
+    url: https://news.google.com/rss/search?q=site:apnews.com+politics+when:1d&hl=en-US&gl=US&ceid=US:en
+  - name: Reuters (via Google News)
+    url: https://news.google.com/rss/search?q=site:reuters.com+politics+when:1d&hl=en-US&gl=US&ceid=US:en
+  - name: NPR Politics
+    url: https://feeds.npr.org/1014/rss.xml
+  - name: Politico
+    url: https://rss.politico.com/politics-news.xml
+  - name: The Hill
+    url: https://thehill.com/homenews/feed/
+  - name: Fox News Politics
+    url: https://moxie.foxnews.com/google-publisher/politics.xml
+  - name: CBS News Politics
+    url: https://www.cbsnews.com/latest/rss/politics
+  - name: NBC News Politics
+    url: https://feeds.nbcnews.com/nbcnews/public/politics
+  - name: ABC News Politics
+    url: https://abcnews.go.com/abcnews/politicsheadlines
+  - name: The Guardian US Politics
+    url: https://www.theguardian.com/us-news/us-politics/rss
+  - name: New York Post Politics
+    url: https://nypost.com/politics/feed/
+  - name: Washington Examiner
+    url: https://www.washingtonexaminer.com/feed/
+  - name: BBC US & Canada
+    url: https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml

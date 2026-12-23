@@ -1,0 +1,27 @@
+name: Tests
+
+on:
+  push:
+    branches-ignore: [data]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Python tests
+        run: python -m pytest -q
+      - name: Config files load
+        run: python -c "from polibot.config import load_config; c = load_config(); print(len(c.categories), 'categories,', len(c.feeds), 'feeds')"
+      - name: Website script parses
+        run: node --check site/app.js && node --check site/theme.js

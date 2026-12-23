@@ -1,0 +1,43 @@
+name: Check sources
+
+# Run by hand from the Actions tab to test every news feed and platform connection
+# (with whatever secrets are set). Collects a tiny sample and saves nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Collect as much as a real run and list the 40 highest-scoring posts"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Check feeds and platforms
+        env:
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          REDDIT_USER_AGENT: ${{ secrets.REDDIT_USER_AGENT }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          POLIBOT_CONTACT: ${{ vars.POLIBOT_CONTACT }}
+          FULL: ${{ inputs.full }}
+        run: |
+          if [ "$FULL" = "true" ]; then
+            python -m polibot check-sources --full --show 40
+          else
+            python -m polibot check-sources
+          fi

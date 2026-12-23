@@ -1,0 +1,291 @@
+# Word lists used to label the political lean and the persuasion tactic of a comment.
+#
+# IMPORTANT: these labels describe the FRAMING of a message, not who wrote it. Many
+# phrases are used ironically or by the other side quoting them. That is why the
+# site always shows the matched words next to the label, and why a comment needs
+# more matches for one side than the other to get a lean at all.
+#
+# Matching is whole-word and case-insensitive. Hashtags are matched with or without "#".
+# Edit freely: the pipeline reads this file on every run.
+
+leans:
+  left:
+    label: Left-leaning framing
+    terms:
+      # labels for opponents
+      - maga cult
+      - magats
+      - maga morons
+      - maga republicans
+      - trumpers
+      - trumpanzees
+      - rethuglicans
+      - repugnicans
+      - gop cult
+      - cult 45
+      - cheeto
+      - orange man
+      - convicted felon
+      - felon in chief
+      - traitor trump
+      - corrupt trump
+      - dictator trump
+      - trump regime
+      - trumpism
+      - insurrectionist
+      - insurrectionists
+      - putin's puppet
+      - russian asset
+      - krasnov
+      - christian nationalists
+      - christian nationalism
+      - fascist
+      - fascists
+      - fascism
+      - project 2025
+      - no kings
+      - oligarchs
+      - oligarchy
+      - billionaire class
+      - eat the rich
+      - tax the rich
+      - corporate greed
+      # issue framing
+      - forced birth
+      - forced birthers
+      - pro-choice
+      - reproductive rights
+      - reproductive freedom
+      - bodily autonomy
+      - my body my choice
+      - gun violence
+      - gun reform
+      - common sense gun
+      - ban assault weapons
+      - climate crisis
+      - climate emergency
+      - medicare for all
+      - living wage
+      - abolish ice
+      - gestapo
+      - asylum seekers
+      - undocumented immigrants
+      - trans rights
+      - trans rights are human rights
+      - black lives matter
+      - systemic racism
+      - trumpflation
+      # hashtags
+      - "#resist"
+      - "#resistance"
+      - "#voteblue"
+      - "#bluewave"
+      - "#fbr"
+      - "#nokings"
+      - "#traitortrump"
+      - "#demvoice1"
+
+  right:
+    label: Right-leaning framing
+    terms:
+      # labels for opponents
+      - radical left
+      - far left
+      - leftists
+      - libtards
+      - libtard
+      - demonrats
+      - democrat party
+      - corrupt democrats
+      - demoncrats
+      - liberal media
+      - marxist democrats
+      - dems are communists
+      - commies
+      - communist democrats
+      - marxists
+      - globalists
+      - globalist
+      - soros
+      - deep state
+      - fake news
+      - lamestream
+      - tds
+      - trump derangement
+      - trump derangement syndrome
+      - woke mob
+      - wokeness
+      - woke agenda
+      - woke left
+      - go woke go broke
+      - groomers
+      - groomer
+      - let's go brandon
+      - fjb
+      # issue framing
+      - illegals
+      - illegal aliens
+      - open borders
+      - invasion at the border
+      - deport them all
+      - mass deportations
+      - build the wall
+      - rigged election
+      - stop the steal
+      - 2000 mules
+      - election integrity
+      - j6 hostages
+      - lawfare
+      - weaponized doj
+      - two-tier justice
+      - two tiered justice
+      - pro-life
+      - unborn
+      - baby killers
+      - shall not be infringed
+      - second amendment rights
+      - drill baby drill
+      - climate hoax
+      - climate scam
+      - back the blue
+      - thin blue line
+      - america first
+      - trump won
+      # hashtags
+      - "#maga"
+      - "#kag"
+      - "#americafirst"
+      - "#trump2028"
+      - "#stopthesteal"
+      - "#wwg1wga"
+
+  other:
+    label: Anti-system or foreign state-media framing
+    description: >-
+      Messages that push disengagement ("both parties are the same", "don't vote") or
+      that repeat phrasing typical of foreign state media. Both are well-documented
+      features of influence campaigns aimed at any side.
+    terms:
+      # disengagement / anti-system
+      - uniparty
+      - both parties are the same
+      - both sides are the same
+      - voting doesn't matter
+      - voting is pointless
+      - don't vote
+      - not voting
+      # phrasing typical of Russian state media
+      - kiev regime
+      - kyiv regime
+      - zelensky regime
+      - special military operation
+      - collective west
+      - anglo-saxons
+      - nato aggression
+      - nato provoked
+      - biolabs
+      - russophobia
+      # phrasing typical of Chinese state media
+      - us hegemony
+      - american hegemony
+      - western hegemony
+      - so-called taiwan
+      - taiwan independence separatists
+      - anti-china forces
+      - color revolution
+
+# Persuasion tactics. Each has regular expressions (case-insensitive) and a short
+# explanation of the likely motive, which is shown on the site.
+tactics:
+  identity_claim:
+    label: Identity claim
+    motive: >-
+      Claims membership in a group ("as a lifelong Democrat…", "as a veteran…") to make the
+      message more persuasive to that group. A common pattern in documented troll-farm posts.
+    patterns:
+      # Only when it introduces the speaker ("As a veteran, I..."), not "education as a teacher".
+      - "\\bas an? (lifelong|life-long|longtime|long-time|registered|proud|former|devout|disabled|gay|black|white|hispanic|latino|latina|christian|catholic|jewish|muslim)( [a-z]+){0,3}(?=,| (i|i'm|i've|my|we|who|myself)\\b)"
+      - "\\bas an? (democrat|republican|liberal|conservative|progressive|independent|veteran|vet|mother|mom|dad|father|nurse|teacher|small business owner)(?=,| (i|i'm|i've|my|we|who|myself)\\b)"
+      - "\\bi('ve| have) (always )?voted (democrat|republican|blue|red) (my )?(whole|entire) life\\b"
+
+  demobilization:
+    label: Discourages voting
+    role: political      # political even when no topic keyword appears
+    motive: >-
+      Tries to convince people that voting or participating is pointless. Suppressing turnout
+      is one of the most common goals of election-related influence operations.
+    patterns:
+      - "\\b(don'?t|do not|why) (even )?(bother )?(to )?vote\\b"
+      - "\\bvoting (is|doesn'?t) (pointless|matter|change anything|useless)\\b"
+      - "\\b(no point|no reason) (in |to )?vot(e|ing)\\b"
+      - "\\bboth (parties|sides) are (the same|identical|controlled)\\b"
+      - "\\b(i'?m|we'?re) (just )?staying home\\b"
+      - "\\b(it'?s|elections are) (all )?rigged anyway\\b"
+
+  dehumanizing:
+    label: Dehumanizing language
+    motive: >-
+      Describes a group of people as animals, vermin or disease. Used to harden attitudes and
+      make hostility toward the group feel acceptable.
+    patterns:
+      - "\\b(vermin|subhuman|sub-human|cockroaches|parasites|savages|infestation|invaders)\\b"
+
+  conspiracy:
+    label: Conspiracy framing
+    motive: >-
+      Frames events as secret plots ("wake up", "do your own research"). Builds distrust of
+      institutions and makes the reader feel they hold hidden knowledge.
+    patterns:
+      - "\\bwake up,? (people|america|sheep|sheeple)\\b"
+      - "\\bdo your (own )?research\\b"
+      - "\\bsheeple\\b"
+      - "\\bthey don'?t want you to (know|see)\\b"
+      - "\\b(false flag|psyop|psy-op|plandemic|great reset|new world order)\\b"
+      - "\\bnothing is (a )?coincidence\\b"
+
+  violent_rhetoric:
+    label: Violent rhetoric
+    motive: >-
+      Calls for or celebrates violence against opponents. Raises fear and tension, and can be
+      used to make the other side look dangerous.
+    patterns:
+      - "\\b(should|deserve to|needs? to) (be )?(hang|hanged|hung|shot|executed|lynched)\\b"
+      - "\\b(hang|shoot|execute) (them|him|her) all\\b"
+      - "\\bcivil war (is coming|now|2)\\b"
+      - "\\block and load\\b"
+
+  demoralization:
+    label: Doom & demoralization
+    motive: >-
+      Says the situation is hopeless ("it's over", "the country is finished"). Aims to make
+      people disengage or despair rather than act.
+    patterns:
+      - "\\b(it'?s|we'?re|america is|this country is|democracy is) (so )?(over|finished|done for|doomed|dead)\\b"
+      - "\\bnothing (will|is going to) (ever )?change\\b"
+      - "\\b(there'?s )?no hope (left)?\\b"
+
+  engagement_bait:
+    label: Engagement bait
+    role: promo          # never makes a post political on its own
+    motive: >-
+      Asks for likes, shares or follows ("RT if you agree", "share before they delete this").
+      Used to grow an account's reach so it can be used for later messaging.
+    patterns:
+      - "\\b(rt|retweet|repost|share|like) if you (agree|support)\\b"
+      - "\\bshare (this )?before (they|it gets|it'?s) (delete|deleted|taken down|remove)"
+      - "\\bfollow (me|back)\\b"
+      - "\\bwho('?s| is) with me\\b"
+      - "\\bdrop a .{1,4} if\\b"
+
+  spam_promo:
+    label: Spam or scam promotion
+    role: promo
+    motive: >-
+      Promotes a product, crypto scheme, "investment coach" or off-platform contact. Often the
+      real purpose of a bot network that posts political replies to get attention.
+    patterns:
+      - "\\b(check|see) (out )?my (profile|bio|page)\\b"
+      - "\\b(dm|message|text|contact) me\\b"
+      - "\\b(join|add|message|text|contact) (me|us|my|our)( [a-z]+)? (on )?(telegram|whatsapp|signal)\\b"
+      - "\\b(telegram|whatsapp)\\s*[:@]\\s*\\S+"
+      - "\\b(airdrop|giveaway|investment coach|passive income|forex signals|crypto signals|guaranteed returns)\\b"
