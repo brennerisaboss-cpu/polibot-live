@@ -232,6 +232,25 @@ def test_rule_change_rechecks_stored_posts_once(cfg, tmp_path):
     assert _later(cfg, tmp_path, hours=2)["removed_by_recheck"] == 0
 
 
+def test_recheck_judges_replies_by_their_thread_and_their_own_words(cfg, tmp_path):
+    from polibot.store import Store
+
+    def reply(key, text, about, topics):
+        p = _flagged_bot_post(key, text)
+        p.reply_to(about, topics)
+        p.categories = topics or ["elections"]
+        return p
+
+    emoji = reply("emoji", "👍😨🤔🤫", "The Supreme Court ruled today", ["courts-justice"])
+    old_emoji = reply("old", "👍😨", "The Supreme Court ruled today", [])       # saved without its thread's topics
+    hidden = reply("hidden", "He should resign today", "", ["other"])             # may not be quoted
+    quoted = reply("quoted", "Lock him up", "The Supreme Court ruled today", ["courts-justice"])
+    state = _stored(tmp_path, emoji, old_emoji, hidden, quoted)
+    assert _later(cfg, tmp_path)["removed_by_recheck"] == 2
+    left = Store.load(state).flagged
+    assert {k: left[k]["categories"] for k in left} == {hidden.key: ["other"], quoted.key: ["courts-justice"]}
+
+
 def test_posts_stay_when_their_story_leaves_the_news(cfg, tmp_path):
     """A post kept because "harbor treaty" was trending must not vanish when it isn't."""
     from polibot.store import Store

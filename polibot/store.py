@@ -85,6 +85,7 @@ def post_record(post: Post, now: datetime) -> dict[str, Any]:
         "created_at": iso(post.created_at),
         "collected_at": iso(now),
         "categories": sorted(set(post.categories)),
+        "thread_topics": post.thread_topics,
         "query": post.query,
         "context": clean_display(mask_mentions(post.context), 160),
         "account": {

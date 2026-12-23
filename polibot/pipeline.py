@@ -118,10 +118,15 @@ def recheck_stored(store: Store, cfg: Config, tagger: LeanTagger, scorer: Scorer
     for key in list(store.flagged):
         rec = store.flagged[key]
         text = rec.get("text", "")
-        cats = static.categories(f"{_context_text(rec.get('context', ''))} {text}".strip())
-        # A post collected because of that day's news keeps its topics.
-        if not cats and rec.get("from_news") and (rec["categories"] != ["other"] or static.anchor.matches(text)):
-            cats = rec["categories"]
+        if rec.get("thread_topics"):
+            cats = static.reply_categories(text, rec["thread_topics"])
+        elif not static.readable(text):
+            cats = []
+        else:
+            cats = static.categories(f"{_context_text(rec.get('context', ''))} {text}".strip())
+            # A post collected because of that day's news keeps its topics.
+            if not cats and rec.get("from_news") and (rec["categories"] != ["other"] or static.anchor.matches(text)):
+                cats = rec["categories"]
         rec["lean"], rec["lean_terms"] = tagger.lean(text)
         rec["tactics"] = tagger.tactics(text)
         facts = rec.setdefault("facts", _facts_from_old_record(rec, scorer.coord_min))
