@@ -312,4 +312,7 @@ tactics:
       - "\\b(crypto|token|eth|btc|sol|nft|free|live)\\s+(airdrop|bonus|reward)s?\\b"
       - "\\bwallet (snapshot|qualifies)\\b|\\b(scan|connect|verify) (your )?wallet\\b|\\breward pool\\b"
       - "\\bon-chain activity\\b|\\bclaim your (airdrop|allocation|reward|bonus|tokens?)\\b"
+      - "\\bfree (eth|btc|sol|bnb|usdt|ethereum|solana|tokens?|nfts?)\\b|\\b(air)?drop is (now )?live\\b"
+      - "\\b(active|your|eligible) (eth|ethereum|crypto|bitcoin|solana) wallets?\\b"
+      - "\\beligible for (the|this|our) (distribution|allocation|airdrop|drop)\\b"
       - "\\b(giveaway|investment coach|passive income|forex signals|crypto signals|guaranteed returns)\\b"

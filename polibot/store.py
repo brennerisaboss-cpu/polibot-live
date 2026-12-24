@@ -245,6 +245,15 @@ class Store:
                     row[1].append(ref)
                 row[2][post.lean] = row[2].get(post.lean, 0) + 1
 
+    def forget_phrases(self, phrases: set[str]) -> None:
+        """Takes phrases out of the counts for bot-like accounts, after a message that they
+        came from turned out to be an advert."""
+        for cats in self.signals.values():
+            for entry in cats.values():
+                entry["df"] = {p: v for p, v in entry["df"].items() if p not in phrases}
+                _match_platforms(entry)
+        self.phrase_log = {p: v for p, v in self.phrase_log.items() if p not in phrases}
+
     # ---------- the same message across runs ----------
     def known_accounts(self, fp: str) -> dict[str, set[str]]:
         entry = self.texts.get(fp)

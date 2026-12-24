@@ -216,11 +216,16 @@ def test_scams_under_political_posts_are_dropped():
     f = topic_filter()
     for scam in ("🎁 Exclusive ETH Giveaway: Check if your wallet qualifies for the latest reward pool. Scan wallet",
                  "🚨 Wallet Snapshot Ready: Verify your on-chain activity to claim your allocation.",
-                 "🔥 ETH Reward Alert: see if you are eligible", "Check my profile for more"):
+                 "🔥 ETH Reward Alert: see if you are eligible", "Check my profile for more",
+                 "💎 Free ETH Drop is LIVE. See if you are eligible for the distribution. Verify here: https://ai.x.cc/?ref=uagfij",
+                 "Instant check for active Ethereum wallets. Participate",
+                 # Wording no filter knows yet, but the link gives it away.
+                 "Something wonderful is waiting for you 💫 https://ai.example.cc/?ref=2vox7y"):
         assert f.reply_categories(scam, ["elections"]) == [], scam
     for empty in ("👍😨🤔🤫", "😂 https://example.com/a.gif", "@someone.example.com 👏"):       # nothing is said
         assert f.reply_categories(empty, ["elections"]) == [], empty
-    for fine in ("Traitor! 😡", "#traitor_trump", "They should airdrop food instead", "Crypto is how they launder it", "Lock him up"):
+    for fine in ("Read this https://news.example/2026/12/24/story?ref=social", "They want a free crypto market to elect Trump",
+                 "Are you eligible for this?", "Traitor! 😡", "#traitor_trump", "They should airdrop food instead", "Crypto is how they launder it", "Lock him up"):
         assert f.reply_categories(fine, ["elections"])[0] == "elections", fine
 
 

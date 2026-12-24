@@ -150,7 +150,11 @@ def recheck_stored(store: Store, cfg: Config, tagger: LeanTagger, scorer: Scorer
     for cid in list(store.campaigns):
         camp = store.campaigns[cid]
         cats = static.categories(camp["text"])
-        if cats or (camp.get("from_news") and (camp["categories"] != ["other"] or static.anchor.matches(camp["text"]))):
+        if static.is_advert(camp["text"]):
+            store.forget_phrases(features(camp["text"], int(cfg.get("phrases.max_ngram", 3))))
+            del store.campaigns[cid]
+            removed += 1
+        elif cats or (camp.get("from_news") and (camp["categories"] != ["other"] or static.anchor.matches(camp["text"]))):
             camp["categories"] = cats or camp["categories"]
             camp["lean"], camp["lean_terms"] = tagger.label(camp["text"])
             camp["tactics"] = tagger.tactics(camp["text"])

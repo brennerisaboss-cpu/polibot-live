@@ -251,6 +251,34 @@ def test_recheck_judges_replies_by_their_thread_and_their_own_words(cfg, tmp_pat
     assert {k: left[k]["categories"] for k in left} == {hidden.key: ["other"], quoted.key: ["courts-justice"]}
 
 
+def test_recheck_removes_a_copied_advert_and_its_phrases(cfg, tmp_path):
+    from polibot.phrases import features
+    from polibot.store import Store
+
+    advert = "💎 Free ETH Drop is LIVE. See if you are eligible for the distribution: https://ai.x.cc/?ref=uagfij"
+    store = Store(tmp_path / "s")
+    for text, topic in ((advert, "elections"), (CAMPAIGN, "other")):
+        posts = [make_post((topic, i), text, make_account((topic, i), bot=True)) for i in range(4)]
+        for p in posts:
+            p.categories = [topic]
+            store.add_signal(p, features(p.text))
+        camp = store.add_campaign({"posts": posts, "prints": [topic], "accounts": {"bluesky": {p.account.ref for p in posts}},
+                                   "suspicious": set(), "automated": set()}, NOW)
+        camp["from_news"] = topic == "elections"           # it was read under a political post
+    store.phrase_log = {"eth drop": {"last_seen": NOW.isoformat()}}
+    store.history["rules"] = "old"
+    store.history["counts"] = "comments"
+    store.save()
+    counted = Store.load(tmp_path / "s").signals
+    assert any("eth drop" in e["df"] and "eth drop" in e["by"]["bluesky"]["df"] for d in counted.values() for e in d.values())
+    assert _later(cfg, tmp_path)["removed_by_recheck"] == 1
+    left = Store.load(tmp_path / "s")
+    assert [c["text"] for c in left.campaigns.values()] == [CAMPAIGN]
+    entries = [e for d in left.signals.values() for e in d.values()]
+    assert entries and not any("eth drop" in e["df"] or "eth drop" in e["by"]["bluesky"]["df"] for e in entries)
+    assert any(set(features(CAMPAIGN)) & set(e["df"]) for e in entries) and left.phrase_log.keys().isdisjoint({"eth drop"})
+
+
 def test_posts_stay_when_their_story_leaves_the_news(cfg, tmp_path):
     """A post kept because "harbor treaty" was trending must not vanish when it isn't."""
     from polibot.store import Store

@@ -36,6 +36,8 @@ from .text import KeywordMatcher, has_words, hashtags, looks_english
 
 
 LONG_TEXT = 100      # words
+# A site's front page with someone's referral code: https://example.cc/?ref=2vox7y
+REFERRAL_RE = re.compile(r"https?://[^\s/?#]+/?\?(?:ref|referral|referrer|invite|aff|code|r)=\w+", re.IGNORECASE)
 
 
 def _plain(terms: Iterable[str]) -> set[str]:
@@ -80,10 +82,14 @@ class TopicFilter:
         Adverts and crypto scams dropped into political threads aren't about anything."""
         if not self.readable(text):
             return []
-        own = self.categories(text)
-        if not own and "promo" in self._roles(text):
+        if self.is_advert(text):
             return []
-        return list(dict.fromkeys([*thread_topics, *own]))[:3]
+        return list(dict.fromkeys([*thread_topics, *self.categories(text)]))[:3]
+
+    def is_advert(self, text: str) -> bool:
+        """True for scams and self-promotion with nothing political of their own. Scams change
+        their wording all the time, so a bare referral link counts too."""
+        return bool("promo" in self._roles(text) or REFERRAL_RE.search(text)) and not self.categories(text)
 
     def _roles(self, text: str) -> set[str]:
         return {self.tagger.lexicon.tactics[t].role for t in self.tagger.tactics(text)}
