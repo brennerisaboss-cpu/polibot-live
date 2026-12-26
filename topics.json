@@ -1,0 +1,1018 @@
+{
+ "feed_status": [
+  {
+   "error": "",
+   "items": 100,
+   "name": "Google News (Politics search)",
+   "ok": true
+  },
+  {
+   "error": "",
+   "items": 67,
+   "name": "Google News (U.S.)",
+   "ok": true
+  },
+  {
+   "error": "",
+   "items": 97,
+   "name": "AP News (via Google News)",
+   "ok": true
+  },
+  {
+   "error": "",
+   "items": 22,
+   "name": "Reuters (via Google News)",
+   "ok": true
+  },
+  {
+   "error": "",
+   "items": 1,
+   "name": "NPR Politics",
+   "ok": true
+  },
+  {
+   "error": "",
+   "items": 2,
+   "name": "Politico",
+   "ok": true
+  },
+  {
+   "error": "",
+   "items": 15,
+   "name": "The Hill",
+   "ok": true
+  },
+  {
+   "error": "",
+   "items": 14,
+   "name": "Fox News Politics",
+   "ok": true
+  },
+  {
+   "error": "",
+   "items": 9,
+   "name": "CBS News Politics",
+   "ok": true
+  },
+  {
+   "error": "",
+   "items": 5,
+   "name": "NBC News Politics",
+   "ok": true
+  },
+  {
+   "error": "",
+   "items": 3,
+   "name": "ABC News Politics",
+   "ok": true
+  },
+  {
+   "error": "",
+   "items": 7,
+   "name": "The Guardian US Politics",
+   "ok": true
+  },
+  {
+   "error": "",
+   "items": 19,
+   "name": "New York Post Politics",
+   "ok": true
+  },
+  {
+   "error": "",
+   "items": 10,
+   "name": "Washington Examiner",
+   "ok": true
+  },
+  {
+   "error": "",
+   "items": 8,
+   "name": "BBC US & Canada",
+   "ok": true
+  }
+ ],
+ "generated_at": "2026-12-26T14:27:07Z",
+ "headlines": {
+  "abortion": [],
+  "climate-energy": [
+   {
+    "link": "https://thehill.com/opinion/energy-environment/6297759-higher-energy-prices-hinge-on-supreme-court-case/",
+    "outlet": "The Hill",
+    "published": "2026-12-26T14:00:00Z",
+    "title": "Higher energy prices hinge on a Supreme Court case"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNZm9SOEJtWTg5SnU3am1VQjlHSHJnV2ROcnFWWWlieUd0U01UYnpTZUJjT19iQ3U1VVJpNkZ6SjYwazFUS1J6RzV0Yzc1TVZCOEJ1bHFOcmlqMzhmbDNELTRyQkdmM1N4ZFJQTkhIMGFYM0RnX20wRWFNZTAzV0ZIODVickpTRHRFUFhOVWE4WHNkSGZ4cmsxYTh5ZGYzR0NvWmpITnFiN181RTRCX01YdGsxLTR6bGYzZ3pVal9MNW1kcGgtcEZHZUZnZ3JVT3BWSGJYUUtFUXc2Skw1V0dmbzBaVWRsQmdxVEJVUWN5cm4?oc=5",
+    "outlet": "chronicleonline.com",
+    "published": "2026-12-26T04:00:00Z",
+    "title": "Voters want affordable, reliable power, not climate politics"
+   }
+  ],
+  "courts-justice": [
+   {
+    "link": "https://thehill.com/opinion/energy-environment/6297759-higher-energy-prices-hinge-on-supreme-court-case/",
+    "outlet": "The Hill",
+    "published": "2026-12-26T14:00:00Z",
+    "title": "Higher energy prices hinge on a Supreme Court case"
+   },
+   {
+    "link": "https://www.foxnews.com/politics/japanese-wallet-theft-voting-rights-gun-bans-justice-jacksons-year-supreme-court-showdowns",
+    "outlet": "Fox News Politics",
+    "published": "2026-12-26T13:00:05Z",
+    "title": "Japanese wallet theft, voting rights and gun bans: Justice Jackson's year of Supreme Court showdowns"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5fUnNRWEZzMy1LU2hpcHJ1bkg3cExpVjZVTzVfUTBrT0Zya0lfSGx0U1RmcnpNYzBWTUk2LTE4ZkNWU0NfY3YwNjVmMG1SUQ?oc=5",
+    "outlet": "AP News",
+    "published": "2026-12-26T12:32:51Z",
+    "title": "Trump lawsuits"
+   },
+   {
+    "link": "https://www.theguardian.com/commentisfree/2026/dec/26/2026-year-in-patriarchy",
+    "outlet": "The Guardian US Politics",
+    "published": "2026-12-26T11:00:20Z",
+    "title": "Year in Patriarchy: Outrageous lobster salads, elusive Epstein files, and widespread misogynymaxxing | Arwa Mahdawi"
+   },
+   {
+    "link": "https://www.washingtonexaminer.com/news/senate/4844076/doj-investigate-usaid-files-eric-schmitt/",
+    "outlet": "Washington Examiner",
+    "published": "2026-12-26T11:00:00Z",
+    "title": "Missouri Republican says DOJ should investigate USAID’s funding of left-wing groups"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQUVByeHRyQWxIQTR1SUFfOTJMSXJ1SWY0dmZKLWJQMkxNZ3hYcFhpRjh1NDdIQTVUWGdzNk1CZG4wX0sxQ2x0SkJ5M1FBMFNIZUp1bVVKd296NWhnb3JtT2FrMlRleGpYOUZJc0c0eFhWaXVhMzFaYjlnZTl2dnM4ckpOMkJwSG4wc2RZNF83NUdjVG5YQ21NMUtESFdnSHFkUng4bWF4dlVWNjFrb2hjOUdzR19PUTRJTk1rMFdB?oc=5",
+    "outlet": "New York Post",
+    "published": "2026-12-26T07:39:00Z",
+    "title": "Ohio man allegedly killed by his two pals over PlayStation 5: court docs"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQOW9jUGxPZkFIeUdmUzR5ZlVkMHdFbk9wMEI3Y2FFX3F5UFFHRUdYVUNFbkhPWkxqWUpQTWJUYmZMMUFUbEFkY0VaNnJDY3VPbTMweWxiVThjZUxiR1FVY1MyVWd4bkJ5dDhHYnFrUzRVWnNJUXFhamRWM2R0M1IwSWxqbjhQM3ViWGl2TFBkM2x3RTZwMk0xNzhtVU5YamN1YWc0ajhjc3dkQXBaVzRrMVE0bw?oc=5",
+    "outlet": "Britannica",
+    "published": "2026-12-26T05:04:35Z",
+    "title": "Why did Sir Edmund Barton leave politics to join the High Court of Australia?"
+   },
+   {
+    "link": "https://www.foxnews.com/politics/doj-exposes-rep-robert-garcia-epstein-files-claim-democrat-looked-records-twice-11-months",
+    "outlet": "Fox News Politics",
+    "published": "2026-12-26T02:42:18Z",
+    "title": "DOJ exposes Rep. Robert Garcia's Epstein files claim, says Democrat looked at records twice in 11 months"
+   },
+   {
+    "link": "https://nypost.com/2026/12/25/us-news/doj-rebuffs-incoming-dem-oversight-chairmans-performative-epstein-files-request-in-pointed-response/",
+    "outlet": "New York Post Politics",
+    "published": "2026-12-26T00:52:35Z",
+    "title": "DOJ rebuffs incoming Dem oversight chairman’s ‘performative’ Epstein files request in pointed response"
+   },
+   {
+    "link": "https://thehill.com/homenews/house/6302404-garcia-doj-clash-epstein-transparency/",
+    "outlet": "The Hill",
+    "published": "2026-12-25T22:06:25Z",
+    "title": "Top House Democrat clashes with Justice Department over Epstein files"
+   },
+   {
+    "link": "https://www.nbcnews.com/politics/congress/new-epstein-files-law-democrats-doj-robert-garcia-stanley-woodward-rcna616414",
+    "outlet": "NBC News Politics",
+    "published": "2026-12-25T19:59:01Z",
+    "title": "New law on Epstein files sparks fight between Democrats and DOJ"
+   },
+   {
+    "link": "https://www.theguardian.com/us-news/2026/dec/25/epstein-scandal-2027-democrats-republicans",
+    "outlet": "The Guardian US Politics",
+    "published": "2026-12-25T12:00:54Z",
+    "title": "Epstein scandal to continue in 2027 after Congress overrides Trump veto"
+   }
+  ],
+  "culture-rights": [
+   {
+    "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQV0VHXzJvSXJOSjhlSmVnTng1VXh2ckg0SDExUWtXNzRqMWRjNEFzWXI1cFoyRWRNSUJXUEpBRmpWN0FLU3lBZ2E3ZXlUUzBXRVFIN1ByX2tjTFdKMU01ek1Nd096LUEyNVNXT1pQVTR4eEU0RFNMNGpPWmFBRV81MG13c2tZSEtNUTRqWkdXWUJEa1hiVFBDUk8tTU5YdUR4QVhlWndKbUg1UFZOTlk1c0lxY3ZJQzc0ZFV0TzQ0eVExWFhOVktjY09vbXRCam1ybGkwdEttazliNF9DMEZrc1ZmckRtekU?oc=5",
+    "outlet": "huntingdondailynews.com",
+    "published": "2026-12-26T13:00:00Z",
+    "title": "Incoming Dems raise religious diversity in US politics"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOdWV1c2FSZEo3ZXBqM01JQ2lXU0sydVNDRXktZjZsYWFsT1lsSDZob241bzQzQ1ZvWG5TOXBMMEV1MnVqM2tuTHE0eHdxdUx1VWtLRmRYYWxKTFkzbjdrUXFhYTRTVFJJdU42dFNid2Zld3NoQ2FTbXdDUnEtb3BOV2h6aThHWERXZHJlWDlueUZLRVhUMVBYSllSR0ZUTnBULVJELU91R1AybmVjU0cyWFVsYkctS1M0LXVKYTZ0UUJmY0V5VzVEUFo5TE0wanl2VC1CSw?oc=5",
+    "outlet": "PBS",
+    "published": "2026-12-25T21:56:44Z",
+    "title": "Incoming Democrats — Muslims, Sikhs, Jains and more — raise religious diversity at all levels U.S. politics"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNQjJMZWREcUdWTVFrS1MxaHZxbVowZ2I3ZHFYQmN5U3J3c0Y5MWhQeGhRdGdVTkNwdms0a1BGVmJZSFZIWGl2OUZmWE10OF91RTctOUhMSW1ab2kwY1F2UWdLV2dUN2VZaHNTeGxGNTRNOW9OZkN1SjU3cUtMYUhOR05KWEpRc3NVLUtBUndzdlFCdTF4NWctb2c2UUxOZU41eVhoNHp2WEpubzhwRzI0?oc=5",
+    "outlet": "AP News",
+    "published": "2026-12-25T16:58:00Z",
+    "title": "Incoming Democrats — Muslims, Sikhs, Jains and more — raise religious diversity in US politics"
+   },
+   {
+    "link": "https://www.theguardian.com/us-news/2026/dec/25/hegseth-pentagon-religious-affairs",
+    "outlet": "The Guardian US Politics",
+    "published": "2026-12-25T16:49:53Z",
+    "title": "Hegseth names man who reportedly shared homophobic and racist posts to religious affairs role"
+   }
+  ],
+  "economy": [
+   {
+    "link": "https://thehill.com/opinion/energy-environment/6297759-higher-energy-prices-hinge-on-supreme-court-case/",
+    "outlet": "The Hill",
+    "published": "2026-12-26T14:00:00Z",
+    "title": "Higher energy prices hinge on a Supreme Court case"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxPLTlrcWpBVWNCSzgzcnpKa3NrT1N6X0k5UjBqTVpoM1JKRlJlbXduV1Yzc3J0RjRjSjhFYXYzRnUybmg5VjY1SFVUZXFkT1FmMUV0ZnV6c2lPYmpLdEJmNWhZNm5VbHk0NTZjZDZwdHpONERiVkpWQnlMVURpRGFzempKdThLR0dHTnNiN3Ixczk4ekRjcUJOQXNEWG9tY1FxbUZhZ2FyRThlUndmcTdsTU5YN2JRd0I2clE1WUs2eDFFLXkxWEw4NzB3V21KaWFlWXI1aElvd1U1NldiYTVrdjcwQ21Qa3dha1p2VGFqblptNDY0Q2lUNU5Ea3pJQQ?oc=5",
+    "outlet": "news8000.com",
+    "published": "2026-12-26T13:30:00Z",
+    "title": "Democrats eye $25 minimum wage as they prepare to lead Congress"
+   },
+   {
+    "link": "https://thehill.com/business/6297114-trump-fed-interest-rate-collision/",
+    "outlet": "The Hill",
+    "published": "2026-12-26T11:00:00Z",
+    "title": "Trump and Federal Reserve set for confrontation in 2027"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNNUpKVVotSzg1eG9mM3FxR21tdUZwSUd5d2ZHSURUMDREa1lkS0M1TkE0U3pISVZ2dzMwbDRIS0FuNFgtV09hWXBfeEQzYlRLUmhtQTRPeHh6aXhpY2tiQnhtUXZWVmFaVmduNkd2WmZLWEdPZTNpZ1ZXUnIySl8yTzZlcE9tS1JR?oc=5",
+    "outlet": "The New York Times",
+    "published": "2026-12-26T10:01:29Z",
+    "title": "G.O.P. Arrives at an Economic Crossroads as Vance Makes a Populist Push"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQRUJabGtxTUxzSW1BM0FvZ3Q1bndPd1cwSnFRX0xsc1BnOGk2T3ZkNU5UMG1FaC1RdGdmak11a0VNNVI4YTNpcVZPVFNhMEM5SVNKZzEtSVZrZUhuYWk3YVY1eGZvQUxRcU56U1dNeXR2eFBRY0huNVNaVmF3Qi1PUkZiY1RRZTZ2M0JtZk5wZnRMNHU1S1JJekItV0xpVTNxYnh6Y3VvdzN4aFJDZFpFemZOZjd2Z0k?oc=5",
+    "outlet": "WSJ",
+    "published": "2026-12-26T10:00:00Z",
+    "title": "Sarah Huckabee Sanders Says Tax Cuts, Not Populism, Are the GOP’s Way Back"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPWTltYVpidEhHVVVlSkFIZTdIRktDSkxBbUxnaFRfTWtabjVJTUxqX1hxMmNhcjM4QzJNQjVRMmpRVlBENEd0X0dVU1dfWTJMLWplMFF0bWVveUlHYk90NFlxNEJYemF4YXF1VHZuM1R2OVNreHdiVUpfSDNDT1FCX0VTenNMbndhX3pQRnFJQlFXMm9XNU94bUczQ0FpbnY5MEZTNUxoczM?oc=5",
+    "outlet": "AP News",
+    "published": "2026-12-26T09:00:00Z",
+    "title": "Federal Reserve minutes dominate a holiday-shortened week, providing insight into inflation fight"
+   },
+   {
+    "link": "https://thehill.com/homenews/administration/6302454-clayton-threatens-new-york-intervention/",
+    "outlet": "The Hill",
+    "published": "2026-12-26T00:42:49Z",
+    "title": "Clayton: Feds will 'step in' on crime if New York City 'can't deliver safety'"
+   },
+   {
+    "link": "https://nypost.com/2026/12/25/us-news/outgoing-lefty-rep-jasmine-crockett-had-a-wildly-successful-year-in-the-stock-market/",
+    "outlet": "New York Post Politics",
+    "published": "2026-12-25T22:36:55Z",
+    "title": "Outgoing lefty Rep. Jasmine Crockett had a wildly successful year in the stock market"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQMVBJU2ZWN2FNS2h6REtXVUc4ZXhqNWlEV0dLamtDNDB1eDVRNzdzVmNHTEVHTGdOQkF0Y2NQSUZDcEQ3dWJwdHE0WEdzanlmZ043dkNhMmFzd1JlbExDeS0xVTlrc3FWTnlOajBaSm95WGR1bVp3bFR5S0dnYThlbUtWcy1xeHRPQmhqdmpyeDk3eGZ1VENicjNn?oc=5",
+    "outlet": "The New York Times",
+    "published": "2026-12-25T10:00:18Z",
+    "title": "In the South, Lawmakers of Both Parties Target Hated Taxes on Groceries"
+   },
+   {
+    "link": "https://www.foxnews.com/politics/ro-khanna-pushes-americas-next-new-deal-25-minimum-wage-weighs-presidential-bid-report",
+    "outlet": "Fox News Politics",
+    "published": "2026-12-24T17:55:54Z",
+    "title": "Ro Khanna pushes ‘America’s next New Deal’ with $25 minimum wage as he weighs presidential bid: report"
+   }
+  ],
+  "elections": [
+   {
+    "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPS1BIX2NYNm94ZXNZZ20zRjV6clZwMVpzTk5ZWU1CR05GdDEyU0pwLWt2TDNhZk9zYkV0bW04Q1AtNXZKd1ZQVWdiY0lUSmpqN191eXZhR1IyN2Y4VkgyNkRqbjhNUkNkYzFDYnhOWlluWmpMVzluTUxrQkNHTXRQb09UV2pEUEtKTEc3Y2RxNmpqVjhrcXc?oc=5",
+    "outlet": "Oregon Public Broadcasting - OPB",
+    "published": "2026-12-26T14:01:11Z",
+    "title": "5 things to know about Oregon’s new campaign finance limits"
+   },
+   {
+    "link": "https://www.foxnews.com/politics/japanese-wallet-theft-voting-rights-gun-bans-justice-jacksons-year-supreme-court-showdowns",
+    "outlet": "Fox News Politics",
+    "published": "2026-12-26T13:00:05Z",
+    "title": "Japanese wallet theft, voting rights and gun bans: Justice Jackson's year of Supreme Court showdowns"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNT3ZvNUpwdmF6QUY3RXhvekhpUFhBZld1b2phWVVmTlpZdlAyWGRXYVFHVjNXZVdreFZpYnJCX2RSendPUGJxXzdvSXhsdmVBck1ScEVYQkpJcWJMcTBFLVRCbXREcWFqMkNzVk9FVFhvU2xDM1RnVnQ2TkRpRl9DZXU1Tzl6RnAwdG5UQjVkT0ZhVHA5bHVweDFneW1oaGk2YW5KRk1XMWthSWRMd09LSkJ5VUk1VFVtNGc?oc=5",
+    "outlet": "NPR",
+    "published": "2026-12-26T12:38:21Z",
+    "title": "Post-midterms, JD Vance shows slivers of daylight with Trump ahead of 2028"
+   },
+   {
+    "link": "https://www.theguardian.com/us-news/2026/dec/26/rupert-murdoch-vance-trump",
+    "outlet": "The Guardian US Politics",
+    "published": "2026-12-26T12:00:21Z",
+    "title": "The Murdoch primary: mogul’s attacks threaten Vance bid to succeed Trump"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFAydTM5X3FVMTJtNWIyUFl4Ny1uZjFkRmhKR3VsNFEtSm9yWGtZZ0ZTSTRVTnFvcUx6NURKcmpXdjBWbW16b3k2SkIxcGpVc3RYdHNJdFFNSmgzelRTd3NIVmwySWJBcU5Hcmp3Uzl3WnQ1VHpZVmc?oc=5",
+    "outlet": "Latinoamérica 21",
+    "published": "2026-12-26T12:00:00Z",
+    "title": "Ecuador and its permanent elections"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQN19MNEItbE9sTmJPazJrV2dkMkotQjktNHBPR1NmYXhaTHVJc1BhcnRUNm1INTl2dUZtQWtnUjNQWjhTRG4yU0p5NllHTlJBOHpPUko0Nl93NVB0MUc0TUpqS2hnck5xX21zdC1tUXBCU2dFdWxuNWMzVVczQ2p1cjVPWndnbDhOVUFhbmpqY1JOV1l6ODBhTWpXN3FaaUk4b0ZxN1JxUmJ1SGhZMk9Lc2NlUXBHV09YbDFkSTRHaUpyVjRuY0E?oc=5",
+    "outlet": "Bushwick Daily",
+    "published": "2026-12-26T12:00:00Z",
+    "title": "Sundance picks Zohran Mamdani campaign doc ‘Ground Game’ for Jan. 21 world premiere in Boulder"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMimgJBVV95cUxOcGpQZjJRLXZvM2lFb1pkRl9MYkRRazZNTktIV20wLVozdGdLX3VNdjFBYTA1ZGNTQkppSDRTb1JmczNWSUJOcmZfWGZEN3dncjIyS0luekNENl9samQ2SzFOOEZSRUM4LUpCOGFFYlJuakdyWnBiN3ZZa3RkUXVDbG14dDBJUGpiMklNLU05dkxXUk13c0N0WHNaM1p0SGZ2M0U2S1VMaGlRejBjOHhzbHdLUnlaME5fMnJ1OEJpVk5CeUJJR21PckRQRjlJZWRCOXhYMFFFaGw2cFRjQ1lWQWprN3B6YXhocUVScjBvaW1HaTFrbFRydEJhbGt1ekxZaUF5b2xxbUh5bnA3T3h3ZV9HSk11VEYtUVE?oc=5",
+    "outlet": "WyomingNews.com",
+    "published": "2026-12-26T12:00:00Z",
+    "title": "Unsung Heroes holiday features begin, three different election recount results prompt questions"
+   },
+   {
+    "link": "https://www.washingtonexaminer.com/in_focus/4836383/democrats-electoral-college-national-popular-vote-rocky/",
+    "outlet": "Washington Examiner",
+    "published": "2026-12-26T12:00:00Z",
+    "title": "Democrats see opening to change Electoral College, but road to national popular vote remains rocky"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOYVgxekVlTTZOX2taQkRHT0VoQ1JtckNqUEw2MjFJd2tqeXdndVEzcC1lM0kxS0hrTEQtTHdhTTBwaW13RVJYUmduWHl2MVBzNk5tRzZQbEdzUTVqME80THNXNGZMS096LTZfczdKSHM3RWo3SjR1V0hETEY5N2hDb2YwbzRJX29vZ0NMQzUwUGlPLTdhYTZ5ZnFrT296dXpRMkZINUk2M2F6a0NYZnZJcWJKZ1J4UHlFQVpvT1pCYXZ0WGItbndOZVhNV2FqbkJSd2M0R2NjUW5pVGMzQ2x2ZGtxczkydm9GemxNb0lIMzh1el9hYWc?oc=5",
+    "outlet": "Le Monde.fr",
+    "published": "2026-12-26T11:28:06Z",
+    "title": "2027 French presidential election: Moderates still lack clear candidate, four months before vote"
+   },
+   {
+    "link": "https://www.theguardian.com/us-news/2026/dec/26/miami-cuban-exiles-marco-rubio",
+    "outlet": "The Guardian US Politics",
+    "published": "2026-12-26T11:00:21Z",
+    "title": "Miami’s Cuban exiles pin hopes on Marco Rubio as speculation grows over 2028 run"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNcERvSzhXSkxicUZpOElYN0I3cEl6UmN0dnNtU1ExYzBrOXVCNGdnQUhrS21MR1MzR3VDemhRVlJzRFJ2eVpaOXQ4NktmVE9PcFItYWgtcmpSdHpvZTdpSkVDMGhrYVc1dV9WUjJscjRyQWQ3Z2RHOHFYTmpYZTZPUXdqWFJ3TGljeDlkMDl1YmVEcURNV1NOZDZKMFdXSUxGMnZhX05JMGxvdw?oc=5",
+    "outlet": "The Washington Post",
+    "published": "2026-12-26T10:55:41Z",
+    "title": "They fought to put Latinos in the Voting Rights Act. Now its protections are fading."
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQM2JidDE0b2FKa3ZyQ3B5UGhESHRUUmNZQk96U1J0bU03cWVBWE9keUU3SmZWTHdtZVkyNDluRnZheHVBNFNXYkRIajNYQjhCZnVDQWhkOHRXTmRCcENYeFYzSTFQSW1hY3dJTGdPVXNhc0hmQUYzM0xTSWNOY3JhU3VrWnFwQ1JKUlpiVkR4NXdqV0FOa1JqN2NldE15TEZWTUY3YUpadklCeHc?oc=5",
+    "outlet": "The New York Times",
+    "published": "2026-12-26T10:01:40Z",
+    "title": "Here’s How Lawmakers Forced Votes the G.O.P. Tried to Avoid"
+   }
+  ],
+  "foreign-policy": [
+   {
+    "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOQ2Q0VDZhcGhEMkxmVWJHWUFrTEtPNFQxYnFpZE5YLWc0UTlIMkJWemNCR0wyVndjYWdjdWltdlczUWJOWVBRTnMzS1dUbWV5UC1CdjJvaFpzMFJ6Sm5lU3UxQ1ljNnZOX3NtZnJWVG5XM0Y4Rnk3M1Q2UzVOcmp6VzVDVkpGenRDeHlHQmtjYXhUVmtkUXl4TEJNTDJseHpj0gGmAUFVX3lxTE1jRWdoWmlTYzNhNHE5SHJMR2NaYWQyckRyUnpfUFBtcm9CcWUyUkhILVlIUVV4eUxUZWpQLUxtZEtIdi05UGFhUU5jVktGckRHM3NCSy14MXQxUHo2R3Z6VkJDRE4yMlQxUGZNbk5ma296MVYxbGxieVZMOF9hU0FZRTBLZF9EdHhIYm03N05CYW15aTNwcUVFS0NJbkVtV3ZCdG5wdEE?oc=5",
+    "outlet": "Tasnim",
+    "published": "2026-12-26T14:10:04Z",
+    "title": "Iran Urges Iraqi Parties to Exercise Restraint"
+   },
+   {
+    "link": "https://thehill.com/policy/international/6302582-russia-attacks-ukraine-capital/",
+    "outlet": "The Hill",
+    "published": "2026-12-26T13:58:34Z",
+    "title": "Kyiv mayor says city was struck by Russia minutes after Christmas ceasefire ended"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPNV9GZDNRcTBqT0RBbkx0cHVadWdWNld6Zm9vbGREUXpHVVF4QzN2WlNaWHNudVVCOGlueVZxdGpCY0ZKWVEzUTY1bHZuRXc4Z2xGR1pOVm9EQ0RGb1plVjg1RThoem02emUwUklKOG9ULS1rR0d4cE95ZmhGVHNnLVNPNS1vQTNqRzBIVmdCY0xCWTQ2ZU9POHB0NktWMk1ZZ0EtOFg1UW1CVkg1VUdDbDJvRldNWmxMdWtUMENMN0sydF9iclJSME1fSGVlNWxPVWlTcHNFNHVSamZRZzRKRmVmMWt2UU9UNGJ2TTFQWHZtY1k3S0o1eFE3WjA?oc=5",
+    "outlet": "Haaretz",
+    "published": "2026-12-26T13:57:00Z",
+    "title": "Analysis • Why Netanyahu won't touch Eisenkot's Achilles' heel"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOSmxvMFNxSkk3Njc3ZXZJRHU3VFJVX1gwS0U2YmtzQVRubnNuekI5dzNJY0YxeERwc0pyTXBuVVQzU0VhV1BnNV9mVXdSVy1aTGxlUEwxZTRGdzRmVVo1M0xfQjZaOHNJM2NRUk1zSFY0aDZBZWVrekJTMDFJUl93ZDNNRS1QS05KUkdqZHh0YkdHMlJtQ2k4S2xnVzZ5SzNHZUVBSEotbzZVSEZXdGlwNG9EcnZrbl9CQk9KaGt1SmEyX3M?oc=5",
+    "outlet": "MLive.com",
+    "published": "2026-12-26T13:35:00Z",
+    "title": "Michigan Sen. Slotkin says Chinese car ban gives automakers ‘a great responsibility’"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPYTJQeU53cVdtX2VzTUh4aml1bGo3d0xwNlQydHFRMjFtR2RCZ0hLeW1RcTlaMFJkcmE0MWR0T1Rqdl9BckpwaGtBaDhVWGp4aTI3MmF5YVNDYW9QYTQtN2l2ZVBaZVF1Q1FsdnJxRkZuSXNUSnRCWjJ1Nm5Fek01MzI4YmpvV29kWVNEb3RkUTlQX1ZRa1dOUkY3Zld4b2NuRXo4?oc=5",
+    "outlet": "Middle East Eye",
+    "published": "2026-12-26T13:04:00Z",
+    "title": "'Another political assassination': Israel braces for more anti-Arab violence as Netanyahu rallies supporters"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTFBoLUFxWVlhd0NHcHV5UjVHdVQtVjc0LUx3V08zeVNpdE5IS2Jtc3BFOUJnRktJVDdzczRIN1ZZaTNTbjd4?oc=5",
+    "outlet": "AP News",
+    "published": "2026-12-26T12:05:47Z",
+    "title": "Ukraine"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPY0F5Y2djWWN6YVd6OXNMN3dCdXF0Wm91ZlRzcHVsUWw2UjFIUm56TEZnMnNXbkxkbG9nS3Z1dUdoQUFoY2I0UmJSc1N0QWwxR1JmZ01xUDdDU0RZd3ZhZ1k3NGtHNmVKZ0taTFVZSGs3UmV0UVRaMWo5S21mNXdwNmNmMC1Sa0Qzd3hYVVZacmRWalF5SHpLMEo1NnQ3Tkhrd3NNV3VFenBLbFE?oc=5",
+    "outlet": "AP News",
+    "published": "2026-12-26T11:17:00Z",
+    "title": "Ukrainian soldiers use ground robot to evacuate 4 civilians from a front-line village"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPanhYNmVoWjRDUFJFQ0dtNElFZFRjM3ZzenNiN1RwN2NwWXpFb3B5UXpYY19WLS1iYlNpVGRzOGVTWG1Hbm5mbDhzTk9ZeHIxdzFvY2VrNlpYWDdBTzBERU05NlVnMFVLVmhITC1vTU55UEpGV1NnbnVmUE95eG40R2s1aXBBWTlpajlsbk8zM2RLWmdWaFJlbVlWd0lyNFlwQkZaN2JULU9XQmh2bDZJTEhSVQ?oc=5",
+    "outlet": "AP News",
+    "published": "2026-12-26T11:03:00Z",
+    "title": "Israeli fire kills at least four people in Gaza, and other Mideast news"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9DX3QyYjFYQ0tFdzNFYjBLeVM0UzgwSzZjWjdSMWtzVWRSZFJ1WlZOWU1iZ3NkbFBaRzFaeE5yR3V4UVpHc1d5S2g0TFQ3NlQzdlROaTZ0TF9kSG40aVMtYkZ5MTNOVkk?oc=5",
+    "outlet": "Reuters",
+    "published": "2026-12-26T10:56:03Z",
+    "title": "Christmas stars light up Kyiv as hundreds march during ceasefire"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPWVpGbHd6VS02REhOd2x5Mm54cGxQNGRLTzdSSlYyazRyRmZod3ZWUjN0eVBQRnpuQlp4ZDFiQjd2MUNkd1d4ZUZjcG9NOGlrMDZPbF8waUZoV1pueGhpeHdXbGcxR3NOUjB3aVdoR3ZBb3plVGNFbmhTOVllZU9TN3J3WDVleF9mMFVjem52NEHSAZYBQVVfeXFMTS1jTzVKZTc4Mnhob2Y2MHV2OWZMSHpTLXN4UG9wVGppWTctb1NlaGVDTk1ydDVfUTFLb3l4TW1FbFhYUERwNHNpYkdpUnNkcHlpRXptM0tFZUZhWUViZWFTZi1QcmQ4NzM5OGhLRlktdWgyWHdaWFdPa1d5TFlyTXMya0laSzlZQVhoVk9TYmJENWNVTzhR?oc=5",
+    "outlet": "Al Jazeera",
+    "published": "2026-12-26T10:28:41Z",
+    "title": "China says US must ‘stop threatening Cuba’"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNUVNLc3lFNzNoU0FSbTNNWUpoMDFZWkhDSngzbEVkRkJkZDNrc09JVFgyUkg0c3lSQTlJOWVQaU0zd2YwcTZTMlRvQUE0S2hjN2pKMDBSOXExSFVxdF94SWhWNUZjUDA2bFNZT2VNUF93MmswMjZLS0ZGV04yMDZYUEpuVjAtUU1icV95d2o0cWJqUzktY1BXYk1vN3RRbFVBbmxHc3hBNDdDVXB4cTNYUUZjcFVfaFdQeTJmM3ZHOE9TQ1hseGlobktxb3FVdEp4MExsOFl3dnYwVHJS?oc=5",
+    "outlet": "The Guardian",
+    "published": "2026-12-26T10:24:00Z",
+    "title": "Iran designates Australian navy as terrorist organisation in political retaliation"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNV3h4UWk4aW51Q3dZQnhEVGNWeWRiZDBBSE10ZmRzVTlqUTVyOG41NkRZMENqU2N2ejJPd1YwNzFMbDByRWNkN3Z6WWkxaHFFd2hFTFQybkxsQmZmTEIwMi1sb3NtaTNQQldfWVRWX211UDBSaHhaSWtQOHRVQmhWVHF3dEFkcU9la1puWGswOW5jVE0zYmtj?oc=5",
+    "outlet": "The New York Times",
+    "published": "2026-12-26T10:01:33Z",
+    "title": "In Russia, the Human Cost of Putin’s War Is Borne Far From Moscow"
+   }
+  ],
+  "government": [
+   {
+    "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOLWo2X251cWl5THZLeXRGM0VWQ3Vwa0VJWkx6bVRyVWZyZEdFYmR2NmlqVFdGUFFDZG1Sb3lMci1tNjJCU3h3TkdYTUxwR1l6cXExV3VvYm5acUdfUFAzUkNjZ1dfa0RJcXIwZnN6NDk4d1NpWEx2dm5WbmItSEdoWnNWVUVTTjlCMVNxQnFmRjVZWUlhWEhyQ3lNTXBFMjFFRmR1ZElDdw?oc=5",
+    "outlet": "Oregon ArtsWatch",
+    "published": "2026-12-26T14:03:03Z",
+    "title": "Arts & politics 2026: Democrats retake U.S. House & Senate, plus Oregon & local news"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBQamhCVnVya0ZybFJnekZXUDFWampCZlVNbVlfMFc3dVRHRFMybERhdEsxTWlJaUU0NFdqellUUWRrVWtIR0VqNk1meUl5ekExQzJ5ZHVDM2xwUkpVLW9hT2phREtDaENkbHkyR29TWHQ4bUh1ZzZQOWZXYnUwdVE?oc=5",
+    "outlet": "New York Daily News",
+    "published": "2026-12-26T14:00:31Z",
+    "title": "Democrats sweep, Trump flops: 6 biggest political stories of 2026"
+   },
+   {
+    "link": "https://thehill.com/homenews/administration/6302553-live-updates-tension-builds-up-in-congress-over-potential-military-action-in-cuba/",
+    "outlet": "The Hill",
+    "published": "2026-12-26T14:00:00Z",
+    "title": "Live updates: Tension builds up in Congress over potential military action in Cuba"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxPLTlrcWpBVWNCSzgzcnpKa3NrT1N6X0k5UjBqTVpoM1JKRlJlbXduV1Yzc3J0RjRjSjhFYXYzRnUybmg5VjY1SFVUZXFkT1FmMUV0ZnV6c2lPYmpLdEJmNWhZNm5VbHk0NTZjZDZwdHpONERiVkpWQnlMVURpRGFzempKdThLR0dHTnNiN3Ixczk4ekRjcUJOQXNEWG9tY1FxbUZhZ2FyRThlUndmcTdsTU5YN2JRd0I2clE1WUs2eDFFLXkxWEw4NzB3V21KaWFlWXI1aElvd1U1NldiYTVrdjcwQ21Qa3dha1p2VGFqblptNDY0Q2lUNU5Ea3pJQQ?oc=5",
+    "outlet": "news8000.com",
+    "published": "2026-12-26T13:30:00Z",
+    "title": "Democrats eye $25 minimum wage as they prepare to lead Congress"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPMURZVnI3bE5tRTl2UFg0Y2RSeWlPbVFJUld1OTlPVWFUSGFfSVlvUEo5NFFfWWtkWDNuVURmSUx6dlRFaE1kWWZHV0N1aHo2X2dlbDhvc01FYkwzcVRKbW80bmVtUEF3b2plSVN6a2cyMjJmZTJjMTFra0FIc3Zuek5GZVBCTFJkUnZNenFBZkMyZ1NNdXRuVnVPX0YxaDVUenVtSS1hUjNhQ3RDaE9WNTlJN0pJX1lXTXN5RGRKNXE?oc=5",
+    "outlet": "NPR",
+    "published": "2026-12-26T12:38:18Z",
+    "title": "Week in Politics:Congress passes chips export bill; Pelosi and McConnell retire"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPdG5qSjBqV1Bma3VNUUtNdXg5bVJEVlBlakl2VHktY09NWXVyMmxVQ0pyS0phRGlqdFB1c29yVGlwZS1LcDJmaXFES0NEbFFXcUtTYjVSZnJJV2kyeWV3cFIteEJxSVZUb2NfamN0OEpfTEJIS3YydmJDOVA3amcycjFCQkdlbGlYNXNRV2twclhCcklORzY4?oc=5",
+    "outlet": "The Atlantic",
+    "published": "2026-12-26T12:00:00Z",
+    "title": "The Most Outrageous Member of Congress Hasn’t Even Been Sworn In Yet"
+   },
+   {
+    "link": "https://www.washingtonexaminer.com/in_focus/4836383/democrats-electoral-college-national-popular-vote-rocky/",
+    "outlet": "Washington Examiner",
+    "published": "2026-12-26T12:00:00Z",
+    "title": "Democrats see opening to change Electoral College, but road to national popular vote remains rocky"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQZU5uVG03ZGFUcWNQVjhzb013bVBkU2xvV0EzMzFHdG1GYTRnQ1hlMW83QVp3cUQ4Njk3UTFBWHhvLTJ6VkgyUThBV0M1dUVnOEhwZmpKQ2VBelFqRmw3amRHU05HVlU2dnBnMy1KNi02NHgxajBIZmNBRU9OaVR0Zkp0TFVEc3V5ZWl4Wnl4dUZVR3V0ajY5WlBHR3AyYmtMZUJ4eEUyTlliVnRHdlVSdA?oc=5",
+    "outlet": "Euronews.com",
+    "published": "2026-12-26T11:37:33Z",
+    "title": "Serbia to elect new president after factory blast and political shift"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPdmVUX1JjVTJZMXlnTjhheUtGX1BhWTZoZDJCUFgtNDRzWGFCZVdqZ2RKSGc0UHU0dlc4NWx2MWItdFo1d2VPME5KeFdDcGJqMExpd2hqMmd6WnYwNHVHbmRWUXJLSkE1RTh2NnNncy00endqcndxRHJhVVVhbHhfQkVEcmdvMldZZzZZTGRxcWtmSWdPOG9yc1g1cHlPMlZhbm1TalpYUUlLX0xQUEtmTGVxRENHcXRGQzJSOFRlbWRnUTNwZEpCRTI4cw?oc=5",
+    "outlet": "WRAL",
+    "published": "2026-12-26T11:07:26Z",
+    "title": "Congress' outgoing budget scorekeeper expects US will solve fiscal impasse. It's just unclear when"
+   },
+   {
+    "link": "https://thehill.com/homenews/campaign/6301630-rubio-vance-desantis-sanders-cruz/",
+    "outlet": "The Hill",
+    "published": "2026-12-26T11:00:00Z",
+    "title": "5 Republicans most likely to succeed Trump as president"
+   },
+   {
+    "link": "https://www.washingtonexaminer.com/in_focus/4844741/democrats-jacky-liang-problem/",
+    "outlet": "Washington Examiner",
+    "published": "2026-12-26T11:00:00Z",
+    "title": "Democrats have a Jacky Liang problem"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNSWJWWmZ1YVl2b3p0VHh4U3ZxS1RIR0tmaGlVblh6V05UQnJtSko0RklCb3FTYWowejZidldoSV9BaHh5eU9USmFETUZNSjdmN0VUMEoyektTMzlTaW45eUVfWlpiTTV6TjZlRzZoUVFuZy1wbjY4NmZma3ZlXzJONWt5ZHlRZTUwVmNOWTZwbkpkUjdxSTU0TVRSbG1iUQ?oc=5",
+    "outlet": "AP News",
+    "published": "2026-12-26T10:15:00Z",
+    "title": "South Korean president says nuclear submarine plan is advancing, but US fuel deal unresolved"
+   }
+  ],
+  "guns-crime": [
+   {
+    "link": "https://www.foxnews.com/politics/japanese-wallet-theft-voting-rights-gun-bans-justice-jacksons-year-supreme-court-showdowns",
+    "outlet": "Fox News Politics",
+    "published": "2026-12-26T13:00:05Z",
+    "title": "Japanese wallet theft, voting rights and gun bans: Justice Jackson's year of Supreme Court showdowns"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNR0drNkczQVZHb1FPVjZUZ2VaaHRxbEN3SE5BTS1YQ1ozTDlRTU5pR1paRDJqdV8zSGotQWNjcXNrUTR5ek4wd2FEcTZKemZWZGtOdG1CQ1d0Sk9EMDVudDduRkQydmloZGN4VHJiVlotUDc5LVRhUWl0VC1nZVpLLTBBUHNjd3dtazhmYm5qbVY0RXFnX2dIbGxHRVlabXRObzZEZmRJLTgxMFZBa3NBbW04MkRPNEg5SEHSAb8BQVVfeXFMTjJfeWo1bVJUbi1WTGNBLVhnNkZ0aWQxSmFmbkdBaXQtSnJjMlNvWnZ6aEh1NllhVEo0b2tOckFVMFJKcnlsUkpsNVhiOGdPSWtaWmpkOWp3Y1BJc1dDWl9KMGtOd055dHJzMWVibmVtWHhvdUtFRVVaYjBkb3FTNHZSbHlSb3JZYUlpN08xaUlFQ19Ha2pmWncwZ0tmREFnRExPMW15MHROME53amRWX3BxMnlXUGR3dkRvb2FGRkU?oc=5",
+    "outlet": "WFLA",
+    "published": "2026-12-26T12:32:32Z",
+    "title": "St. Petersburg police respond to ‘multiple fatalities’ at apartment complex, including children"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNam5PdTd3RjRxN1BZbm1qT05oV01yXzZLejhuaWMyWFluUU5PTTkydHU4c1pCZHUyQzZDUkwxaGtMZHFyWDNQT3pEZTlMZV9zUTFBWGFDQVhQQmNmV2lMQmVCNWo0OWJEMndwdnlTUjk4Q3pQTnFSY0pWcFgtNmwtTUFIX18?oc=5",
+    "outlet": "The Texas Tribune",
+    "published": "2026-12-26T10:29:33Z",
+    "title": "Police use of force on students surges in Houston school district"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPSkIwdzhmLWpkRFNMOWNpRHVDVXJ5S2xhaEZLb2F2UVFHVGFhM2x6WFM3TjZscTlQRzZUVjlZRi0wMk9iNjdYc1A2ZEdid1pWRDUtSHQ5cXJwd2pWN0ROLWt5dDF5ZEF3NVIwODNoQ0tUYVdNTXFnNXBRaTYxR3hwT0R1dWFFeS1oYTJ6THhkX0NNMmZPN2dJZk5tSzJ1aFVTWTlkYmRDN0swV0lfazRHX2tIcEdaU1Y5NzJTY2hfNA?oc=5",
+    "outlet": "The Seattle Times",
+    "published": "2026-12-26T04:28:20Z",
+    "title": "Seattle police investigate fatal shooting on Christmas in Lake City"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOYUgzcVNLVy1nRmNqMElPN0JDX2ZWZXZIYzQ4WGtRWlBlb01jbmt1RkVBaVpVWWlSU1VWd3FPd255TF9jbDJnODU5aDViVXduSkVQM0Rhc3BjNFFYMGRDNUoyLUVkcDQtNnd4bkgzNWJ4MXNjbXdhbm5ZM1g5S3cwdEhNUnRwbkxZZVZITlRCSQ?oc=5",
+    "outlet": "AP News",
+    "published": "2026-12-26T03:51:00Z",
+    "title": "Thunder beat Timberwolves 114-107 behind hot-shooting backcourt mates Gilgeous-Alexander and McCain"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxORmZIYVJCRnB2ZVdsci1mc2diZmVLSXo5RENWXzNvM0Y2SnB2VEx1cnc0ODlCYVRuWVBrR3BseG9ET0xhTU4zT3FoVG9WS1hrNnlkN1ZmRmRBTFQtc1ROTmFldzd4SG04RGZmNUNtdVlkaEV0NDRtenhGakJLMDhySmxJZVJYdHI5Sk55WTRn?oc=5",
+    "outlet": "WRAL",
+    "published": "2026-12-26T03:20:37Z",
+    "title": "Woman grazed by bullet in road rage shooting in Raleigh on Christmas night"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPcV9UTmlOR1Rab2FyeDZKMnkxOXBuak9RRm0ya2VxeTZKSmJ2cTJXTmhTakMzNXhQZFdOa0F4NGpzb2RlMFg3cldHdDZremRZV3NJZXh5ZEhDY2R6VmFzMU9nQlZoWU9RSTFoR2lNVFF5OEx5a3Y1b3otc3pRdHRoSDZseTU4UGVCS1k2ZDF2QU04TzU0SWVON2wtWXRYdHdFcnJ4SDljdFdBLXo00gGyAUFVX3lxTE9XWXJlZ1VxN2laTktiQ2dyM1pUSDBheDI5XzVZR3lZTHJNN1pGNGoyRUJiSzhVamt2WGtTZHdFcVhwOE5nVUp6YTRaemhPN1o2dExqS3R3bVA1VktPZGZsNk14dldRWFhGYWRJaWZ4OUFVR2FXVTI4S0xtLVF2TnVpYlFZUFZna3k5WGdqVllOcW9iYkFFZ2l6SzBaM2NKdWhCd2NTLUw0cXBkTWRWQnVwY1E?oc=5",
+    "outlet": "Fox News",
+    "published": "2026-12-26T02:59:16Z",
+    "title": "Virginia doctor shot, beaten with hammer allegedly by ex-patient who left behind chilling manifesto: police"
+   },
+   {
+    "link": "https://thehill.com/homenews/administration/6302454-clayton-threatens-new-york-intervention/",
+    "outlet": "The Hill",
+    "published": "2026-12-26T00:42:49Z",
+    "title": "Clayton: Feds will 'step in' on crime if New York City 'can't deliver safety'"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE93MnJveTA5amRiNlg3dDQycUxWR25OWndtZDlEdWtjSGRwMko5VnNJV0ZBWDhqRDlXTzFDYnd3eWNyUEpVZWlweGwtYjlLcVBMVzVqMDRlY2xEVDVMWTFfbHBmejRWcThnY3NaaE90a1A0bllWYVlMeE1R?oc=5",
+    "outlet": "The Guardian",
+    "published": "2026-12-25T19:17:00Z",
+    "title": "‘Kept in the dark’: family of woman shot dead by Oregon police demand answers"
+   },
+   {
+    "link": "https://www.nbcnews.com/politics/donald-trump/president-posts-christmas-message-focused-crime-immigration-midterms-rcna616410",
+    "outlet": "NBC News Politics",
+    "published": "2026-12-25T18:31:56Z",
+    "title": "Trump posts Christmas message focused on crime, immigration and midterm elections"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNT0ptVDFUUE5IVERZTDE4QUJzQkhTM3NnTGgwMEFXeVZFbXNHTjJ0Y0Nib3VXTlNvNDNlRFJwRFBNWjlaQ0ZmaUFuUjdzaGxYMVk3QlJ3RDFZbVB2ME43UW1RTVZsa0VEaDhFWTNvZE5tTERSaW1uNkJVZW1tZTd6a0xYYzdMa2VMdTBDMHZOd2xHWmd6V1lMVGhzeTI0dFlJbG1udk83QlpfWGZyOXNuSVlSWlNpb1lrbkZjZHNkYTI1TGZMdnYzd1VwUFh4MlUzdnhNVDN6WkFuNnpsdnJoTzdNbDBxWW1pUGJZ?oc=5",
+    "outlet": "WTHR",
+    "published": "2026-12-25T18:03:00Z",
+    "title": "Police: 4-year-old boy dead, woman in critical condition after west Indianapolis shooting"
+   },
+   {
+    "link": "https://www.foxnews.com/politics/trump-says-america-is-great-again-calling-out-blue-state-crime-christmas-post",
+    "outlet": "Fox News Politics",
+    "published": "2026-12-25T16:48:28Z",
+    "title": "Trump says ‘America is Great Again’ while calling out blue state crime in Christmas post"
+   }
+  ],
+  "health": [],
+  "immigration": [
+   {
+    "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNM2pXd2RhUndpVXJyT1djZWwyWjYtVWczMmRCQXVXZjVXTjJJeVhwN0pnemU3MmZZczd1aTBMQU1XSGNVR2xvUVIweTNWY185R19aczVmbU5Ed1FOc241NEtveklONWtXVFhub084cUphdXpSUUpTdmVYbGNCZFpHbFpwaG9NTWdiWUtLWFpyOTVmazlya3NWdThZaGp2ZDdPczBpdkhkd2dlaUxuZ3FGOUxaNUU?oc=5",
+    "outlet": "AP News",
+    "published": "2026-12-26T13:00:00Z",
+    "title": "After the border: In recent immigration surge, AP data shows a dramatic shift of more women and kids"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxONmR3djBndWh6RjY0MWlGTGtEbzNrOUx2bTdLaWdHSkJBMkNab1JVTkVvUGFpUnVQVWtzWlJVNkVwVS1ZU0FxSGpKemM1SG9YOE9Rd2w2MjlMenlNQU1mbDV2U1hDYk1CcUQ3eFZqalBZdjQ3UWFEakxKUEZQd0NYdTRYYTdfWFEzNnM0SVRvdWVwOGlLN3RHblJzZWREdVE0OS0tbXBVdDRZSFNpUnRSUVpn0gG3AUFVX3lxTFBfcjdfMW96SGRIWUVRVGNHbVRzNXhDNHhweDh4ODB1cy14NXE3UUhWTDdLdHU1cFFxb3pJT2o0Z0tOVEw2ZUhoQkhvcFEwODZzVzFKTnRNQmpKVVFJVklwU2ZZMmZYLXFhQWY4OUlDZTFibzRnb3FkUDZkdlpJVVcyV1JmMnc3Mkk1WFVmcm50MjcyMFNlNTBzSXRWSHVraXJodjlfb3lSMkJON3E2ME1Sd2puLVA0WQ?oc=5",
+    "outlet": "Fox News",
+    "published": "2026-12-26T07:30:24Z",
+    "title": "Previously deported illegal migrant wanted in fatal hit-and-run that killed father of four in Texas"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPcnloRHZRRjJvbjVHc0M5SGd0d0Z1c0VOZjFlSGYtZkhna3ZxTVVmRTRsOXV3amprTWU5V0lHTzE2SUpXNmp5R1ZwNEpVNll1TnUzcDhsLVFQWmNCN3BBLXdhOU92cmpxcVVvUVpRYnBpN1ZVMEhjeTNXWC1ib3MyNHdxUGJlQ0w1LXdDUUNKSGxyelJycnduOVBQNjFCVXY0?oc=5",
+    "outlet": "The Seattle Times",
+    "published": "2026-12-26T01:21:23Z",
+    "title": "‘Not gonna lose forever’: Idaho immigration attorneys fight to exhaustion"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdnBySjhURk9kWVZLMjR5a2NfTnIyNHpiczNLc3JvMXpUcVo0SG5aOW9uaGxfVlQxcGx5SzlwQnluT0IxVVNXSS00dlBlVWJNWk1vNkVVWk1NUVBobzNkZk1mTkg2V2Z6alQzdmstVEhqV2JsbzhDc3Z4dU4tbEs3Y2JfZkduWW5hOWhPVnFUdkQ?oc=5",
+    "outlet": "AP News",
+    "published": "2026-12-25T20:12:00Z",
+    "title": "Visa executive working at FIFA World Cup says hotel won't pay for losing $100,000 in jewelry"
+   },
+   {
+    "link": "https://www.nbcnews.com/politics/donald-trump/president-posts-christmas-message-focused-crime-immigration-midterms-rcna616410",
+    "outlet": "NBC News Politics",
+    "published": "2026-12-25T18:31:56Z",
+    "title": "Trump posts Christmas message focused on crime, immigration and midterm elections"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNckF3Zmw2R3ZRUmpvbjg3X0lMXy1yMkVBbkZBV2Q2TlBpUU5ZSWRFUXdzZ3l3bVQwb0JReTR2NjdHSjRwMTBRQkxnZGdzWDNQUmpmV2FkRi1rY01jeDJ1SXRUMnBOUHRHNlhRQ2g5UHVjdXBSMURpUUJEeWJYa2Q3V09PcGNZUGhHQkdyNm45Yl9rZkJYMk5PN05qb2ZYbTFUNlVtaDhaQ283SjFXU0dyNFVIUFVCMUlzWXVTcV9FaDlnTWVCclhObHBWUmRxTmdWS0VGMmxGRjhXRFpzS2d1TXN0RjdYWmQ5dlhn?oc=5",
+    "outlet": "AP News",
+    "published": "2026-12-25T16:54:00Z",
+    "title": "Bangladesh guards patrol Indian border as ousted leader Hasina plans to end exile and return home"
+   },
+   {
+    "link": "https://nypost.com/2026/12/25/us-news/trump-targets-nyc-subway-crime-in-fiery-christmas-message-about-blue-state-sickos-illegal-immigrants/",
+    "outlet": "New York Post Politics",
+    "published": "2026-12-25T16:16:28Z",
+    "title": "Trump takes aim at NYC subway crime in fiery Christmas message targeting blue state ‘sickos,’ illegal immigrant ‘barbarians’"
+   },
+   {
+    "link": "https://www.cbsnews.com/news/judge-rules-ice-arrest-man-seattle-airport-violated-rights/",
+    "outlet": "CBS News Politics",
+    "published": "2026-12-25T04:37:02Z",
+    "title": "Judge rules ICE agents who arrested man at airport violated his rights"
+   },
+   {
+    "link": "https://nypost.com/2026/12/24/us-news/sen-elect-peggy-flanagan-shares-christmas-eve-painting-of-baby-jesus-as-a-migrant-sparking-outrage/",
+    "outlet": "New York Post Politics",
+    "published": "2026-12-25T03:32:53Z",
+    "title": "Sen.-elect Peggy Flanagan shares Christmas Eve painting of baby Jesus as a migrant — sparking outrage"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9FRjBaSjIwSDJRelJfNlkzOFYzUWdUMko0QkQ5RTB2eVA5dmtiMGM0bHNJclF3TGlVdGJMaFVYcVN4a2FEZUdNX1JtRjVpQmxGWHNIS1ZzSFhLa0xCbHZ5WXV2VUZ6NV9lVl84M1hDWE5VS1E?oc=5",
+    "outlet": "Law Dork | Chris Geidner",
+    "published": "2026-12-25T01:30:05Z",
+    "title": "DOJ’s Christmas Eve request: Let the Trump admin immediately begin mass-deportation of Somali refugees"
+   },
+   {
+    "link": "https://www.cbsnews.com/news/pentagon-memos-us-military-planes-national-guard-deportation/",
+    "outlet": "CBS News Politics",
+    "published": "2026-12-24T23:13:00Z",
+    "title": "U.S. military to provide planes to support Trump's deportation efforts"
+   },
+   {
+    "link": "https://abcnews.com/Politics/wireStory/us-military-support-immigration-enforcement-planes-national-guard-139173124",
+    "outlet": "ABC News Politics",
+    "published": "2026-12-24T20:41:07Z",
+    "title": "US military will support immigration enforcement with planes and National Guard troops, memos say"
+   }
+  ],
+  "other": [
+   {
+    "link": "https://nypost.com/2026/12/26/us-news/ilhan-omar-hubbys-biz-partner-had-21-businesses-and-almost-no-cash/",
+    "outlet": "New York Post Politics",
+    "published": "2026-12-26T14:25:02Z",
+    "title": "Ilhan Omar hubby’s biz partner had 21 businesses and almost no cash — raising fresh questions about her family finances"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPUjF1YTVfbTJLMENEQ3l0aG5ldEdYMkR4N2hLNFZhdl9pbE45dDcwRU1ZTkZjVGFoNG1Uc2RSWXVjY1VMWFlxSm00ZFhMbVUzVF9IV3I2aGJLQlliTFZfczVDaVpQQkNFRUhuMURJTU5uQ3llSk9kNmxwbFZCME9HcVRpbk1uUF9kbTFJWmJnOWFjNnNBVzN2bDBiUHVwUQ?oc=5",
+    "outlet": "AP News",
+    "published": "2026-12-26T14:05:00Z",
+    "title": "England captain Joe Root has injury scare in second test against South Africa"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPZnFGc2tRT0xUaWl4X3FNUXdLWm5VX3loUzNtRjlGQV9xM05RcXBRTHU2RFo5YkZCOWhSN3BxY2Npdmt1VC0zNHVlbEw4QjlCc0tOY3FTQ2tQZU5ncWl5Ry01cFpGQlJfblNwd2pQN3R5RmJRUmdwSlA1dTlaT2N3bnJkN1R4ZDJCT2VsRkxoUFpRY3pwUnhYWi1xSERqeWRFYUluc01QcXJITlk4bUE?oc=5",
+    "outlet": "AP News",
+    "published": "2026-12-26T14:02:00Z",
+    "title": "Londoners spend Boxing Day on the River Thames, 1931"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNc0hkYmVSdU9lQzRtSE1naEdNTkl3S0lSNTJFVnppSVFjVzV0eEdmeFpIWnlWNkU3OTR2YXUtUmY2T254TlVmdmxVZkFxOUlCaFIzTlFKME0xYzQ5XzI2VFlfaW5lbTVnajcwU1NZUkNmWEdGY0dLaWRnQkFNS0FOZTZsTDdWckxTTWN2Tk1PV21BcHBOd0lRUVBjbXk2S2w0aUVCSDJfVEtJLTZxRUN0RkVuOE5UUQ?oc=5",
+    "outlet": "InForum",
+    "published": "2026-12-26T14:01:41Z",
+    "title": "Looking back at some of the year's most pivotal moments in Minnesota politics"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQeFpUWDNsWTlQVjVTXzBlcEZlYUJ4bEZKZ0U4dk50TXl0elN1OXdqLS1sbUc3RDRqaUtlN3Y2YjF0UjdMcmNOYkxSSFRiQ2JXOG15b1ZIN1BWellicFBBZTZXSlIyZEdoTllRNDVLWWQwNUxIdWljR0dfZFZlVTZBREtxLTJFRzM2dDY2b2VSdXFSQzhYOUtyRXg1R2d2OXBBbnlnMDlFbkFoWkRYWGZ5Y3FB?oc=5",
+    "outlet": "The Seattle Times",
+    "published": "2026-12-26T14:00:00Z",
+    "title": "2026’s ‘word of the year’ hopefully won’t be said at all in 2027"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNZzJoUy1wdFluN294Vk9EMW02akFRSllEcjZEYU5tdm11VmpaZWRiOVJodVlMNTNoY25JUDk0LTRfdTVZQjgwMmQwZlVYX3hZblI5SnV4M3dqaU42b2ZVYWJHRTFSdXBKbjd4N3NTcVFqUVZHWTY3UG5HTkxta1Bmc2E2VW5zaTh3NExFcUl1NzJhRXZJVDdqYWMyb0NqdWcwcDh1NDZiVDEyUTJPRnBhS1NUUUhYaWVCUjQxZTZiVS04bGZZMi1yd3o4akRnV3lBWkVZbFloQUpYR2NLWFNPellqOFREaG4yNTlwUk5VcGFtT1JPeXJfSGYyRE1VZ0lYQVE?oc=5",
+    "outlet": "Herald Bulletin",
+    "published": "2026-12-26T14:00:00Z",
+    "title": "Brian Howey column: Indiana’s political pendulum swings; battle for ’31 begins"
+   },
+   {
+    "link": "https://www.washingtonexaminer.com/news/4819563/january-supplemental-security-direct-payment-up-to-1029-goes-out-in-five-days/",
+    "outlet": "Washington Examiner",
+    "published": "2026-12-26T14:00:00Z",
+    "title": "January Supplemental Security direct payment up to $1,029 goes out in five days"
+   },
+   {
+    "link": "https://www.washingtonexaminer.com/op-eds/4841902/andy-burnham-10-year-plan-liberty/",
+    "outlet": "Washington Examiner",
+    "published": "2026-12-26T14:00:00Z",
+    "title": "Andy Burnham: Hold my pint"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNaXJYUWxGeWhzRHVGNm5fVXVNVDdnZkdnR21kSmhjdmNCNFN3NHBQa09MZWVIaW56OEVCbUZlZDVkSW15SkVRQ184NVBDSjRNZWhjR185cnJnQWxBblQ5dmg5X0VwVU51MkQtVk5tek1BN3RRSGFrMVNRQWd5b3VQU05Md24yZUU1dV9BN0RObjBYd1RISGNhSg?oc=5",
+    "outlet": "AP News",
+    "published": "2026-12-26T13:56:00Z",
+    "title": "20 women killed in second Nigeria stampede during Christmas food distribution"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNVmI1dEJ1RUFZV1d6cFdFLVl0NnZSWXI1bGNXVHM2QWROQnFMTHg5X1hScXNJcnBscjR3Qi0zQWloTU80OVRwZllEUHZrd05zTURLYmNUQ1lvN2pQTllvcXRzYWU4TzlYUi1NUWtPWkNQbXM4cm9fUmx6QWZuOGg1ckdBb0R1S1VZQ1FLc1NudWhJclBtTXlacDhsd2t2RjZFbElUYzBZN0s?oc=5",
+    "outlet": "New York Post",
+    "published": "2026-12-26T13:53:00Z",
+    "title": "‘The View’ has a liberal problem — 95% of 2026 political guests lefties, including El-Sayed, Mamdani and Talarico: study"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNLXV0V3huN1N0cWVfNklNNnVPd0hjTWNGdldyd1I5TDQ4aEpqbEJhVGtfRXBRbG5IbHdsaWttQVo0VUpzU0dENUxqSFBMcU1UVTkyOXVJbGptVkdET2RGSXlHMkwySnZSbzNHa2x2MnZ4Q0xDSDZISVE4bzh3QkQwRmpoakMzdUlRcm5kLWl1SGxGSDNYeFNRVUluRHJBVnowajdqLXdHZEZkSUI1X1JVZzhILXBmVy1pb1E?oc=5",
+    "outlet": "Reuters",
+    "published": "2026-12-26T13:51:26Z",
+    "title": "Iraq militia warns residents near US embassy to move away, security tightened in Baghdad"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNY3A5MmFXVE10NzJfbXp0eFV4R1o1T3YyUTEydzdUdG9EejFYd2JRaVdRNXNraHZOYmpfLVdfV3ZLX25XT2ZvV3NEVG5KMjJUY09mWWhXVF9IMG1ZZTQ0OUtNMWlRRkpLa1R0OUJqS3ZNVDNrajdEeXVGd01SMVkyRnJlSlBscnh2clY0UnBhQ2sta0h6REx1SndQVUFRYk9r?oc=5",
+    "outlet": "Tomorrow's Affairs",
+    "published": "2026-12-26T13:50:55Z",
+    "title": "Pragmatic reforms are more effective than banning political radicalism"
+   }
+  ],
+  "tech-media": [
+   {
+    "link": "https://nypost.com/2026/12/26/us-news/more-states-rolling-out-safeguards-for-kids-use-of-social-media-in-2027/",
+    "outlet": "New York Post Politics",
+    "published": "2026-12-26T13:00:00Z",
+    "title": "More states rolling out safeguards for kids’ use of social media in 2027 — what parents need to know"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOTFpzU0lobUc2ZzExaG95ZUFsaXVwSnpTQi1mUV9PbEFIMnhUSGltWkZ1RG92UG5rMFF3ZkxabnpKbE9HblY0anQ1VDRRZlZOWWpBam80MjVCeEFDQlJyM3ZhVThqeDU2RHVycVNTeTRYbG1CRmZlbjNVVkJhUFhJeTR2a1ZQVF83R3dNN0lsSFVvRjN3aENZcnRMX09lRnc?oc=5",
+    "outlet": "Colorado Politics",
+    "published": "2026-12-26T12:00:00Z",
+    "title": "A tribute to journalists here and far away | SONDERMANN"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZV9RUXUzWXVLUGV3eEZ2WDJWbVktamF3VGRMaGVBWEhpUk11S09DTXlJNDVCeGhOQjMzblE4bW1nVUt5aUowVEVHZExwakxRbHdLRlhpUlB6SUhZUHZOd1VvS3BZaGxJOGFjbWhPQTdYdEV3VkhJV056MkhsZjNoeg?oc=5",
+    "outlet": "CNN",
+    "published": "2026-12-26T05:05:44Z",
+    "title": "If you fear AI will kill arts degrees, you’ll hate what’s happening in China"
+   },
+   {
+    "link": "https://nypost.com/2026/12/25/us-news/gavin-newsom-bizarrely-inserts-himself-into-christmas-classic-after-pushing-law-to-fight-ai/",
+    "outlet": "New York Post Politics",
+    "published": "2026-12-25T23:12:36Z",
+    "title": "Gavin Newsom bizarrely inserts himself into Christmas classic after pushing law to fight AI"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPS3pSU18zb0c0a0o4cmhia1IzSl9kQmNaZWl6TkttcXh5MnhMUlVqZmlzZThWMEQ0c0tCZFNldFF3VXJTcE1sTV91TWpOOHVMb25oMEFTT0FiZHgyWWpwRlJxX2otNnJNTzI2M2ZXb18zd1dXNUVUd2FTS2QzeUh5b2tITURwZUlGYlZxcGtIc293Q0Z5dVdoVFY2UC11b3ZjbWRKalpqeGowaXN4VHfSAbMBQVVfeXFMUEYzUF9oNEo0VjZITlIzQjN6VHd2WHlyblZPcU52M2NVbUdjcDF0bS16M1ZHbUYzTHlHR2t5Z3o5SGtIQnRkWWEyQXdrNEItSmJBRkdwVHFmNEdpNHNWeHZpYU9feFFPX0JsZi1XNkxrVnhJeG52bFB2NnR2SDdmTjhaUEZUbnN1Tkg1Z3U5NnRZOXZhdTVtOHU5VWRERjE0ZXlnWDNvYlROeWc0dG9uN2JhTTA?oc=5",
+    "outlet": "Al Jazeera",
+    "published": "2026-12-25T22:19:48Z",
+    "title": "Iran threatens US AI infrastructure if war resumes. What is at stake?"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOTE9sNjRRUHZ0RjR3cURnT20wa1ptRGQ0WS1nLUxuQnB4R0wtS21TYlVUb3dBRG5IcDZTWVhTbnBlSHBxQWVjZGFZUVJyckVJaFVHbnRReFBfazk3UldseDBncjFUNzRVemxqbjdKSVdRUi03YnhlcmxzZUt1d3VxWUQ2RVlwc1p5S1FxeHNZTTdIQ3FqWEV0a3BmaGJOaFNJNS1fU19jbTgtTDlMVW5GdjdqMVc?oc=5",
+    "outlet": "Reuters",
+    "published": "2026-12-25T18:12:00Z",
+    "title": "King Charles warns AI must not eclipse humanity in Christmas message"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9vVEROSXpwUlNZaFJfZTBZSHBUdnF3Z3RmbXQ4QURidEs4M202UkJIanhjS2VDaWE4ZWdtVmFNUkFRZVpGeGVkZmpQSTRjRDY4LWdaODlrRUpzVC1hRXNEbnZVeDRCNkE?oc=5",
+    "outlet": "Reuters",
+    "published": "2026-12-25T16:11:38Z",
+    "title": "Upskilling is key amid AI change, says Marriott Vacations Worldwide CHRO"
+   },
+   {
+    "link": "https://www.today.com/video/trump-says-he-ll-sign-bill-tightening-controls-on-ai-chip-exports-275883589776",
+    "outlet": "NBC News Politics",
+    "published": "2026-12-25T12:05:44Z",
+    "title": "Trump Says He'll Sign Bipartisan Bill Curbing Exports of AI Chips"
+   },
+   {
+    "link": "https://www.theguardian.com/commentisfree/2026/dec/25/2026-year-political-cartoons-nigel-farage-rise-ai",
+    "outlet": "The Guardian US Politics",
+    "published": "2026-12-25T07:00:47Z",
+    "title": "2026: a year in political cartoons – from a slithering Nigel Farage to the rise of AI | Martin Rowson, Ella Baron, Ben Jennings and Nicola Jennings"
+   },
+   {
+    "link": "https://www.cbsnews.com/video/trump-says-hell-sign-bill-to-tighten-ai-chip-export-restrictions/",
+    "outlet": "CBS News Politics",
+    "published": "2026-12-25T00:56:06Z",
+    "title": "Trump says he'll sign bill to tighten AI chip export restrictions"
+   }
+  ]
+ },
+ "names": {
+  "ai chip": "2026-12-24",
+  "ai chips": "2026-12-26",
+  "airport": "2026-12-25",
+  "altman": "2026-12-26",
+  "bay": "2026-12-26",
+  "beirut": "2026-12-24",
+  "beirut christmas": "2026-12-24",
+  "bid": "2026-12-24",
+  "brent moss": "2026-12-25",
+  "california": "2026-12-26",
+  "california's newsom": "2026-12-23",
+  "caribbean": "2026-12-23",
+  "chips": "2026-12-26",
+  "christmas": "2026-12-24",
+  "christmas ceasefire": "2026-12-24",
+  "christmas eve": "2026-12-26",
+  "christmas message": "2026-12-26",
+  "clint": "2026-12-23",
+  "clint eastwood": "2026-12-25",
+  "coast": "2026-12-25",
+  "college": "2026-12-23",
+  "colorado": "2026-12-26",
+  "communications director": "2026-12-23",
+  "council": "2026-12-24",
+  "courts": "2026-12-23",
+  "cruise missile": "2026-12-26",
+  "cuba": "2026-12-26",
+  "dem": "2026-12-24",
+  "democrats muslims": "2026-12-26",
+  "dems": "2026-12-25",
+  "desk": "2026-12-23",
+  "east": "2026-12-26",
+  "eastwood": "2026-12-24",
+  "eisenkot": "2026-12-26",
+  "elon": "2026-12-24",
+  "epstein files": "2026-12-26",
+  "europe": "2026-12-26",
+  "farm bill": "2026-12-25",
+  "fatally shot": "2026-12-24",
+  "files": "2026-12-25",
+  "fines": "2026-12-23",
+  "finnish president": "2026-12-25",
+  "fires officer": "2026-12-23",
+  "florida": "2026-12-24",
+  "former": "2026-12-24",
+  "found guilty": "2026-12-23",
+  "french": "2026-12-24",
+  "georgia": "2026-12-24",
+  "georgia judge": "2026-12-24",
+  "governor pardons": "2026-12-24",
+  "harris": "2026-12-25",
+  "hasina": "2026-12-26",
+  "hegseth": "2026-12-24",
+  "hillary clinton": "2026-12-24",
+  "holiday travel": "2026-12-24",
+  "ice officer": "2026-12-24",
+  "incoming democrats": "2026-12-26",
+  "indiana": "2026-12-24",
+  "international": "2026-12-25",
+  "iranians": "2026-12-24",
+  "irs treasury": "2026-12-23",
+  "jarrod agen": "2026-12-24",
+  "john mcentee": "2026-12-26",
+  "judge blocks": "2026-12-23",
+  "judge dismisses": "2026-12-24",
+  "kansas": "2026-12-24",
+  "kansas elections": "2026-12-24",
+  "khanna": "2026-12-25",
+  "king": "2026-12-25",
+  "klobuchar": "2026-12-23",
+  "korean students": "2026-12-25",
+  "kyiv": "2026-12-26",
+  "left": "2026-12-25",
+  "lula's inauguration": "2026-12-24",
+  "maga": "2026-12-23",
+  "maine": "2026-12-25",
+  "mayor": "2026-12-25",
+  "mcentee": "2026-12-25",
+  "miami": "2026-12-26",
+  "mlb": "2026-12-24",
+  "nepal": "2026-12-23",
+  "netherlands": "2026-12-24",
+  "newsom": "2026-12-25",
+  "nigel farage": "2026-12-25",
+  "nvidia": "2026-12-23",
+  "nvidia chips": "2026-12-24",
+  "nyc": "2026-12-25",
+  "ohio": "2026-12-23",
+  "ohio legislative": "2026-12-23",
+  "openai": "2026-12-25",
+  "oregon": "2026-12-26",
+  "party": "2026-12-23",
+  "poll": "2026-12-26",
+  "pope leo": "2026-12-26",
+  "president lee": "2026-12-25",
+  "presidential library": "2026-12-25",
+  "raise religious": "2026-12-26",
+  "red": "2026-12-24",
+  "red cross": "2026-12-25",
+  "review": "2026-12-26",
+  "ruling party": "2026-12-24",
+  "sam altman": "2026-12-24",
+  "santa": "2026-12-26",
+  "schumer": "2026-12-25",
+  "security": "2026-12-26",
+  "serbia": "2026-12-26",
+  "shaheen": "2026-12-26",
+  "sheng thao": "2026-12-23",
+  "snap": "2026-12-23",
+  "snow": "2026-12-23",
+  "somali": "2026-12-25",
+  "somali refugees": "2026-12-25",
+  "sotto": "2026-12-24",
+  "south": "2026-12-26",
+  "south korean": "2026-12-24",
+  "starlink": "2026-12-25",
+  "starlink in ukraine": "2026-12-24",
+  "storm": "2026-12-24",
+  "strikes kill": "2026-12-24",
+  "syria": "2026-12-23",
+  "texas": "2026-12-24",
+  "texas voter": "2026-12-24",
+  "tracker": "2026-12-25",
+  "trade truce": "2026-12-26",
+  "trump accounts": "2026-12-24",
+  "turn": "2026-12-23",
+  "us-china trade": "2026-12-24",
+  "vance": "2026-12-26",
+  "virginia": "2026-12-26",
+  "washington": "2026-12-26",
+  "weather": "2026-12-24",
+  "without power": "2026-12-26",
+  "york": "2026-12-26"
+ },
+ "trending": {
+  "abortion": [],
+  "climate-energy": [],
+  "courts-justice": [
+   {
+    "headlines": 5,
+    "outlets": 5,
+    "term": "epstein files"
+   }
+  ],
+  "culture-rights": [
+   {
+    "headlines": 3,
+    "outlets": 3,
+    "term": "raise religious"
+   }
+  ],
+  "economy": [],
+  "elections": [
+   {
+    "headlines": 3,
+    "outlets": 3,
+    "term": "vance"
+   }
+  ],
+  "foreign-policy": [
+   {
+    "headlines": 3,
+    "outlets": 3,
+    "term": "cruise missile"
+   },
+   {
+    "headlines": 4,
+    "outlets": 3,
+    "term": "kyiv"
+   },
+   {
+    "headlines": 2,
+    "outlets": 2,
+    "term": "serbia"
+   }
+  ],
+  "government": [
+   {
+    "headlines": 2,
+    "outlets": 2,
+    "term": "democrats muslims"
+   }
+  ],
+  "guns-crime": [],
+  "health": [],
+  "immigration": [
+   {
+    "headlines": 2,
+    "outlets": 2,
+    "term": "christmas eve"
+   }
+  ],
+  "other": [
+   {
+    "headlines": 7,
+    "outlets": 6,
+    "term": "christmas eve"
+   },
+   {
+    "headlines": 11,
+    "outlets": 7,
+    "term": "cuba"
+   },
+   {
+    "headlines": 5,
+    "outlets": 4,
+    "term": "security"
+   },
+   {
+    "headlines": 4,
+    "outlets": 4,
+    "term": "east"
+   },
+   {
+    "headlines": 4,
+    "outlets": 4,
+    "term": "europe"
+   },
+   {
+    "headlines": 4,
+    "outlets": 4,
+    "term": "virginia"
+   },
+   {
+    "headlines": 3,
+    "outlets": 3,
+    "term": "without power"
+   },
+   {
+    "headlines": 7,
+    "outlets": 3,
+    "term": "hasina"
+   }
+  ],
+  "tech-media": []
+ }
+}

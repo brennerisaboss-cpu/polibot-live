@@ -1,0 +1,3202 @@
+{
+ "counts": "comments",
+ "days": {
+  "2026-12-23": {
+   "__all__": {
+    "collected": 38452,
+    "collected_by_platform": {
+     "bluesky": 35880,
+     "hackernews": 739,
+     "lemmy": 1350,
+     "mastodon": 365,
+     "nostr": 118
+    },
+    "flagged": 184,
+    "flagged_by_lean": {
+     "left": 76,
+     "right": 10,
+     "unclear": 98
+    },
+    "flagged_by_platform": {
+     "bluesky": 167,
+     "mastodon": 4,
+     "nostr": 13
+    }
+   },
+   "abortion": {
+    "collected": 187,
+    "collected_by_platform": {
+     "bluesky": 156,
+     "hackernews": 7,
+     "lemmy": 23,
+     "mastodon": 1
+    },
+    "flagged": 0,
+    "flagged_by_lean": {},
+    "flagged_by_platform": {}
+   },
+   "climate-energy": {
+    "collected": 1328,
+    "collected_by_platform": {
+     "bluesky": 1161,
+     "hackernews": 44,
+     "lemmy": 94,
+     "mastodon": 18,
+     "nostr": 11
+    },
+    "flagged": 2,
+    "flagged_by_lean": {
+     "unclear": 2
+    },
+    "flagged_by_platform": {
+     "bluesky": 2
+    }
+   },
+   "courts-justice": {
+    "collected": 6439,
+    "collected_by_platform": {
+     "bluesky": 6147,
+     "hackernews": 47,
+     "lemmy": 177,
+     "mastodon": 58,
+     "nostr": 10
+    },
+    "flagged": 60,
+    "flagged_by_lean": {
+     "left": 52,
+     "unclear": 8
+    },
+    "flagged_by_platform": {
+     "bluesky": 60
+    }
+   },
+   "culture-rights": {
+    "collected": 2474,
+    "collected_by_platform": {
+     "bluesky": 2336,
+     "hackernews": 32,
+     "lemmy": 67,
+     "mastodon": 39
+    },
+    "flagged": 3,
+    "flagged_by_lean": {
+     "right": 2,
+     "unclear": 1
+    },
+    "flagged_by_platform": {
+     "bluesky": 3
+    }
+   },
+   "economy": {
+    "collected": 2200,
+    "collected_by_platform": {
+     "bluesky": 1939,
+     "hackernews": 103,
+     "lemmy": 95,
+     "mastodon": 30,
+     "nostr": 33
+    },
+    "flagged": 15,
+    "flagged_by_lean": {
+     "left": 5,
+     "unclear": 10
+    },
+    "flagged_by_platform": {
+     "bluesky": 8,
+     "nostr": 7
+    }
+   },
+   "elections": {
+    "collected": 4334,
+    "collected_by_platform": {
+     "bluesky": 4007,
+     "hackernews": 94,
+     "lemmy": 176,
+     "mastodon": 42,
+     "nostr": 15
+    },
+    "flagged": 17,
+    "flagged_by_lean": {
+     "left": 15,
+     "unclear": 2
+    },
+    "flagged_by_platform": {
+     "bluesky": 17
+    }
+   },
+   "foreign-policy": {
+    "collected": 10444,
+    "collected_by_platform": {
+     "bluesky": 9506,
+     "hackernews": 312,
+     "lemmy": 479,
+     "mastodon": 110,
+     "nostr": 37
+    },
+    "flagged": 41,
+    "flagged_by_lean": {
+     "left": 2,
+     "unclear": 39
+    },
+    "flagged_by_platform": {
+     "bluesky": 33,
+     "mastodon": 4,
+     "nostr": 4
+    }
+   },
+   "government": {
+    "collected": 11467,
+    "collected_by_platform": {
+     "bluesky": 11123,
+     "hackernews": 37,
+     "lemmy": 193,
+     "mastodon": 93,
+     "nostr": 21
+    },
+    "flagged": 87,
+    "flagged_by_lean": {
+     "left": 59,
+     "right": 2,
+     "unclear": 26
+    },
+    "flagged_by_platform": {
+     "bluesky": 87
+    }
+   },
+   "guns-crime": {
+    "collected": 2097,
+    "collected_by_platform": {
+     "bluesky": 1890,
+     "hackernews": 58,
+     "lemmy": 87,
+     "mastodon": 59,
+     "nostr": 3
+    },
+    "flagged": 20,
+    "flagged_by_lean": {
+     "left": 8,
+     "unclear": 12
+    },
+    "flagged_by_platform": {
+     "bluesky": 16,
+     "mastodon": 4
+    }
+   },
+   "health": {
+    "collected": 2837,
+    "collected_by_platform": {
+     "bluesky": 2680,
+     "hackernews": 50,
+     "lemmy": 85,
+     "mastodon": 19,
+     "nostr": 3
+    },
+    "flagged": 10,
+    "flagged_by_lean": {
+     "left": 7,
+     "unclear": 3
+    },
+    "flagged_by_platform": {
+     "bluesky": 10
+    }
+   },
+   "immigration": {
+    "collected": 4123,
+    "collected_by_platform": {
+     "bluesky": 3904,
+     "hackernews": 44,
+     "lemmy": 118,
+     "mastodon": 45,
+     "nostr": 12
+    },
+    "flagged": 13,
+    "flagged_by_lean": {
+     "left": 8,
+     "unclear": 5
+    },
+    "flagged_by_platform": {
+     "bluesky": 10,
+     "nostr": 3
+    }
+   },
+   "other": {
+    "collected": 2174,
+    "collected_by_platform": {
+     "bluesky": 2098,
+     "hackernews": 6,
+     "lemmy": 64,
+     "mastodon": 6
+    },
+    "flagged": 25,
+    "flagged_by_lean": {
+     "left": 1,
+     "right": 7,
+     "unclear": 17
+    },
+    "flagged_by_platform": {
+     "bluesky": 25
+    }
+   },
+   "tech-media": {
+    "collected": 4301,
+    "collected_by_platform": {
+     "bluesky": 3708,
+     "hackernews": 294,
+     "lemmy": 187,
+     "mastodon": 71,
+     "nostr": 41
+    },
+    "flagged": 17,
+    "flagged_by_lean": {
+     "left": 2,
+     "unclear": 15
+    },
+    "flagged_by_platform": {
+     "bluesky": 11,
+     "nostr": 6
+    }
+   }
+  },
+  "2026-12-24": {
+   "__all__": {
+    "collected": 41305,
+    "collected_by_platform": {
+     "bluesky": 37905,
+     "hackernews": 1199,
+     "lemmy": 1458,
+     "mastodon": 424,
+     "nostr": 319
+    },
+    "flagged": 233,
+    "flagged_by_lean": {
+     "left": 23,
+     "right": 11,
+     "unclear": 199
+    },
+    "flagged_by_platform": {
+     "bluesky": 110,
+     "mastodon": 7,
+     "nostr": 116
+    }
+   },
+   "abortion": {
+    "collected": 311,
+    "collected_by_platform": {
+     "bluesky": 235,
+     "hackernews": 3,
+     "lemmy": 72,
+     "mastodon": 1
+    },
+    "flagged": 0,
+    "flagged_by_lean": {},
+    "flagged_by_platform": {}
+   },
+   "climate-energy": {
+    "collected": 1460,
+    "collected_by_platform": {
+     "bluesky": 1240,
+     "hackernews": 52,
+     "lemmy": 140,
+     "mastodon": 18,
+     "nostr": 10
+    },
+    "flagged": 9,
+    "flagged_by_lean": {
+     "unclear": 9
+    },
+    "flagged_by_platform": {
+     "bluesky": 1,
+     "nostr": 8
+    }
+   },
+   "courts-justice": {
+    "collected": 6282,
+    "collected_by_platform": {
+     "bluesky": 5423,
+     "hackernews": 578,
+     "lemmy": 204,
+     "mastodon": 49,
+     "nostr": 28
+    },
+    "flagged": 52,
+    "flagged_by_lean": {
+     "left": 5,
+     "unclear": 47
+    },
+    "flagged_by_platform": {
+     "bluesky": 38,
+     "mastodon": 1,
+     "nostr": 13
+    }
+   },
+   "culture-rights": {
+    "collected": 2558,
+    "collected_by_platform": {
+     "bluesky": 2330,
+     "hackernews": 63,
+     "lemmy": 99,
+     "mastodon": 49,
+     "nostr": 17
+    },
+    "flagged": 16,
+    "flagged_by_lean": {
+     "left": 5,
+     "unclear": 11
+    },
+    "flagged_by_platform": {
+     "bluesky": 10,
+     "mastodon": 2,
+     "nostr": 4
+    }
+   },
+   "economy": {
+    "collected": 2216,
+    "collected_by_platform": {
+     "bluesky": 1938,
+     "hackernews": 112,
+     "lemmy": 95,
+     "mastodon": 26,
+     "nostr": 45
+    },
+    "flagged": 16,
+    "flagged_by_lean": {
+     "left": 1,
+     "unclear": 15
+    },
+    "flagged_by_platform": {
+     "bluesky": 3,
+     "nostr": 13
+    }
+   },
+   "elections": {
+    "collected": 4323,
+    "collected_by_platform": {
+     "bluesky": 3959,
+     "hackernews": 76,
+     "lemmy": 178,
+     "mastodon": 36,
+     "nostr": 74
+    },
+    "flagged": 63,
+    "flagged_by_lean": {
+     "left": 2,
+     "right": 1,
+     "unclear": 60
+    },
+    "flagged_by_platform": {
+     "bluesky": 10,
+     "nostr": 53
+    }
+   },
+   "foreign-policy": {
+    "collected": 13685,
+    "collected_by_platform": {
+     "bluesky": 12641,
+     "hackernews": 267,
+     "lemmy": 541,
+     "mastodon": 115,
+     "nostr": 121
+    },
+    "flagged": 85,
+    "flagged_by_lean": {
+     "left": 11,
+     "unclear": 74
+    },
+    "flagged_by_platform": {
+     "bluesky": 39,
+     "nostr": 46
+    }
+   },
+   "government": {
+    "collected": 11338,
+    "collected_by_platform": {
+     "bluesky": 10925,
+     "hackernews": 43,
+     "lemmy": 195,
+     "mastodon": 101,
+     "nostr": 74
+    },
+    "flagged": 66,
+    "flagged_by_lean": {
+     "left": 5,
+     "right": 4,
+     "unclear": 57
+    },
+    "flagged_by_platform": {
+     "bluesky": 20,
+     "mastodon": 1,
+     "nostr": 45
+    }
+   },
+   "guns-crime": {
+    "collected": 2442,
+    "collected_by_platform": {
+     "bluesky": 2158,
+     "hackernews": 114,
+     "lemmy": 118,
+     "mastodon": 28,
+     "nostr": 24
+    },
+    "flagged": 12,
+    "flagged_by_lean": {
+     "unclear": 12
+    },
+    "flagged_by_platform": {
+     "bluesky": 1,
+     "mastodon": 1,
+     "nostr": 10
+    }
+   },
+   "health": {
+    "collected": 2719,
+    "collected_by_platform": {
+     "bluesky": 2638,
+     "hackernews": 30,
+     "lemmy": 36,
+     "mastodon": 3,
+     "nostr": 12
+    },
+    "flagged": 20,
+    "flagged_by_lean": {
+     "left": 5,
+     "right": 3,
+     "unclear": 12
+    },
+    "flagged_by_platform": {
+     "bluesky": 15,
+     "nostr": 5
+    }
+   },
+   "immigration": {
+    "collected": 3851,
+    "collected_by_platform": {
+     "bluesky": 3563,
+     "hackernews": 61,
+     "lemmy": 157,
+     "mastodon": 56,
+     "nostr": 14
+    },
+    "flagged": 18,
+    "flagged_by_lean": {
+     "left": 7,
+     "unclear": 11
+    },
+    "flagged_by_platform": {
+     "bluesky": 6,
+     "mastodon": 5,
+     "nostr": 7
+    }
+   },
+   "other": {
+    "collected": 1868,
+    "collected_by_platform": {
+     "bluesky": 1740,
+     "hackernews": 7,
+     "lemmy": 89,
+     "mastodon": 24,
+     "nostr": 8
+    },
+    "flagged": 9,
+    "flagged_by_lean": {
+     "left": 2,
+     "right": 7
+    },
+    "flagged_by_platform": {
+     "bluesky": 9
+    }
+   },
+   "tech-media": {
+    "collected": 5218,
+    "collected_by_platform": {
+     "bluesky": 4094,
+     "hackernews": 757,
+     "lemmy": 200,
+     "mastodon": 108,
+     "nostr": 59
+    },
+    "flagged": 19,
+    "flagged_by_lean": {
+     "unclear": 19
+    },
+    "flagged_by_platform": {
+     "bluesky": 14,
+     "nostr": 5
+    }
+   }
+  },
+  "2026-12-25": {
+   "__all__": {
+    "collected": 29795,
+    "collected_by_platform": {
+     "bluesky": 26826,
+     "hackernews": 993,
+     "lemmy": 1341,
+     "mastodon": 408,
+     "nostr": 227
+    },
+    "flagged": 192,
+    "flagged_by_lean": {
+     "right": 6,
+     "unclear": 186
+    },
+    "flagged_by_platform": {
+     "bluesky": 120,
+     "mastodon": 2,
+     "nostr": 70
+    }
+   },
+   "abortion": {
+    "collected": 163,
+    "collected_by_platform": {
+     "bluesky": 131,
+     "hackernews": 4,
+     "lemmy": 17,
+     "nostr": 11
+    },
+    "flagged": 0,
+    "flagged_by_lean": {},
+    "flagged_by_platform": {}
+   },
+   "climate-energy": {
+    "collected": 687,
+    "collected_by_platform": {
+     "bluesky": 500,
+     "hackernews": 47,
+     "lemmy": 113,
+     "mastodon": 14,
+     "nostr": 13
+    },
+    "flagged": 6,
+    "flagged_by_lean": {
+     "unclear": 6
+    },
+    "flagged_by_platform": {
+     "nostr": 6
+    }
+   },
+   "courts-justice": {
+    "collected": 4111,
+    "collected_by_platform": {
+     "bluesky": 3858,
+     "hackernews": 74,
+     "lemmy": 124,
+     "mastodon": 40,
+     "nostr": 15
+    },
+    "flagged": 11,
+    "flagged_by_lean": {
+     "unclear": 11
+    },
+    "flagged_by_platform": {
+     "bluesky": 7,
+     "mastodon": 1,
+     "nostr": 3
+    }
+   },
+   "culture-rights": {
+    "collected": 1513,
+    "collected_by_platform": {
+     "bluesky": 1315,
+     "hackernews": 30,
+     "lemmy": 79,
+     "mastodon": 84,
+     "nostr": 5
+    },
+    "flagged": 10,
+    "flagged_by_lean": {
+     "unclear": 10
+    },
+    "flagged_by_platform": {
+     "bluesky": 10
+    }
+   },
+   "economy": {
+    "collected": 1369,
+    "collected_by_platform": {
+     "bluesky": 1144,
+     "hackernews": 77,
+     "lemmy": 98,
+     "mastodon": 15,
+     "nostr": 35
+    },
+    "flagged": 10,
+    "flagged_by_lean": {
+     "unclear": 10
+    },
+    "flagged_by_platform": {
+     "bluesky": 4,
+     "nostr": 6
+    }
+   },
+   "elections": {
+    "collected": 2770,
+    "collected_by_platform": {
+     "bluesky": 2436,
+     "hackernews": 83,
+     "lemmy": 165,
+     "mastodon": 51,
+     "nostr": 35
+    },
+    "flagged": 31,
+    "flagged_by_lean": {
+     "unclear": 31
+    },
+    "flagged_by_platform": {
+     "bluesky": 13,
+     "nostr": 18
+    }
+   },
+   "foreign-policy": {
+    "collected": 12547,
+    "collected_by_platform": {
+     "bluesky": 11045,
+     "hackernews": 658,
+     "lemmy": 572,
+     "mastodon": 180,
+     "nostr": 92
+    },
+    "flagged": 66,
+    "flagged_by_lean": {
+     "right": 1,
+     "unclear": 65
+    },
+    "flagged_by_platform": {
+     "bluesky": 32,
+     "nostr": 34
+    }
+   },
+   "government": {
+    "collected": 7340,
+    "collected_by_platform": {
+     "bluesky": 6969,
+     "hackernews": 50,
+     "lemmy": 239,
+     "mastodon": 44,
+     "nostr": 38
+    },
+    "flagged": 74,
+    "flagged_by_lean": {
+     "unclear": 74
+    },
+    "flagged_by_platform": {
+     "bluesky": 55,
+     "nostr": 19
+    }
+   },
+   "guns-crime": {
+    "collected": 2484,
+    "collected_by_platform": {
+     "bluesky": 2212,
+     "hackernews": 80,
+     "lemmy": 144,
+     "mastodon": 8,
+     "nostr": 40
+    },
+    "flagged": 27,
+    "flagged_by_lean": {
+     "unclear": 27
+    },
+    "flagged_by_platform": {
+     "nostr": 27
+    }
+   },
+   "health": {
+    "collected": 1168,
+    "collected_by_platform": {
+     "bluesky": 1097,
+     "hackernews": 28,
+     "lemmy": 39,
+     "mastodon": 1,
+     "nostr": 3
+    },
+    "flagged": 19,
+    "flagged_by_lean": {
+     "right": 6,
+     "unclear": 13
+    },
+    "flagged_by_platform": {
+     "bluesky": 19
+    }
+   },
+   "immigration": {
+    "collected": 4187,
+    "collected_by_platform": {
+     "bluesky": 3800,
+     "hackernews": 88,
+     "lemmy": 162,
+     "mastodon": 126,
+     "nostr": 11
+    },
+    "flagged": 3,
+    "flagged_by_lean": {
+     "unclear": 3
+    },
+    "flagged_by_platform": {
+     "nostr": 3
+    }
+   },
+   "other": {
+    "collected": 1614,
+    "collected_by_platform": {
+     "bluesky": 1517,
+     "hackernews": 5,
+     "lemmy": 82,
+     "mastodon": 3,
+     "nostr": 7
+    },
+    "flagged": 5,
+    "flagged_by_lean": {
+     "right": 5
+    },
+    "flagged_by_platform": {
+     "bluesky": 5
+    }
+   },
+   "tech-media": {
+    "collected": 2667,
+    "collected_by_platform": {
+     "bluesky": 2062,
+     "hackernews": 215,
+     "lemmy": 211,
+     "mastodon": 110,
+     "nostr": 69
+    },
+    "flagged": 48,
+    "flagged_by_lean": {
+     "unclear": 48
+    },
+    "flagged_by_platform": {
+     "bluesky": 29,
+     "mastodon": 1,
+     "nostr": 18
+    }
+   }
+  },
+  "2026-12-26": {
+   "__all__": {
+    "collected": 13756,
+    "collected_by_platform": {
+     "bluesky": 12418,
+     "hackernews": 321,
+     "lemmy": 617,
+     "mastodon": 194,
+     "nostr": 206
+    },
+    "flagged": 228,
+    "flagged_by_lean": {
+     "right": 28,
+     "unclear": 200
+    },
+    "flagged_by_platform": {
+     "bluesky": 118,
+     "nostr": 110
+    }
+   },
+   "abortion": {
+    "collected": 82,
+    "collected_by_platform": {
+     "bluesky": 70,
+     "hackernews": 9,
+     "lemmy": 2,
+     "nostr": 1
+    },
+    "flagged": 0,
+    "flagged_by_lean": {},
+    "flagged_by_platform": {}
+   },
+   "climate-energy": {
+    "collected": 593,
+    "collected_by_platform": {
+     "bluesky": 509,
+     "hackernews": 21,
+     "lemmy": 26,
+     "mastodon": 16,
+     "nostr": 21
+    },
+    "flagged": 15,
+    "flagged_by_lean": {
+     "unclear": 15
+    },
+    "flagged_by_platform": {
+     "nostr": 15
+    }
+   },
+   "courts-justice": {
+    "collected": 2118,
+    "collected_by_platform": {
+     "bluesky": 1979,
+     "hackernews": 17,
+     "lemmy": 87,
+     "mastodon": 9,
+     "nostr": 26
+    },
+    "flagged": 42,
+    "flagged_by_lean": {
+     "unclear": 42
+    },
+    "flagged_by_platform": {
+     "bluesky": 23,
+     "nostr": 19
+    }
+   },
+   "culture-rights": {
+    "collected": 988,
+    "collected_by_platform": {
+     "bluesky": 835,
+     "hackernews": 17,
+     "lemmy": 55,
+     "mastodon": 71,
+     "nostr": 10
+    },
+    "flagged": 4,
+    "flagged_by_lean": {
+     "unclear": 4
+    },
+    "flagged_by_platform": {
+     "nostr": 4
+    }
+   },
+   "economy": {
+    "collected": 526,
+    "collected_by_platform": {
+     "bluesky": 396,
+     "hackernews": 36,
+     "lemmy": 36,
+     "mastodon": 13,
+     "nostr": 45
+    },
+    "flagged": 30,
+    "flagged_by_lean": {
+     "unclear": 30
+    },
+    "flagged_by_platform": {
+     "bluesky": 3,
+     "nostr": 27
+    }
+   },
+   "elections": {
+    "collected": 1436,
+    "collected_by_platform": {
+     "bluesky": 1300,
+     "hackernews": 20,
+     "lemmy": 55,
+     "mastodon": 7,
+     "nostr": 54
+    },
+    "flagged": 65,
+    "flagged_by_lean": {
+     "unclear": 65
+    },
+    "flagged_by_platform": {
+     "bluesky": 30,
+     "nostr": 35
+    }
+   },
+   "foreign-policy": {
+    "collected": 4496,
+    "collected_by_platform": {
+     "bluesky": 3901,
+     "hackernews": 128,
+     "lemmy": 270,
+     "mastodon": 130,
+     "nostr": 67
+    },
+    "flagged": 57,
+    "flagged_by_lean": {
+     "unclear": 57
+    },
+    "flagged_by_platform": {
+     "bluesky": 22,
+     "nostr": 35
+    }
+   },
+   "government": {
+    "collected": 3757,
+    "collected_by_platform": {
+     "bluesky": 3590,
+     "hackernews": 24,
+     "lemmy": 72,
+     "mastodon": 42,
+     "nostr": 29
+    },
+    "flagged": 63,
+    "flagged_by_lean": {
+     "unclear": 63
+    },
+    "flagged_by_platform": {
+     "bluesky": 51,
+     "nostr": 12
+    }
+   },
+   "guns-crime": {
+    "collected": 985,
+    "collected_by_platform": {
+     "bluesky": 882,
+     "hackernews": 33,
+     "lemmy": 55,
+     "mastodon": 11,
+     "nostr": 4
+    },
+    "flagged": 3,
+    "flagged_by_lean": {
+     "unclear": 3
+    },
+    "flagged_by_platform": {
+     "bluesky": 3
+    }
+   },
+   "health": {
+    "collected": 443,
+    "collected_by_platform": {
+     "bluesky": 397,
+     "hackernews": 15,
+     "lemmy": 13,
+     "nostr": 18
+    },
+    "flagged": 12,
+    "flagged_by_lean": {
+     "unclear": 12
+    },
+    "flagged_by_platform": {
+     "bluesky": 2,
+     "nostr": 10
+    }
+   },
+   "immigration": {
+    "collected": 1637,
+    "collected_by_platform": {
+     "bluesky": 1480,
+     "hackernews": 55,
+     "lemmy": 79,
+     "mastodon": 9,
+     "nostr": 14
+    },
+    "flagged": 12,
+    "flagged_by_lean": {
+     "unclear": 12
+    },
+    "flagged_by_platform": {
+     "bluesky": 6,
+     "nostr": 6
+    }
+   },
+   "other": {
+    "collected": 1396,
+    "collected_by_platform": {
+     "bluesky": 1357,
+     "hackernews": 4,
+     "lemmy": 25,
+     "mastodon": 6,
+     "nostr": 4
+    },
+    "flagged": 29,
+    "flagged_by_lean": {
+     "right": 28,
+     "unclear": 1
+    },
+    "flagged_by_platform": {
+     "bluesky": 29
+    }
+   },
+   "tech-media": {
+    "collected": 993,
+    "collected_by_platform": {
+     "bluesky": 668,
+     "hackernews": 114,
+     "lemmy": 100,
+     "mastodon": 64,
+     "nostr": 47
+    },
+    "flagged": 28,
+    "flagged_by_lean": {
+     "unclear": 28
+    },
+    "flagged_by_platform": {
+     "bluesky": 3,
+     "nostr": 25
+    }
+   }
+  }
+ },
+ "rules": "896c17d5ffeb",
+ "runs": [
+  {
+   "at": "2026-12-23T12:01:59Z",
+   "campaigns": 3,
+   "collected": 4407,
+   "feeds_ok": 15,
+   "feeds_total": 15,
+   "flagged": 1,
+   "flagged_new": 1,
+   "llm": [
+    "AI summaries skipped: no ANTHROPIC_API_KEY secret"
+   ],
+   "lookback_hours": 6.0,
+   "new": 4407,
+   "off_topic_dropped": 1193,
+   "removed_by_recheck": 0,
+   "score_histogram": [
+    3260,
+    337,
+    310,
+    92,
+    211,
+    43,
+    29,
+    5,
+    68,
+    52
+   ],
+   "seconds": 395.9,
+   "set_aside": 196,
+   "signal_counts": {
+    "burst": 416,
+    "coordinated": 9,
+    "copy_paste": 31,
+    "declared_bot": 224,
+    "established": 865,
+    "generated_handle": 20,
+    "hashtag_stuffing": 219,
+    "high_volume": 264,
+    "new_account_30d": 222,
+    "new_account_90d": 219,
+    "no_avatar": 178,
+    "no_bio": 662,
+    "tactic:conspiracy": 5,
+    "tactic:dehumanizing": 10,
+    "tactic:demobilization": 1,
+    "tactic:demoralization": 1,
+    "tactic:engagement_bait": 1,
+    "tactic:identity_claim": 2,
+    "very_high_volume": 270
+   },
+   "signal_posts": 123,
+   "sources": {
+    "bluesky": {
+     "posts": 1973,
+     "status": "ok"
+    },
+    "bluesky_live": {
+     "posts": 3270,
+     "status": "ok"
+    },
+    "lemmy": {
+     "posts": 180,
+     "status": "ok"
+    },
+    "mastodon": {
+     "posts": 382,
+     "status": "ok"
+    },
+    "reddit": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "x": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "youtube": {
+     "posts": 0,
+     "status": "skipped"
+    }
+   }
+  },
+  {
+   "at": "2026-12-23T12:09:44Z",
+   "campaigns": 2,
+   "collected": 4573,
+   "feeds_ok": 15,
+   "feeds_total": 15,
+   "flagged": 9,
+   "flagged_new": 9,
+   "llm": [
+    "AI summaries skipped: no ANTHROPIC_API_KEY secret"
+   ],
+   "lookback_hours": 6.0,
+   "new": 3361,
+   "off_topic_dropped": 1188,
+   "removed_by_recheck": 0,
+   "score_histogram": [
+    3355,
+    386,
+    321,
+    112,
+    219,
+    36,
+    32,
+    15,
+    59,
+    38
+   ],
+   "seconds": 322.2,
+   "set_aside": 171,
+   "signal_counts": {
+    "burst": 477,
+    "coordinated": 4,
+    "copy_paste": 35,
+    "declared_bot": 216,
+    "established": 873,
+    "follow_ratio": 1,
+    "generated_handle": 26,
+    "hashtag_stuffing": 197,
+    "high_volume": 270,
+    "new_account_30d": 222,
+    "new_account_90d": 220,
+    "no_avatar": 181,
+    "no_bio": 673,
+    "tactic:conspiracy": 4,
+    "tactic:dehumanizing": 6,
+    "tactic:demobilization": 3,
+    "tactic:demoralization": 2,
+    "tactic:identity_claim": 1,
+    "tactic:spam_promo": 2,
+    "very_high_volume": 275
+   },
+   "signal_posts": 102,
+   "sources": {
+    "bluesky": {
+     "posts": 1976,
+     "status": "ok"
+    },
+    "bluesky_live": {
+     "posts": 3410,
+     "status": "partial"
+    },
+    "lemmy": {
+     "posts": 180,
+     "status": "ok"
+    },
+    "mastodon": {
+     "posts": 387,
+     "status": "ok"
+    },
+    "reddit": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "x": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "youtube": {
+     "posts": 0,
+     "status": "skipped"
+    }
+   }
+  },
+  {
+   "at": "2026-12-23T12:51:06Z",
+   "campaigns": 2,
+   "collected": 4169,
+   "feeds_ok": 15,
+   "feeds_total": 15,
+   "flagged": 11,
+   "flagged_new": 11,
+   "llm": [
+    "AI summaries skipped: no ANTHROPIC_API_KEY secret"
+   ],
+   "lookback_hours": 6.0,
+   "new": 3028,
+   "off_topic_dropped": 1199,
+   "removed_by_recheck": 1,
+   "score_histogram": [
+    3201,
+    274,
+    250,
+    121,
+    183,
+    21,
+    30,
+    5,
+    42,
+    42
+   ],
+   "seconds": 228.3,
+   "set_aside": 129,
+   "signal_counts": {
+    "burst": 345,
+    "coordinated": 4,
+    "copy_paste": 31,
+    "declared_bot": 172,
+    "established": 920,
+    "generated_handle": 20,
+    "hashtag_stuffing": 226,
+    "high_volume": 237,
+    "new_account_30d": 203,
+    "new_account_90d": 200,
+    "no_avatar": 156,
+    "no_bio": 681,
+    "tactic:conspiracy": 6,
+    "tactic:dehumanizing": 7,
+    "tactic:demobilization": 1,
+    "tactic:demoralization": 2,
+    "tactic:engagement_bait": 1,
+    "very_high_volume": 226
+   },
+   "signal_posts": 86,
+   "sources": {
+    "bluesky": {
+     "posts": 1977,
+     "status": "ok"
+    },
+    "bluesky_live": {
+     "posts": 3052,
+     "status": "ok"
+    },
+    "lemmy": {
+     "posts": 175,
+     "status": "ok"
+    },
+    "mastodon": {
+     "posts": 370,
+     "status": "ok"
+    },
+    "reddit": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "x": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "youtube": {
+     "posts": 0,
+     "status": "skipped"
+    }
+   }
+  },
+  {
+   "at": "2026-12-23T12:56:55Z",
+   "campaigns": 4,
+   "collected": 4197,
+   "feeds_ok": 15,
+   "feeds_total": 15,
+   "flagged": 12,
+   "flagged_new": 5,
+   "llm": [
+    "AI summaries skipped: no ANTHROPIC_API_KEY secret"
+   ],
+   "lookback_hours": 6.0,
+   "new": 1082,
+   "off_topic_dropped": 1205,
+   "removed_by_recheck": 5,
+   "score_histogram": [
+    3109,
+    344,
+    236,
+    142,
+    209,
+    31,
+    25,
+    16,
+    48,
+    37
+   ],
+   "seconds": 403.3,
+   "set_aside": 145,
+   "signal_counts": {
+    "burst": 440,
+    "coordinated": 7,
+    "copy_paste": 36,
+    "declared_bot": 187,
+    "established": 897,
+    "generated_handle": 23,
+    "hashtag_stuffing": 207,
+    "high_volume": 250,
+    "new_account_30d": 193,
+    "new_account_90d": 216,
+    "no_avatar": 162,
+    "no_bio": 641,
+    "tactic:conspiracy": 6,
+    "tactic:dehumanizing": 4,
+    "tactic:demobilization": 2,
+    "tactic:demoralization": 1,
+    "tactic:identity_claim": 2,
+    "tactic:spam_promo": 1,
+    "very_high_volume": 256
+   },
+   "signal_posts": 34,
+   "sources": {
+    "bluesky": {
+     "posts": 1977,
+     "status": "ok"
+    },
+    "bluesky_live": {
+     "posts": 3081,
+     "status": "ok"
+    },
+    "lemmy": {
+     "posts": 179,
+     "status": "ok"
+    },
+    "mastodon": {
+     "posts": 370,
+     "status": "ok"
+    },
+    "reddit": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "x": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "youtube": {
+     "posts": 0,
+     "status": "skipped"
+    }
+   }
+  },
+  {
+   "at": "2026-12-23T13:05:00Z",
+   "campaigns": 1,
+   "collected": 4230,
+   "feeds_ok": 15,
+   "feeds_total": 15,
+   "flagged": 5,
+   "flagged_new": 1,
+   "llm": [
+    "AI summaries skipped: no ANTHROPIC_API_KEY secret"
+   ],
+   "lookback_hours": 6.0,
+   "new": 567,
+   "off_topic_dropped": 1195,
+   "removed_by_recheck": 0,
+   "score_histogram": [
+    3188,
+    295,
+    274,
+    123,
+    199,
+    20,
+    25,
+    7,
+    50,
+    49
+   ],
+   "seconds": 390.2,
+   "set_aside": 146,
+   "signal_counts": {
+    "burst": 373,
+    "coordinated": 1,
+    "copy_paste": 30,
+    "declared_bot": 188,
+    "established": 957,
+    "generated_handle": 18,
+    "hashtag_stuffing": 230,
+    "high_volume": 265,
+    "new_account_30d": 205,
+    "new_account_90d": 228,
+    "no_avatar": 162,
+    "no_bio": 655,
+    "tactic:conspiracy": 6,
+    "tactic:dehumanizing": 7,
+    "tactic:demobilization": 2,
+    "tactic:demoralization": 1,
+    "tactic:identity_claim": 2,
+    "very_high_volume": 245
+   },
+   "signal_posts": 9,
+   "sources": {
+    "bluesky": {
+     "posts": 1975,
+     "status": "ok"
+    },
+    "bluesky_live": {
+     "posts": 3116,
+     "status": "partial"
+    },
+    "lemmy": {
+     "posts": 176,
+     "status": "ok"
+    },
+    "mastodon": {
+     "posts": 383,
+     "status": "ok"
+    },
+    "reddit": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "x": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "youtube": {
+     "posts": 0,
+     "status": "skipped"
+    }
+   }
+  },
+  {
+   "at": "2026-12-23T13:13:31Z",
+   "campaigns": 4,
+   "collected": 4350,
+   "feeds_ok": 15,
+   "feeds_total": 15,
+   "flagged": 10,
+   "flagged_new": 3,
+   "llm": [
+    "AI summaries skipped: no ANTHROPIC_API_KEY secret"
+   ],
+   "lookback_hours": 6.0,
+   "new": 1357,
+   "off_topic_dropped": 1227,
+   "removed_by_recheck": 0,
+   "score_histogram": [
+    3247,
+    344,
+    224,
+    141,
+    217,
+    34,
+    34,
+    12,
+    49,
+    48
+   ],
+   "seconds": 244.6,
+   "set_aside": 167,
+   "signal_counts": {
+    "burst": 460,
+    "coordinated": 8,
+    "copy_paste": 20,
+    "declared_bot": 215,
+    "established": 934,
+    "generated_handle": 23,
+    "hashtag_stuffing": 228,
+    "high_volume": 265,
+    "new_account_30d": 197,
+    "new_account_90d": 218,
+    "no_avatar": 163,
+    "no_bio": 645,
+    "tactic:conspiracy": 6,
+    "tactic:dehumanizing": 8,
+    "tactic:demobilization": 7,
+    "tactic:demoralization": 2,
+    "tactic:engagement_bait": 1,
+    "tactic:identity_claim": 3,
+    "tactic:spam_promo": 1,
+    "very_high_volume": 252
+   },
+   "signal_posts": 40,
+   "sources": {
+    "bluesky": {
+     "posts": 1988,
+     "status": "ok"
+    },
+    "bluesky_live": {
+     "posts": 3197,
+     "status": "ok"
+    },
+    "lemmy": {
+     "posts": 179,
+     "status": "ok"
+    },
+    "mastodon": {
+     "posts": 407,
+     "status": "ok"
+    },
+    "reddit": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "x": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "youtube": {
+     "posts": 0,
+     "status": "skipped"
+    }
+   }
+  },
+  {
+   "at": "2026-12-23T14:21:31Z",
+   "campaigns": 4,
+   "collected": 5924,
+   "feeds_ok": 15,
+   "feeds_total": 15,
+   "flagged": 1,
+   "flagged_new": 0,
+   "llm": [
+    "AI summaries skipped: no ANTHROPIC_API_KEY secret"
+   ],
+   "lookback_hours": 6.0,
+   "new": 3119,
+   "off_topic_dropped": 1255,
+   "removed_by_recheck": 0,
+   "score_histogram": [
+    4410,
+    515,
+    335,
+    160,
+    197,
+    56,
+    27,
+    50,
+    53,
+    121
+   ],
+   "seconds": 243.9,
+   "set_aside": 306,
+   "signal_counts": {
+    "burst": 429,
+    "coordinated": 51,
+    "coordinated_large": 42,
+    "copy_paste": 29,
+    "declared_bot": 307,
+    "established": 1180,
+    "generated_handle": 13,
+    "hashtag_stuffing": 319,
+    "high_volume": 311,
+    "new_account_30d": 240,
+    "new_account_90d": 307,
+    "no_avatar": 387,
+    "no_bio": 977,
+    "tactic:conspiracy": 11,
+    "tactic:dehumanizing": 12,
+    "tactic:demobilization": 2,
+    "tactic:demoralization": 6,
+    "tactic:identity_claim": 2,
+    "tactic:spam_promo": 2,
+    "very_high_volume": 359
+   },
+   "signal_posts": 36,
+   "sources": {
+    "bluesky": {
+     "posts": 2153,
+     "status": "ok"
+    },
+    "bluesky_live": {
+     "posts": 3795,
+     "status": "ok"
+    },
+    "hackernews": {
+     "posts": 138,
+     "status": "ok"
+    },
+    "lemmy": {
+     "posts": 350,
+     "status": "ok"
+    },
+    "mastodon": {
+     "posts": 619,
+     "status": "ok"
+    },
+    "nostr": {
+     "posts": 366,
+     "status": "ok"
+    },
+    "reddit": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "x": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "youtube": {
+     "posts": 0,
+     "status": "skipped"
+    }
+   }
+  },
+  {
+   "at": "2026-12-23T14:30:36Z",
+   "campaigns": 5,
+   "collected": 6044,
+   "feeds_ok": 15,
+   "feeds_total": 15,
+   "flagged": 5,
+   "flagged_new": 1,
+   "llm": [
+    "AI summaries skipped: no ANTHROPIC_API_KEY secret"
+   ],
+   "lookback_hours": 6.0,
+   "new": 1660,
+   "off_topic_dropped": 1244,
+   "removed_by_recheck": 0,
+   "score_histogram": [
+    4449,
+    561,
+    319,
+    168,
+    236,
+    59,
+    24,
+    50,
+    79,
+    99
+   ],
+   "seconds": 295.8,
+   "set_aside": 306,
+   "signal_counts": {
+    "burst": 500,
+    "coordinated": 52,
+    "coordinated_large": 43,
+    "copy_paste": 34,
+    "declared_bot": 328,
+    "established": 1223,
+    "follow_ratio": 1,
+    "generated_handle": 19,
+    "hashtag_stuffing": 307,
+    "high_volume": 337,
+    "new_account_30d": 220,
+    "new_account_90d": 289,
+    "no_avatar": 384,
+    "no_bio": 1018,
+    "tactic:conspiracy": 8,
+    "tactic:dehumanizing": 7,
+    "tactic:demobilization": 9,
+    "tactic:demoralization": 7,
+    "tactic:identity_claim": 3,
+    "tactic:spam_promo": 1,
+    "very_high_volume": 364
+   },
+   "signal_posts": 23,
+   "sources": {
+    "bluesky": {
+     "posts": 2157,
+     "status": "ok"
+    },
+    "bluesky_live": {
+     "posts": 3893,
+     "status": "ok"
+    },
+    "hackernews": {
+     "posts": 145,
+     "status": "ok"
+    },
+    "lemmy": {
+     "posts": 338,
+     "status": "ok"
+    },
+    "mastodon": {
+     "posts": 624,
+     "status": "ok"
+    },
+    "nostr": {
+     "posts": 382,
+     "status": "ok"
+    },
+    "reddit": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "x": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "youtube": {
+     "posts": 0,
+     "status": "skipped"
+    }
+   }
+  },
+  {
+   "at": "2026-12-23T16:47:00Z",
+   "campaigns": 0,
+   "collected": 11909,
+   "feeds_ok": 15,
+   "feeds_total": 15,
+   "flagged": 45,
+   "flagged_new": 45,
+   "llm": [
+    "AI summaries skipped: no ANTHROPIC_API_KEY secret"
+   ],
+   "lookback_hours": 6.0,
+   "new": 11909,
+   "off_topic_dropped": 191,
+   "removed_by_recheck": 24,
+   "score_histogram": [
+    10689,
+    739,
+    330,
+    72,
+    24,
+    41,
+    0,
+    12,
+    0,
+    2
+   ],
+   "seconds": 395.0,
+   "set_aside": 10,
+   "signal_counts": {
+    "burst": 277,
+    "copy_paste": 38,
+    "copy_paste_flood": 43,
+    "copy_paste_many": 22,
+    "declared_bot": 18,
+    "established": 2564,
+    "follow_ratio": 2,
+    "generated_handle": 27,
+    "hashtag_stuffing": 35,
+    "high_volume": 255,
+    "new_account_30d": 214,
+    "new_account_90d": 253,
+    "no_avatar": 449,
+    "no_bio": 2299,
+    "tactic:conspiracy": 12,
+    "tactic:dehumanizing": 14,
+    "tactic:demobilization": 4,
+    "tactic:demoralization": 8,
+    "tactic:engagement_bait": 1,
+    "tactic:identity_claim": 7,
+    "tactic:spam_promo": 2,
+    "tactic:violent_rhetoric": 1,
+    "very_high_volume": 25
+   },
+   "signal_posts": 75,
+   "sources": {
+    "bluesky": {
+     "posts": 3284,
+     "status": "ok"
+    },
+    "bluesky_live": {
+     "posts": 8882,
+     "status": "ok"
+    },
+    "hackernews": {
+     "posts": 277,
+     "status": "ok"
+    },
+    "lemmy": {
+     "posts": 497,
+     "status": "ok"
+    },
+    "mastodon": {
+     "posts": 118,
+     "status": "ok"
+    },
+    "nostr": {
+     "posts": 45,
+     "status": "ok"
+    },
+    "reddit": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "x": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "youtube": {
+     "posts": 0,
+     "status": "skipped"
+    }
+   },
+   "standalone_dropped": 0
+  },
+  {
+   "at": "2026-12-23T16:56:47Z",
+   "campaigns": 0,
+   "collected": 12066,
+   "feeds_ok": 15,
+   "feeds_total": 15,
+   "flagged": 59,
+   "flagged_new": 20,
+   "llm": [
+    "AI summaries skipped: no ANTHROPIC_API_KEY secret"
+   ],
+   "lookback_hours": 6.0,
+   "new": 2461,
+   "off_topic_dropped": 281,
+   "removed_by_recheck": 0,
+   "score_histogram": [
+    10844,
+    734,
+    324,
+    67,
+    26,
+    57,
+    0,
+    14,
+    0,
+    0
+   ],
+   "seconds": 423.4,
+   "set_aside": 12,
+   "signal_counts": {
+    "burst": 282,
+    "copy_paste": 48,
+    "copy_paste_flood": 58,
+    "copy_paste_many": 9,
+    "declared_bot": 22,
+    "established": 2561,
+    "follow_ratio": 3,
+    "generated_handle": 30,
+    "hashtag_stuffing": 36,
+    "high_volume": 245,
+    "new_account_30d": 202,
+    "new_account_90d": 274,
+    "no_avatar": 460,
+    "no_bio": 2382,
+    "tactic:conspiracy": 12,
+    "tactic:dehumanizing": 12,
+    "tactic:demobilization": 4,
+    "tactic:demoralization": 9,
+    "tactic:engagement_bait": 1,
+    "tactic:identity_claim": 7,
+    "tactic:spam_promo": 2,
+    "tactic:violent_rhetoric": 1,
+    "very_high_volume": 16
+   },
+   "signal_posts": 22,
+   "sources": {
+    "bluesky": {
+     "posts": 3412,
+     "status": "ok"
+    },
+    "bluesky_live": {
+     "posts": 8972,
+     "status": "partial"
+    },
+    "hackernews": {
+     "posts": 276,
+     "status": "ok"
+    },
+    "lemmy": {
+     "posts": 504,
+     "status": "ok"
+    },
+    "mastodon": {
+     "posts": 118,
+     "status": "ok"
+    },
+    "nostr": {
+     "posts": 47,
+     "status": "ok"
+    },
+    "reddit": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "x": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "youtube": {
+     "posts": 0,
+     "status": "skipped"
+    }
+   },
+   "standalone_dropped": 0
+  },
+  {
+   "at": "2026-12-23T17:05:59Z",
+   "campaigns": 0,
+   "collected": 12075,
+   "feeds_ok": 15,
+   "feeds_total": 15,
+   "flagged": 63,
+   "flagged_new": 5,
+   "llm": [
+    "AI summaries skipped: no ANTHROPIC_API_KEY secret"
+   ],
+   "lookback_hours": 6.0,
+   "new": 698,
+   "off_topic_dropped": 264,
+   "removed_by_recheck": 1,
+   "score_histogram": [
+    10854,
+    722,
+    328,
+    69,
+    27,
+    61,
+    0,
+    13,
+    0,
+    1
+   ],
+   "seconds": 404.0,
+   "set_aside": 12,
+   "signal_counts": {
+    "burst": 269,
+    "copy_paste": 44,
+    "copy_paste_flood": 62,
+    "copy_paste_many": 15,
+    "declared_bot": 22,
+    "established": 2525,
+    "follow_ratio": 3,
+    "generated_handle": 30,
+    "hashtag_stuffing": 36,
+    "high_volume": 246,
+    "new_account_30d": 209,
+    "new_account_90d": 269,
+    "no_avatar": 448,
+    "no_bio": 2384,
+    "tactic:conspiracy": 9,
+    "tactic:dehumanizing": 10,
+    "tactic:demobilization": 4,
+    "tactic:demoralization": 8,
+    "tactic:engagement_bait": 1,
+    "tactic:identity_claim": 5,
+    "tactic:spam_promo": 3,
+    "tactic:violent_rhetoric": 1,
+    "very_high_volume": 18
+   },
+   "signal_posts": 7,
+   "sources": {
+    "bluesky": {
+     "posts": 3204,
+     "status": "ok"
+    },
+    "bluesky_live": {
+     "posts": 9108,
+     "status": "ok"
+    },
+    "hackernews": {
+     "posts": 283,
+     "status": "ok"
+    },
+    "lemmy": {
+     "posts": 495,
+     "status": "ok"
+    },
+    "mastodon": {
+     "posts": 133,
+     "status": "ok"
+    },
+    "nostr": {
+     "posts": 49,
+     "status": "ok"
+    },
+    "reddit": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "x": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "youtube": {
+     "posts": 0,
+     "status": "skipped"
+    }
+   },
+   "standalone_dropped": 0
+  },
+  {
+   "at": "2026-12-23T20:10:37Z",
+   "campaigns": 1,
+   "collected": 15529,
+   "feeds_ok": 15,
+   "feeds_total": 15,
+   "flagged": 76,
+   "flagged_new": 63,
+   "llm": [
+    "AI summaries skipped: no ANTHROPIC_API_KEY secret"
+   ],
+   "lookback_hours": 6.0,
+   "new": 11728,
+   "off_topic_dropped": 261,
+   "removed_by_recheck": 0,
+   "score_histogram": [
+    13969,
+    928,
+    399,
+    105,
+    38,
+    27,
+    30,
+    31,
+    0,
+    2
+   ],
+   "seconds": 457.2,
+   "set_aside": 14,
+   "signal_counts": {
+    "burst": 358,
+    "coordinated": 5,
+    "copy_paste": 63,
+    "copy_paste_flood": 93,
+    "copy_paste_many": 29,
+    "declared_bot": 20,
+    "established": 3222,
+    "generated_handle": 53,
+    "hashtag_stuffing": 31,
+    "high_volume": 292,
+    "new_account_30d": 252,
+    "new_account_90d": 316,
+    "no_avatar": 488,
+    "no_bio": 2920,
+    "tactic:conspiracy": 12,
+    "tactic:dehumanizing": 15,
+    "tactic:demobilization": 5,
+    "tactic:demoralization": 10,
+    "tactic:identity_claim": 11,
+    "tactic:spam_promo": 4,
+    "tactic:violent_rhetoric": 3,
+    "very_high_volume": 22
+   },
+   "signal_posts": 75,
+   "sources": {
+    "bluesky": {
+     "posts": 4657,
+     "status": "ok"
+    },
+    "bluesky_live": {
+     "posts": 11385,
+     "status": "partial"
+    },
+    "hackernews": {
+     "posts": 426,
+     "status": "ok"
+    },
+    "lemmy": {
+     "posts": 516,
+     "status": "partial"
+    },
+    "mastodon": {
+     "posts": 136,
+     "status": "ok"
+    },
+    "nostr": {
+     "posts": 75,
+     "status": "ok"
+    },
+    "reddit": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "x": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "youtube": {
+     "posts": 0,
+     "status": "skipped"
+    }
+   },
+   "standalone_dropped": 0
+  },
+  {
+   "at": "2026-12-24T00:20:33Z",
+   "campaigns": 2,
+   "collected": 13577,
+   "feeds_ok": 15,
+   "feeds_total": 15,
+   "flagged": 52,
+   "flagged_new": 51,
+   "llm": [
+    "AI summaries skipped: no ANTHROPIC_API_KEY secret"
+   ],
+   "lookback_hours": 6.0,
+   "new": 12285,
+   "off_topic_dropped": 307,
+   "removed_by_recheck": 0,
+   "score_histogram": [
+    12303,
+    833,
+    276,
+    89,
+    10,
+    58,
+    1,
+    6,
+    0,
+    1
+   ],
+   "seconds": 440.0,
+   "set_aside": 14,
+   "signal_counts": {
+    "burst": 301,
+    "coordinated": 6,
+    "copy_paste": 52,
+    "copy_paste_flood": 9,
+    "copy_paste_many": 21,
+    "declared_bot": 17,
+    "established": 2829,
+    "follow_ratio": 1,
+    "generated_handle": 57,
+    "hashtag_stuffing": 19,
+    "high_volume": 252,
+    "new_account_30d": 185,
+    "new_account_90d": 297,
+    "no_avatar": 493,
+    "no_bio": 2607,
+    "tactic:conspiracy": 5,
+    "tactic:dehumanizing": 18,
+    "tactic:demobilization": 4,
+    "tactic:demoralization": 11,
+    "tactic:identity_claim": 9,
+    "tactic:spam_promo": 14,
+    "tactic:violent_rhetoric": 5,
+    "very_high_volume": 15
+   },
+   "signal_posts": 86,
+   "sources": {
+    "bluesky": {
+     "posts": 4241,
+     "status": "ok"
+    },
+    "bluesky_live": {
+     "posts": 9859,
+     "status": "ok"
+    },
+    "hackernews": {
+     "posts": 371,
+     "status": "ok"
+    },
+    "lemmy": {
+     "posts": 483,
+     "status": "partial"
+    },
+    "mastodon": {
+     "posts": 150,
+     "status": "ok"
+    },
+    "nostr": {
+     "posts": 42,
+     "status": "ok"
+    },
+    "reddit": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "x": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "youtube": {
+     "posts": 0,
+     "status": "skipped"
+    }
+   },
+   "standalone_dropped": 0
+  },
+  {
+   "at": "2026-12-24T06:42:00Z",
+   "campaigns": 2,
+   "collected": 8059,
+   "feeds_ok": 15,
+   "feeds_total": 15,
+   "flagged": 54,
+   "flagged_new": 51,
+   "llm": [
+    "AI summaries skipped: no ANTHROPIC_API_KEY secret"
+   ],
+   "lookback_hours": 6.9,
+   "new": 7721,
+   "off_topic_dropped": 279,
+   "removed_by_recheck": 0,
+   "score_histogram": [
+    7161,
+    541,
+    192,
+    67,
+    28,
+    39,
+    28,
+    2,
+    1,
+    0
+   ],
+   "seconds": 342.9,
+   "set_aside": 16,
+   "signal_counts": {
+    "burst": 282,
+    "coordinated": 6,
+    "copy_paste": 20,
+    "copy_paste_flood": 22,
+    "copy_paste_many": 17,
+    "declared_bot": 16,
+    "established": 1752,
+    "follow_ratio": 2,
+    "generated_handle": 24,
+    "hashtag_stuffing": 12,
+    "high_volume": 208,
+    "new_account_30d": 167,
+    "new_account_90d": 173,
+    "no_avatar": 314,
+    "no_bio": 1575,
+    "tactic:conspiracy": 6,
+    "tactic:dehumanizing": 13,
+    "tactic:demobilization": 8,
+    "tactic:demoralization": 11,
+    "tactic:engagement_bait": 1,
+    "tactic:identity_claim": 2,
+    "tactic:violent_rhetoric": 1,
+    "very_high_volume": 15
+   },
+   "signal_posts": 115,
+   "sources": {
+    "bluesky": {
+     "posts": 1613,
+     "status": "ok"
+    },
+    "bluesky_live": {
+     "posts": 6456,
+     "status": "ok"
+    },
+    "hackernews": {
+     "posts": 174,
+     "status": "ok"
+    },
+    "lemmy": {
+     "posts": 312,
+     "status": "ok"
+    },
+    "mastodon": {
+     "posts": 105,
+     "status": "ok"
+    },
+    "nostr": {
+     "posts": 49,
+     "status": "ok"
+    },
+    "reddit": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "x": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "youtube": {
+     "posts": 0,
+     "status": "skipped"
+    }
+   },
+   "standalone_dropped": 0
+  },
+  {
+   "at": "2026-12-24T11:03:08Z",
+   "campaigns": 0,
+   "collected": 4206,
+   "feeds_ok": 15,
+   "feeds_total": 15,
+   "flagged": 24,
+   "flagged_new": 23,
+   "llm": [
+    "AI summaries skipped: no ANTHROPIC_API_KEY secret"
+   ],
+   "lookback_hours": 6.0,
+   "new": 3726,
+   "off_topic_dropped": 144,
+   "removed_by_recheck": 2,
+   "score_histogram": [
+    3659,
+    280,
+    169,
+    34,
+    35,
+    6,
+    16,
+    1,
+    6,
+    0
+   ],
+   "seconds": 315.3,
+   "set_aside": 5,
+   "signal_counts": {
+    "burst": 66,
+    "copy_paste": 24,
+    "copy_paste_many": 31,
+    "declared_bot": 10,
+    "established": 819,
+    "generated_handle": 23,
+    "hashtag_stuffing": 5,
+    "high_volume": 155,
+    "new_account_30d": 106,
+    "new_account_90d": 114,
+    "no_avatar": 235,
+    "no_bio": 862,
+    "tactic:conspiracy": 4,
+    "tactic:dehumanizing": 4,
+    "tactic:demobilization": 2,
+    "tactic:demoralization": 3,
+    "tactic:identity_claim": 3,
+    "tactic:spam_promo": 1,
+    "very_high_volume": 12
+   },
+   "signal_posts": 64,
+   "sources": {
+    "bluesky": {
+     "posts": 766,
+     "status": "ok"
+    },
+    "bluesky_live": {
+     "posts": 3310,
+     "status": "partial"
+    },
+    "hackernews": {
+     "posts": 118,
+     "status": "ok"
+    },
+    "lemmy": {
+     "posts": 213,
+     "status": "ok"
+    },
+    "mastodon": {
+     "posts": 76,
+     "status": "ok"
+    },
+    "nostr": {
+     "posts": 47,
+     "status": "ok"
+    },
+    "reddit": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "x": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "youtube": {
+     "posts": 0,
+     "status": "skipped"
+    }
+   },
+   "standalone_dropped": 0
+  },
+  {
+   "at": "2026-12-24T14:47:47Z",
+   "campaigns": 0,
+   "collected": 6501,
+   "feeds_ok": 15,
+   "feeds_total": 15,
+   "flagged": 56,
+   "flagged_new": 49,
+   "llm": [
+    "AI summaries skipped: no ANTHROPIC_API_KEY secret"
+   ],
+   "lookback_hours": 6.0,
+   "new": 6241,
+   "off_topic_dropped": 160,
+   "removed_by_recheck": 0,
+   "score_histogram": [
+    5720,
+    422,
+    200,
+    40,
+    53,
+    4,
+    12,
+    12,
+    0,
+    38
+   ],
+   "seconds": 336.8,
+   "set_aside": 10,
+   "signal_counts": {
+    "burst": 222,
+    "copy_paste": 3,
+    "copy_paste_flood": 56,
+    "copy_paste_many": 16,
+    "declared_bot": 15,
+    "established": 1210,
+    "generated_handle": 18,
+    "hashtag_stuffing": 20,
+    "high_volume": 136,
+    "new_account_30d": 148,
+    "new_account_90d": 174,
+    "no_avatar": 307,
+    "no_bio": 1409,
+    "tactic:conspiracy": 2,
+    "tactic:dehumanizing": 8,
+    "tactic:demobilization": 3,
+    "tactic:demoralization": 4,
+    "tactic:identity_claim": 3,
+    "tactic:violent_rhetoric": 2,
+    "very_high_volume": 74
+   },
+   "signal_posts": 69,
+   "sources": {
+    "bluesky": {
+     "posts": 1183,
+     "status": "ok"
+    },
+    "bluesky_live": {
+     "posts": 4815,
+     "status": "ok"
+    },
+    "hackernews": {
+     "posts": 469,
+     "status": "ok"
+    },
+    "lemmy": {
+     "posts": 311,
+     "status": "ok"
+    },
+    "mastodon": {
+     "posts": 123,
+     "status": "ok"
+    },
+    "nostr": {
+     "posts": 78,
+     "status": "ok"
+    },
+    "reddit": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "x": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "youtube": {
+     "posts": 0,
+     "status": "skipped"
+    }
+   },
+   "standalone_dropped": 0
+  },
+  {
+   "at": "2026-12-24T20:36:57Z",
+   "campaigns": 1,
+   "collected": 12860,
+   "feeds_ok": 15,
+   "feeds_total": 15,
+   "flagged": 64,
+   "flagged_new": 64,
+   "llm": [
+    "AI summaries skipped: no ANTHROPIC_API_KEY secret"
+   ],
+   "lookback_hours": 6.3,
+   "new": 12558,
+   "off_topic_dropped": 465,
+   "removed_by_recheck": 0,
+   "score_histogram": [
+    11625,
+    700,
+    327,
+    85,
+    24,
+    28,
+    2,
+    23,
+    1,
+    45
+   ],
+   "seconds": 413.5,
+   "set_aside": 35,
+   "signal_counts": {
+    "burst": 265,
+    "coordinated": 10,
+    "copy_paste": 31,
+    "copy_paste_flood": 76,
+    "copy_paste_many": 6,
+    "declared_bot": 31,
+    "established": 2561,
+    "follow_ratio": 2,
+    "generated_handle": 47,
+    "hashtag_stuffing": 21,
+    "high_volume": 254,
+    "new_account_30d": 249,
+    "new_account_90d": 262,
+    "no_avatar": 453,
+    "no_bio": 2477,
+    "tactic:conspiracy": 5,
+    "tactic:dehumanizing": 9,
+    "tactic:demobilization": 6,
+    "tactic:demoralization": 10,
+    "tactic:identity_claim": 6,
+    "tactic:spam_promo": 8,
+    "tactic:violent_rhetoric": 6,
+    "very_high_volume": 71
+   },
+   "signal_posts": 93,
+   "sources": {
+    "bluesky": {
+     "posts": 4208,
+     "status": "ok"
+    },
+    "bluesky_live": {
+     "posts": 9251,
+     "status": "partial"
+    },
+    "hackernews": {
+     "posts": 376,
+     "status": "ok"
+    },
+    "lemmy": {
+     "posts": 403,
+     "status": "partial"
+    },
+    "mastodon": {
+     "posts": 103,
+     "status": "ok"
+    },
+    "nostr": {
+     "posts": 104,
+     "status": "ok"
+    },
+    "reddit": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "x": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "youtube": {
+     "posts": 0,
+     "status": "skipped"
+    }
+   },
+   "standalone_dropped": 0
+  },
+  {
+   "at": "2026-12-25T00:44:11Z",
+   "campaigns": 3,
+   "collected": 12965,
+   "feeds_ok": 15,
+   "feeds_total": 15,
+   "flagged": 72,
+   "flagged_new": 57,
+   "llm": [
+    "AI summaries skipped: no ANTHROPIC_API_KEY secret"
+   ],
+   "lookback_hours": 6.0,
+   "new": 11872,
+   "off_topic_dropped": 361,
+   "removed_by_recheck": 0,
+   "score_histogram": [
+    11708,
+    698,
+    330,
+    102,
+    34,
+    54,
+    9,
+    10,
+    1,
+    19
+   ],
+   "seconds": 400.0,
+   "set_aside": 21,
+   "signal_counts": {
+    "burst": 212,
+    "coordinated": 14,
+    "copy_paste": 18,
+    "copy_paste_flood": 44,
+    "copy_paste_many": 9,
+    "declared_bot": 21,
+    "established": 2697,
+    "follow_ratio": 1,
+    "generated_handle": 62,
+    "hashtag_stuffing": 32,
+    "high_volume": 336,
+    "new_account_30d": 289,
+    "new_account_90d": 310,
+    "no_avatar": 412,
+    "no_bio": 2217,
+    "tactic:conspiracy": 5,
+    "tactic:dehumanizing": 14,
+    "tactic:demobilization": 1,
+    "tactic:demoralization": 7,
+    "tactic:identity_claim": 6,
+    "tactic:spam_promo": 6,
+    "tactic:violent_rhetoric": 4,
+    "very_high_volume": 51
+   },
+   "signal_posts": 124,
+   "sources": {
+    "bluesky": {
+     "posts": 2741,
+     "status": "ok"
+    },
+    "bluesky_live": {
+     "posts": 10419,
+     "status": "partial"
+    },
+    "hackernews": {
+     "posts": 292,
+     "status": "ok"
+    },
+    "lemmy": {
+     "posts": 438,
+     "status": "ok"
+    },
+    "mastodon": {
+     "posts": 94,
+     "status": "ok"
+    },
+    "nostr": {
+     "posts": 97,
+     "status": "ok"
+    },
+    "reddit": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "x": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "youtube": {
+     "posts": 0,
+     "status": "skipped"
+    }
+   },
+   "standalone_dropped": 0
+  },
+  {
+   "at": "2026-12-25T07:38:21Z",
+   "campaigns": 3,
+   "collected": 9439,
+   "feeds_ok": 15,
+   "feeds_total": 15,
+   "flagged": 30,
+   "flagged_new": 30,
+   "llm": [
+    "AI summaries skipped: no ANTHROPIC_API_KEY secret"
+   ],
+   "lookback_hours": 7.4,
+   "new": 9110,
+   "off_topic_dropped": 276,
+   "removed_by_recheck": 0,
+   "score_histogram": [
+    8538,
+    522,
+    228,
+    62,
+    31,
+    31,
+    6,
+    9,
+    0,
+    12
+   ],
+   "seconds": 373.7,
+   "set_aside": 28,
+   "signal_counts": {
+    "burst": 134,
+    "coordinated": 6,
+    "copy_paste": 9,
+    "copy_paste_flood": 15,
+    "copy_paste_many": 14,
+    "declared_bot": 33,
+    "established": 1820,
+    "follow_ratio": 3,
+    "generated_handle": 51,
+    "hashtag_stuffing": 9,
+    "high_volume": 185,
+    "new_account_30d": 192,
+    "new_account_90d": 233,
+    "no_avatar": 291,
+    "no_bio": 1592,
+    "tactic:conspiracy": 2,
+    "tactic:dehumanizing": 4,
+    "tactic:demobilization": 3,
+    "tactic:demoralization": 7,
+    "tactic:violent_rhetoric": 4,
+    "very_high_volume": 45
+   },
+   "signal_posts": 102,
+   "sources": {
+    "bluesky": {
+     "posts": 3109,
+     "status": "ok"
+    },
+    "bluesky_live": {
+     "posts": 6673,
+     "status": "partial"
+    },
+    "hackernews": {
+     "posts": 141,
+     "status": "ok"
+    },
+    "lemmy": {
+     "posts": 293,
+     "status": "ok"
+    },
+    "mastodon": {
+     "posts": 167,
+     "status": "ok"
+    },
+    "nostr": {
+     "posts": 54,
+     "status": "ok"
+    },
+    "reddit": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "x": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "youtube": {
+     "posts": 0,
+     "status": "skipped"
+    }
+   },
+   "standalone_dropped": 0
+  },
+  {
+   "at": "2026-12-25T15:11:49Z",
+   "campaigns": 0,
+   "collected": 5859,
+   "feeds_ok": 15,
+   "feeds_total": 15,
+   "flagged": 48,
+   "flagged_new": 44,
+   "llm": [
+    "AI summaries skipped: no ANTHROPIC_API_KEY secret"
+   ],
+   "lookback_hours": 8.1,
+   "new": 5743,
+   "off_topic_dropped": 272,
+   "removed_by_recheck": 0,
+   "score_histogram": [
+    5061,
+    413,
+    239,
+    55,
+    15,
+    18,
+    4,
+    9,
+    35,
+    10
+   ],
+   "seconds": 328.5,
+   "set_aside": 28,
+   "signal_counts": {
+    "burst": 124,
+    "copy_paste": 8,
+    "copy_paste_flood": 52,
+    "copy_paste_many": 14,
+    "declared_bot": 30,
+    "established": 1110,
+    "follow_ratio": 1,
+    "generated_handle": 25,
+    "hashtag_stuffing": 11,
+    "high_volume": 127,
+    "new_account_30d": 163,
+    "new_account_90d": 139,
+    "no_avatar": 354,
+    "no_bio": 1511,
+    "tactic:conspiracy": 2,
+    "tactic:dehumanizing": 8,
+    "tactic:demobilization": 2,
+    "tactic:demoralization": 5,
+    "tactic:identity_claim": 2,
+    "tactic:spam_promo": 8,
+    "tactic:violent_rhetoric": 3,
+    "very_high_volume": 68
+   },
+   "signal_posts": 60,
+   "sources": {
+    "bluesky": {
+     "posts": 1920,
+     "status": "ok"
+    },
+    "bluesky_live": {
+     "posts": 3514,
+     "status": "partial"
+    },
+    "hackernews": {
+     "posts": 511,
+     "status": "ok"
+    },
+    "lemmy": {
+     "posts": 402,
+     "status": "ok"
+    },
+    "mastodon": {
+     "posts": 103,
+     "status": "ok"
+    },
+    "nostr": {
+     "posts": 57,
+     "status": "ok"
+    },
+    "reddit": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "x": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "youtube": {
+     "posts": 0,
+     "status": "skipped"
+    }
+   },
+   "standalone_dropped": 0
+  },
+  {
+   "at": "2026-12-25T20:51:05Z",
+   "campaigns": 0,
+   "collected": 8669,
+   "feeds_ok": 15,
+   "feeds_total": 15,
+   "flagged": 31,
+   "flagged_new": 31,
+   "llm": [
+    "AI summaries skipped: no ANTHROPIC_API_KEY secret"
+   ],
+   "lookback_hours": 6.2,
+   "new": 8381,
+   "off_topic_dropped": 346,
+   "removed_by_recheck": 0,
+   "score_histogram": [
+    7607,
+    646,
+    280,
+    49,
+    41,
+    20,
+    3,
+    11,
+    12,
+    0
+   ],
+   "seconds": 355.5,
+   "set_aside": 15,
+   "signal_counts": {
+    "burst": 194,
+    "copy_paste": 17,
+    "copy_paste_flood": 22,
+    "copy_paste_many": 10,
+    "declared_bot": 17,
+    "established": 1789,
+    "generated_handle": 38,
+    "hashtag_stuffing": 19,
+    "high_volume": 187,
+    "new_account_30d": 244,
+    "new_account_90d": 209,
+    "no_avatar": 438,
+    "no_bio": 1891,
+    "tactic:conspiracy": 4,
+    "tactic:dehumanizing": 8,
+    "tactic:demobilization": 7,
+    "tactic:demoralization": 8,
+    "tactic:identity_claim": 4,
+    "tactic:spam_promo": 9,
+    "tactic:violent_rhetoric": 4,
+    "very_high_volume": 17
+   },
+   "signal_posts": 76,
+   "sources": {
+    "bluesky": {
+     "posts": 2422,
+     "status": "ok"
+    },
+    "bluesky_live": {
+     "posts": 6359,
+     "status": "partial"
+    },
+    "hackernews": {
+     "posts": 279,
+     "status": "ok"
+    },
+    "lemmy": {
+     "posts": 467,
+     "status": "ok"
+    },
+    "mastodon": {
+     "posts": 88,
+     "status": "ok"
+    },
+    "nostr": {
+     "posts": 59,
+     "status": "ok"
+    },
+    "reddit": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "x": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "youtube": {
+     "posts": 0,
+     "status": "skipped"
+    }
+   },
+   "standalone_dropped": 0
+  },
+  {
+   "at": "2026-12-26T01:06:13Z",
+   "campaigns": 0,
+   "collected": 8213,
+   "feeds_ok": 15,
+   "feeds_total": 15,
+   "flagged": 98,
+   "flagged_new": 98,
+   "llm": [
+    "AI summaries skipped: no ANTHROPIC_API_KEY secret"
+   ],
+   "lookback_hours": 6.0,
+   "new": 6437,
+   "off_topic_dropped": 229,
+   "removed_by_recheck": 0,
+   "score_histogram": [
+    7258,
+    527,
+    221,
+    57,
+    40,
+    25,
+    16,
+    16,
+    37,
+    16
+   ],
+   "seconds": 366.0,
+   "set_aside": 12,
+   "signal_counts": {
+    "burst": 222,
+    "copy_paste": 14,
+    "copy_paste_flood": 91,
+    "copy_paste_many": 15,
+    "declared_bot": 17,
+    "established": 1569,
+    "follow_ratio": 1,
+    "generated_handle": 38,
+    "hashtag_stuffing": 23,
+    "high_volume": 200,
+    "new_account_30d": 170,
+    "new_account_90d": 206,
+    "no_avatar": 376,
+    "no_bio": 1627,
+    "tactic:conspiracy": 1,
+    "tactic:dehumanizing": 9,
+    "tactic:demobilization": 5,
+    "tactic:demoralization": 8,
+    "tactic:identity_claim": 2,
+    "tactic:spam_promo": 12,
+    "tactic:violent_rhetoric": 1,
+    "very_high_volume": 14
+   },
+   "signal_posts": 72,
+   "sources": {
+    "bluesky": {
+     "posts": 2804,
+     "status": "partial"
+    },
+    "bluesky_live": {
+     "posts": 5751,
+     "status": "partial"
+    },
+    "hackernews": {
+     "posts": 178,
+     "status": "ok"
+    },
+    "lemmy": {
+     "posts": 362,
+     "status": "ok"
+    },
+    "mastodon": {
+     "posts": 92,
+     "status": "ok"
+    },
+    "nostr": {
+     "posts": 94,
+     "status": "ok"
+    },
+    "reddit": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "x": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "youtube": {
+     "posts": 0,
+     "status": "skipped"
+    }
+   },
+   "standalone_dropped": 0
+  },
+  {
+   "at": "2026-12-26T07:13:01Z",
+   "campaigns": 3,
+   "collected": 7123,
+   "feeds_ok": 15,
+   "feeds_total": 15,
+   "flagged": 138,
+   "flagged_new": 138,
+   "llm": [
+    "AI summaries skipped: no ANTHROPIC_API_KEY secret"
+   ],
+   "lookback_hours": 6.6,
+   "new": 6850,
+   "off_topic_dropped": 287,
+   "removed_by_recheck": 0,
+   "score_histogram": [
+    6265,
+    448,
+    175,
+    48,
+    32,
+    36,
+    54,
+    7,
+    38,
+    20
+   ],
+   "seconds": 381.8,
+   "set_aside": 17,
+   "signal_counts": {
+    "burst": 191,
+    "coordinated": 17,
+    "copy_paste": 32,
+    "copy_paste_flood": 122,
+    "copy_paste_many": 29,
+    "declared_bot": 17,
+    "established": 1444,
+    "generated_handle": 30,
+    "hashtag_stuffing": 4,
+    "high_volume": 208,
+    "new_account_30d": 118,
+    "new_account_90d": 156,
+    "no_avatar": 365,
+    "no_bio": 1339,
+    "tactic:conspiracy": 8,
+    "tactic:dehumanizing": 7,
+    "tactic:demobilization": 1,
+    "tactic:demoralization": 6,
+    "tactic:spam_promo": 3,
+    "tactic:violent_rhetoric": 1,
+    "very_high_volume": 25
+   },
+   "signal_posts": 97,
+   "sources": {
+    "bluesky": {
+     "posts": 3199,
+     "status": "ok"
+    },
+    "bluesky_live": {
+     "posts": 4425,
+     "status": "partial"
+    },
+    "hackernews": {
+     "posts": 153,
+     "status": "ok"
+    },
+    "lemmy": {
+     "posts": 276,
+     "status": "ok"
+    },
+    "mastodon": {
+     "posts": 107,
+     "status": "ok"
+    },
+    "nostr": {
+     "posts": 105,
+     "status": "ok"
+    },
+    "reddit": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "x": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "youtube": {
+     "posts": 0,
+     "status": "skipped"
+    }
+   },
+   "standalone_dropped": 0
+  },
+  {
+   "at": "2026-12-26T14:27:07Z",
+   "campaigns": 2,
+   "collected": 5738,
+   "feeds_ok": 15,
+   "feeds_total": 15,
+   "flagged": 72,
+   "flagged_new": 65,
+   "llm": [
+    "AI summaries skipped: no ANTHROPIC_API_KEY secret"
+   ],
+   "lookback_hours": 7.7,
+   "new": 5588,
+   "off_topic_dropped": 233,
+   "removed_by_recheck": 0,
+   "score_histogram": [
+    4950,
+    416,
+    198,
+    47,
+    40,
+    36,
+    10,
+    12,
+    9,
+    20
+   ],
+   "seconds": 335.1,
+   "set_aside": 15,
+   "signal_counts": {
+    "burst": 104,
+    "coordinated": 8,
+    "copy_paste": 29,
+    "copy_paste_flood": 73,
+    "copy_paste_many": 25,
+    "declared_bot": 21,
+    "established": 1053,
+    "generated_handle": 37,
+    "hashtag_stuffing": 9,
+    "high_volume": 134,
+    "new_account_30d": 135,
+    "new_account_90d": 136,
+    "no_avatar": 358,
+    "no_bio": 1240,
+    "tactic:conspiracy": 11,
+    "tactic:dehumanizing": 4,
+    "tactic:demobilization": 2,
+    "tactic:demoralization": 5,
+    "tactic:identity_claim": 3,
+    "tactic:spam_promo": 2,
+    "tactic:violent_rhetoric": 2,
+    "very_high_volume": 43
+   },
+   "signal_posts": 74,
+   "sources": {
+    "bluesky": {
+     "posts": 2168,
+     "status": "ok"
+    },
+    "bluesky_live": {
+     "posts": 3630,
+     "status": "partial"
+    },
+    "hackernews": {
+     "posts": 155,
+     "status": "ok"
+    },
+    "lemmy": {
+     "posts": 323,
+     "status": "ok"
+    },
+    "mastodon": {
+     "posts": 99,
+     "status": "ok"
+    },
+    "nostr": {
+     "posts": 83,
+     "status": "ok"
+    },
+    "reddit": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "x": {
+     "posts": 0,
+     "status": "skipped"
+    },
+    "youtube": {
+     "posts": 0,
+     "status": "skipped"
+    }
+   },
+   "standalone_dropped": 0
+  }
+ ]
+}
