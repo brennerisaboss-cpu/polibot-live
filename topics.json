@@ -1,0 +1,1166 @@
+{
+ "feed_status": [
+  {
+   "error": "",
+   "items": 98,
+   "name": "Google News (Politics search)",
+   "ok": true
+  },
+  {
+   "error": "",
+   "items": 49,
+   "name": "Google News (U.S.)",
+   "ok": true
+  },
+  {
+   "error": "",
+   "items": 93,
+   "name": "AP News (via Google News)",
+   "ok": true
+  },
+  {
+   "error": "",
+   "items": 32,
+   "name": "Reuters (via Google News)",
+   "ok": true
+  },
+  {
+   "error": "",
+   "items": 8,
+   "name": "NPR Politics",
+   "ok": true
+  },
+  {
+   "error": "",
+   "items": 2,
+   "name": "Politico",
+   "ok": true
+  },
+  {
+   "error": "",
+   "items": 14,
+   "name": "The Hill",
+   "ok": true
+  },
+  {
+   "error": "",
+   "items": 25,
+   "name": "Fox News Politics",
+   "ok": true
+  },
+  {
+   "error": "",
+   "items": 16,
+   "name": "CBS News Politics",
+   "ok": true
+  },
+  {
+   "error": "",
+   "items": 8,
+   "name": "NBC News Politics",
+   "ok": true
+  },
+  {
+   "error": "",
+   "items": 4,
+   "name": "ABC News Politics",
+   "ok": true
+  },
+  {
+   "error": "",
+   "items": 14,
+   "name": "The Guardian US Politics",
+   "ok": true
+  },
+  {
+   "error": "",
+   "items": 19,
+   "name": "New York Post Politics",
+   "ok": true
+  },
+  {
+   "error": "",
+   "items": 10,
+   "name": "Washington Examiner",
+   "ok": true
+  },
+  {
+   "error": "",
+   "items": 8,
+   "name": "BBC US & Canada",
+   "ok": true
+  }
+ ],
+ "generated_at": "2027-01-02T14:27:23Z",
+ "headlines": {
+  "abortion": [],
+  "climate-energy": [
+   {
+    "link": "https://www.washingtonexaminer.com/premium/4845112/democrats-clean-energy-agenda-oil-gas-production/",
+    "outlet": "Washington Examiner",
+    "published": "2027-01-02T11:35:00Z",
+    "title": "Democrats’ clean energy agenda need not crowd out oil and gas production"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOZjZXcjRBd2tDMTFINWdLXzd4aVBSTjhtZjdDQVhUVTJUV3ItdU9ieTgzcDMtRjhxVDBkdDNFaHFNeko3TXNvaUx3NVIzN2JrbXo2U3V4VWxlbmJhdHo1REJvY0I0V05vajFYUjU4NWliVENzQkpVYjAyajFILV92OEVJTG9TSFdBaFg4WkRQM192WXpqSjI3YVFsTTExcmZ3eEIxWU9rVk1NazB6RVBGZ1BkT0VUQ2s?oc=5",
+    "outlet": "Cardinal News",
+    "published": "2027-01-02T00:33:44Z",
+    "title": "Sterling Wilder handed gavel as Lynchburg’s mayor amid new political climate"
+   },
+   {
+    "link": "https://www.foxnews.com/politics/trump-boasts-us-won-war-venezuela-48-minutes-secured-65b-barrels-oil-new-years-message",
+    "outlet": "Fox News Politics",
+    "published": "2027-01-01T21:56:37Z",
+    "title": "Trump boasts US ‘won the war in Venezuela in 48 minutes,’ secured 65B barrels of oil in New Year’s message"
+   },
+   {
+    "link": "https://www.npr.org/2027/01/01/nx-s1-6098034/epa-head-to-serve-as-acting-u-s-ambassador-to-the-u-n",
+    "outlet": "NPR Politics",
+    "published": "2027-01-01T09:16:06Z",
+    "title": "EPA head to serve as acting U.S. ambassador to the U.N."
+   },
+   {
+    "link": "https://www.cbsnews.com/news/lee-zeldin-acting-us-ambassador-un-replacing-mike-waltz/",
+    "outlet": "CBS News Politics",
+    "published": "2026-12-31T23:36:45Z",
+    "title": "EPA chief Lee Zeldin named acting U.S. ambassador to U.N."
+   },
+   {
+    "link": "https://www.nbcnews.com/politics/trump-administration/trump-appoints-epa-chief-lee-zeldin-acting-un-ambassador-rcna617285",
+    "outlet": "NBC News Politics",
+    "published": "2026-12-31T21:45:44Z",
+    "title": "Trump names EPA chief Lee Zeldin as acting U.N. ambassador"
+   }
+  ],
+  "courts-justice": [
+   {
+    "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNSXBJWWVoOGNwX21USW1lYVBKWHU0anQtNlZYSkVIdEk0Vm9nUjNLMElKWUFtUmNsS3Y0VVB2RHY1bUduLTRZb2s5SHpsWlhzOFJvQWpDSWc1eU1iTmJ1a3E0ajVXSkx5Z0RvZnpBSFhsZnRWejB0ekw3MWVPM2daUngzNWtKaVI0Nm5RTFJsYVBySFB5Yng4aFRTandXTnFf?oc=5",
+    "outlet": "NBC News",
+    "published": "2027-01-02T04:00:00Z",
+    "title": "Rep. Ro Khanna says Trump articles of impeachment will be filed on Jan. 3"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPQk1DajR2NlRfWGVoRklpTFdBRnNEcnYxVVh2SGx6OFpUa1EwdGlEY2MycEtTTnRaY3Z1WFJLYXFKai1sTHpZOVpRV0IxN05tV042MzV1SFFSNVlvMk9HR29QMS1uc0VoREduTlk1Nnh1aFptb2JPV21hMUkyZ2pMWjdGWHNCSzBvYU9zTnJza3BnOEl6Wkx5NTF2S0hfVzdZ?oc=5",
+    "outlet": "ABC13 Houston",
+    "published": "2027-01-02T03:47:00Z",
+    "title": "New county judges vow fresh start in Harris, Fort Bend counties"
+   },
+   {
+    "link": "https://www.nbcnews.com/nightly-news/video/california-supreme-court-rejects-newsom-s-death-row-commutations-276183621984",
+    "outlet": "NBC News Politics",
+    "published": "2027-01-02T00:57:06Z",
+    "title": "California Supreme Court rejects Newsom’s death row commutations"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOLUxTQ25EbngyM0FCOTFRdFQwNmtVd0JzNEMzMHRNdWhwdDNEb0lmSUlPVklTZU5GSG1NVXFYMG8yd2Y5WlVsSEJwZ2JIUlNxQ3pVN2RMeTBzLW13ZWRUSHQ3Rm9lNDhzS0VSTTg4LV9rRTJRR0Qwcld2RkhqR1dkMTdhWUN4SzVscWFKMW1tWDVXY19IS2xlUFRwekZXa2E2d1RKZmRKY0Zsc1lMbEdZbGpR?oc=5",
+    "outlet": "The Washington Post",
+    "published": "2027-01-02T00:12:04Z",
+    "title": "California Supreme Court rejects Newsom’s plans to empty death row"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5vV2RlNTB6UHJyTEpPOFRQOXNQalE0aXBfWU8yTi16dUJsc0NRdHNmZXJCVERpcmFjM0FjTWEwb045QlpGUjc5LUhBM1hXWEM1Uk1KcjZnNWxuNThhNFdwU2pTWTVoaW5CTWhQbzNycXctTXh6?oc=5",
+    "outlet": "Axios",
+    "published": "2027-01-01T19:03:13Z",
+    "title": "Exclusive: DOJ plans anti-communist Cuba 'hunt' centered in South Florida"
+   },
+   {
+    "link": "https://nypost.com/2027/01/01/us-news/gavin-newsom-responds-to-california-supreme-court-rejecting-death-row-move/",
+    "outlet": "New York Post Politics",
+    "published": "2027-01-01T16:41:16Z",
+    "title": "Gavin Newsom torches California Supreme Court chief justice after death row reprieve bid goes down in flames"
+   },
+   {
+    "link": "https://www.foxnews.com/politics/gun-rights-group-asks-court-overturn-nys-unconstitutional-subway-gun-ban",
+    "outlet": "Fox News Politics",
+    "published": "2027-01-01T07:00:15Z",
+    "title": "Gun rights group asks court to overturn NY's 'unconstitutional' subway gun ban"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxON1l1amZ0YzBITDJiMFNNQkd5b3ZMZjZUM2lBZWJvbWVwLXA0dmZJZE9iSmU5OWMtaGZZQUhjekdtM0QxQ0pyQW9TV3k3ZUkzRldNaDIxbksta0o2REktYjRiOXlVcWNLWmFQUjZlaWlCZjlUeXdzX1k5YlVuOVFYSUtKNmluWU9JUlp0UGs0Zkh6Um9LQ19RQkFkM0U3YnhPWTZWVWFlTlQzWnhxVW1paEgtRE5tMVlPSUIwTzYwSWJlbFlNVWFwczJB?oc=5",
+    "outlet": "The Washington Post",
+    "published": "2027-01-01T07:00:00Z",
+    "title": "Chief Justice Roberts extols independence as Democrats push Supreme Court changes"
+   },
+   {
+    "link": "https://www.npr.org/2027/01/01/nx-s1-6098528/california-high-court-rejects-governors-request-commute-hundreds-death-row-sentences",
+    "outlet": "NPR Politics",
+    "published": "2027-01-01T05:22:10Z",
+    "title": "California high court rejects governor's request to commute hundreds of death row sentences"
+   },
+   {
+    "link": "https://www.foxnews.com/politics/california-supreme-court-blocks-newsoms-death-row-clemency-push",
+    "outlet": "Fox News Politics",
+    "published": "2027-01-01T03:54:38Z",
+    "title": "California Supreme Court blocks Newsom's death row clemency push"
+   },
+   {
+    "link": "https://www.cbsnews.com/news/california-supreme-court-newsom-death-row-commutations/",
+    "outlet": "CBS News Politics",
+    "published": "2027-01-01T03:50:41Z",
+    "title": "California high court rejects Newsom's request on death row commutations"
+   },
+   {
+    "link": "https://www.cbsnews.com/video/justice-department-investigating-former-wilmerhale-attorney-allegedly-spying-china/",
+    "outlet": "CBS News Politics",
+    "published": "2027-01-01T00:52:07Z",
+    "title": "Justice Department investigating former WilmerHale attorney for allegedly spying for China"
+   }
+  ],
+  "culture-rights": [
+   {
+    "link": "https://nypost.com/2027/01/01/us-news/senior-us-official-dodges-questions-about-iran-leader-mojtaba-khameneis-fate/",
+    "outlet": "New York Post Politics",
+    "published": "2027-01-02T02:14:52Z",
+    "title": "Senior US official dodges questions about fate of Iran’s ‘probably gay’ supreme leader after strikes"
+   }
+  ],
+  "economy": [
+   {
+    "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNY2V3Y0JVeW1LUEtkN3hnRVlTNHpGV1FYQ1JrZ1RQbXpTR1M1aW5sR2NvdzFmT2s0dnFrTzNJbUJRNF9VazJXX1JPQzF2aHhCeC1mNm5QS1YwTlFHdlFWLUhUc2F5c3E4VF90OEl2X001bWhLZGpSci1XUnU3RDhyUFlkRXdNa2xtdmlZS0ZRRnYwaDJMNVpzRVFOU01jdF9iLUMwTFNTa3gtakhSdm5LeU9BVFp1UEZKWTljQWlvTTA?oc=5",
+    "outlet": "NPR",
+    "published": "2027-01-02T12:40:27Z",
+    "title": "Week in Politics: Democratic-led Congress; Iran strikes; Trump tariffs; high costs"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxORVltTVRHY29UNGUwdXJiUWVWa2xEWFgtUGo3d1FIanNheE93VzFQeWMyelZqZVdHVVIxb2ZfRklrYlpqNGVQdXVnWW00dGFnaHhaTFZtY2JYeEhEaF9qVllfeW5LSkxrSXRVSC1GNHNlWlJxdHRmWWluUlVieHlFWThhalNMSHhpdGk1SncyaGtOX0oySTVkOGtjVkd6dmZTOHpIRTZadjl1ODNWY3J3Q0hzaHZlVEsyVmFIQXRMWlZUeXRHbFBTMkdHVEJzZGZwb2hvRHl1dw?oc=5",
+    "outlet": "Lookout Eugene-Springfield",
+    "published": "2027-01-02T12:33:00Z",
+    "title": "Trump, taxes and Tina: Stories that shaped Oregon politics in 2026"
+   },
+   {
+    "link": "https://thehill.com/business/6296867-democrats-face-impending-debt-ceiling/",
+    "outlet": "The Hill",
+    "published": "2027-01-02T11:00:00Z",
+    "title": "Looming debt ceiling fight highlights ballooning deficit as Democrats take control"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNeWp0T2JfUnlFRnpKQkRKeGtVcHNEaTZ5NjF2bzB4UExOYkVSM1ZkTVVtZnNoTUtFVlpjTURZZDBfdnZnRWV2cWpyUFRzMXVuaWEzbmFLd1hrbjIyenlGV19ya2VfcXVLRVNSaVRLMHZISVdqSTY4RURWRmpCV2RGU3dPMVY4LXI0cXN6NWJTLXp4YVlN?oc=5",
+    "outlet": "Reuters",
+    "published": "2027-01-02T10:03:08Z",
+    "title": "PODCAST: British tobacco ban, Canada tariffs and AI hacking"
+   },
+   {
+    "link": "https://nypost.com/2027/01/01/us-news/iran-issues-vehement-threat-to-us-as-trump-renews-strikes/",
+    "outlet": "New York Post Politics",
+    "published": "2027-01-01T23:19:23Z",
+    "title": "Iran issues vehement threat to US as Trump renews strikes: ‘Unprecedented global economic crisis’"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQNU5kOUNMM1htcVdMRkF5RFRJd0cxU3NpdlRTZTZoNTFLc1pvN2tjRHNfcHFiZ2VOZHpVSnA1U1NqdWdCS0YtMHU5Yks4ZTZvODJibmw3cVZhYnRPLWotTE9fSjRwWGZULXJOMkhlMjU0cXpOV0I3WVYwRmtNZVR3aW1oMVhJbktVMVE?oc=5",
+    "outlet": "The New York Times",
+    "published": "2027-01-01T19:19:33Z",
+    "title": "Carney Weighs Pushing Back, as Trump Escalates Trade War With Canada"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOV0tYWG1rSExfSEY2M3pjVmsxV2pTY2RtNWRlY1VVekxLYXgzdHRBbWI4RkVLcy16aExsOW03VFhVcXZFcWhGYzVnZXNOMHNHTmZVT2w4UUhieFY1dERRaHVjSDlDdzZtMW04TWIwVFEzenMzb3c3M1ZiVWF0cTkyNHVIVk1acFNDbmsw?oc=5",
+    "outlet": "Reuters",
+    "published": "2027-01-01T15:41:00Z",
+    "title": "Canada tariffs, British tobacco ban and AI hacks - Reuters"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTE4xaE5zb1c3N0hDYmpHMWNMazZZc2dRREQyQmw3MGROYzNDbUtFbFNVSXNGb0xWSHppYWM0cDZQbUNpZGhB?oc=5",
+    "outlet": "AP News",
+    "published": "2027-01-01T15:22:35Z",
+    "title": "Tariffs and global trade"
+   },
+   {
+    "link": "https://www.cbsnews.com/news/trump-canada-auto-steel-tariffs-jan-1/",
+    "outlet": "CBS News Politics",
+    "published": "2027-01-01T13:59:28Z",
+    "title": "Trump raises U.S. tariffs on Canadian cars and auto parts to 35%"
+   },
+   {
+    "link": "https://www.nbcnews.com/business/economy/trump-hit-canadian-cars-auto-parts-35-tariff-rcna617286",
+    "outlet": "NBC News Politics",
+    "published": "2026-12-31T21:48:13Z",
+    "title": "Trump to slap 35% tariff on Canadian cars and auto parts"
+   }
+  ],
+  "elections": [
+   {
+    "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOLVhsU011cndxM3NDTHNjSVZNT0x5Vndld183d1VzSi1pdGlnMEMzM0VHSzdZampFdXBTVjVXTWEtNzFDbTdxRnYtU2hOY3VGc2VaQXpZYWwyMzUySzhUYUpKYmd3b1NnUUljS2gwU3hUT2RRSzlpMnBWUUZTS0JuMjVuam8zYXduY1BESWtxTVJHbHRRQTZEdUV3aktYZ2VRajA1enRxMFhVaXgyOC1yYmU4Wk1YVllIaDV4VGp6c3FocGdiM0xr?oc=5",
+    "outlet": "The Seattle Times",
+    "published": "2027-01-02T13:00:02Z",
+    "title": "6 ways Newsom led California that could shape a presidential campaign"
+   },
+   {
+    "link": "https://www.washingtonexaminer.com/news/senate/4841045/senate-millennial-ranks-grow-midterm-blue-wave/",
+    "outlet": "Washington Examiner",
+    "published": "2027-01-02T12:00:00Z",
+    "title": "Millennials on the rise in Senate after midterm blue wave"
+   },
+   {
+    "link": "https://www.washingtonexaminer.com/news/campaigns/presidential/4841515/republicans-divided-over-which-democrat-they-want-to-face-in-2028/",
+    "outlet": "Washington Examiner",
+    "published": "2027-01-02T12:00:00Z",
+    "title": "Republicans divided over which Democrat they want to face in 2028"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPN1J5b2tuamk5dHNCXy1jQXRnVE5tNkNhSXZBWE9IOVoxX1B4LWFVTWcyN0lrMHNXOVpfcHhoOGhyTWZpd0VOb2xSNG91RFM2ekFJUXpacWVlcy1ZN2x3SWluVm0ycUxoeWN2TUtZQ2NOTUI0X1o3eHhBNjVRRUlycnlMX3hybk5WWDBfYzNSYzRTcm5lSzBzUXpGRV9XYUdj?oc=5",
+    "outlet": "Dallas News",
+    "published": "2027-01-02T11:44:27Z",
+    "title": "How Texas Republicans’ redistricting plans backfired in 2026"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNQkNudFpzeTBJbzZ6bVRvT0hlajRCdElSRktUbUlneG8zWUNrOHE0cG93ZWIxb1FyWk1fUGc0eWNON1F2NXZJWF9BQkhvbXJOR2pEUGVFY2gxb05vdzBselFITDQtWlNnQ3ROLVRaYXdnRWFRaHZWZmxTV1JLT2ZoSERhYl8wX0hRa0p1Wg?oc=5",
+    "outlet": "The New York Times",
+    "published": "2027-01-02T10:01:30Z",
+    "title": "Trump Tried to Limit Voting by Mail. Voters Did Not Seem to Care."
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNZlJ4UWIzd2l4OXRlWjBoRjk1eXAyY3Y5c0FjaUpPTF9EaHBQMUQtV1FrX2FvaU1VOEdYZ09QcC10VHBzalR1SEI0Zk1wamZxVGgxZWFUZGlrei1Qd1dNcDk1bmU0NmJzNnJSM3VfMS03TDdYdzltWHo1U1lFVzBHZW54UGlXYjlPY2xzN2h4eTdoeTl1dnc?oc=5",
+    "outlet": "CNN",
+    "published": "2027-01-02T10:00:21Z",
+    "title": "Democrats will control 2028 elections in key states after blue wave wiped out Trump allies"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPeUhKOHRoQTRqZTdBWEpVdjFyR2dPY2dpOUxlYTR6aXFXS0VtODFPX0NlNjV0R2d2UW44d0h5VmRuTWpyUWl5VVp5Y01sRF9GZG9JZmk2Ukhla2xyR3hHSGV1dE9RRGRnZzF3VktUVGNvWUhabVo2NmpmNEY1a25nRUxZbWZXcnFyMDlZQmNzRlljVHBkYkVF?oc=5",
+    "outlet": "WMUR",
+    "published": "2027-01-02T09:40:00Z",
+    "title": "New Hampshire's 2028 presidential primary is wide open"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQR2JheDJWRGJ6dlM0aDZ2QjJlVk05eUl4eGVPTkZnNmVSTGRvMHJqa2hiTTF2Z1NucWdIbU5pTzVYdUQzM3ltc3E1MjNicHJIcklXcUpUNzlrNGt3SWJ1c21SOU1XZU93cTF4Y0dCNmVVQ2RXYTNydW4yWmRrZ2hZUU9Mb2xwcm1yeU1qWQ?oc=5",
+    "outlet": "EU Perspectives",
+    "published": "2027-01-02T06:02:14Z",
+    "title": "From Paris to Bratislava: Elections that could redraw the EU’s political fault lines in 2027"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOc1JvUUp3bTFBdDFUY252N3Q1Rl9lMEs2TzlhY2IzbkpjNFZFNVJldklnQXhrYmdlN1FuRWRmd1FvMHdzcDN5ZUF3Wm53R0s3RXF2WmlwYWZfM0kyNzNWdXpJeHY2cW1yZnRlOG13MmtlOHdibjhEbXA2cWlnQWVENWNiOS1lS25HRUNMZV80aw?oc=5",
+    "outlet": "AP News",
+    "published": "2027-01-02T04:44:00Z",
+    "title": "US and Israel launch joint campaign against Iran as unpopular war intensifies again"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOQjZ1cGU2ZEFHOUJLQVVJMlFuYl9LWmRXdFRnaDNweno5V2I4a0lobHpzMjZyQ1RMSHc2WEJiUDR3clgzclpIeWxfdkpJV19zd0ZrRlZRSFNRbTNNdVpzbF9fTFBxVXNHSUp2d09UWlBURWVlNk1yS2dNaVdfMGhnWE1nWDVVQ3ZKY2J2YlJJWTRzcWxZcVBPS0tBMVMxdkpROC1vMDNRU1p6Sl9CV0Fn?oc=5",
+    "outlet": "ABC7 Chicago",
+    "published": "2027-01-02T04:11:59Z",
+    "title": "President Trump says US, Israel launched joint campaign against Iran"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQdWVLdTU0aE9fcTYzWkhRMEJYM2JmMHdtYTVEOHZVN3RhN2hvVWNMcW5CbFJrQmxYQ0VmRlFEQWI4ZmdhMS1MMDFHT09INVNacXE5RkxtbUw1X3I5bkNaWEFWeExfQWk5YkVLNHFjY1FYbUxBS21wajNSUXlzVXQyaUdRUWVWT1pI?oc=5",
+    "outlet": "Axios",
+    "published": "2027-01-02T04:11:16Z",
+    "title": "Iran, AI and Insulin: House Democrats plot their first 25 votes back in power"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1PdkZzTDk1eUNOZFZQUDhjWkVjYXVwUmVrekFLTEw4LTBQdzh2T0VETWlXZTJMYkhHMW9lVF9WbHVkOXVIb1hiaUk0aw?oc=5",
+    "outlet": "AFP.com",
+    "published": "2027-01-02T01:30:06Z",
+    "title": "'Love is stronger than politics': French families brace for holiday debates as election looms"
+   }
+  ],
+  "foreign-policy": [
+   {
+    "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNM2ViRUgyYWlpeXU5cXcwaDJkRUlDX3gtMGd4S05vTjlVVW5EM0d0b0tRZ0dRYXNVUzlhbDlKR0UtNVJzZ3N6LXo2bnBSSjZfcmFxX2pyM3hvZ3JOSjJia2pTbks5Qnd3M1pnVkdFRVQ1R0VJcjRJcVBack9vTHQ0VWNYOFFkcm9zcktjOTFfUDVOWjBFRm8tX1FneFZIWjM0dnJkNV9RZmxpZVFD?oc=5",
+    "outlet": "Reuters",
+    "published": "2027-01-02T14:14:16Z",
+    "title": "Iran's Rezaei's rise to top began on Iran-Iraq war battlefield"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1iLVV1UGlDblRuM1drZjRlU0hzOFYtb1BoaTc1VW1RaU0ySWI1TU1pNkxkck5wU2w1cXREWlZzZE1TVUVDVy1zOUNJNmtmT25uTHBTYkZfTXZINVRlRVBhaG5OeHdWVE0?oc=5",
+    "outlet": "WSJ",
+    "published": "2027-01-02T14:14:00Z",
+    "title": "Live Updates: U.S., Israel Reignite Iran War With New Strikes"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNejVTRW9YMWZWN19KNVVqRDhQUHZuay0tQmhkaG9Nd2dTeEJuSlhUX0NXbzJRd1N0X2hQSm1qajUtWXg3SkktQkxOYmp0dmdVeGRTYmJKR1VFZ1JiakJjcDJwZ0t1NTh6MEZFODVZMjhOM1BXcWxNUmFqdXI1TXEzd3hJSHJySUJEam5NWXB4ay1tb2c?oc=5",
+    "outlet": "AP News",
+    "published": "2027-01-02T14:14:00Z",
+    "title": "US and Israel target Iran’s leaders as Tehran’s retaliation kills at least 16 across the Gulf"
+   },
+   {
+    "link": "https://www.washingtonexaminer.com/op-eds/4850077/cuba-iran-strikes-are-one-fight/",
+    "outlet": "Washington Examiner",
+    "published": "2027-01-02T14:06:42Z",
+    "title": "Why Trump’s Cuba and Iran strikes are one fight"
+   },
+   {
+    "link": "https://thehill.com/homenews/administration/6312723-watch-live-trump-holds-press-conference-on-iran-strikes/",
+    "outlet": "The Hill",
+    "published": "2027-01-02T14:05:34Z",
+    "title": "Watch Live: Trump holds press conference on Iran strikes"
+   },
+   {
+    "link": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
+    "outlet": "BBC US & Canada",
+    "published": "2027-01-02T14:05:09Z",
+    "title": "What we know about US and Israel's latest strikes on Iran"
+   },
+   {
+    "link": "https://thehill.com/policy/defense/6312714-us-resumed-iran-strikes/",
+    "outlet": "The Hill",
+    "published": "2027-01-02T14:02:55Z",
+    "title": "EU condemns 'escalation' after US strikes Iran: 'A threat to peace and stability'"
+   },
+   {
+    "link": "https://www.foxnews.com/politics/white-house-declassifies-documents-detailing-irans-alleged-global-terror-plots",
+    "outlet": "Fox News Politics",
+    "published": "2027-01-02T14:02:25Z",
+    "title": "READ IT: White House declassifies documents detailing Iran's alleged global terror plots"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNUnkzZnhHeG82bXRIcFMzcUpzQ3o4Nk0ta0xpNGt0eExyQl9CZjBWZ0Z5N3dFbFFtRXZ2WXB0WllBTnBZYXp1ZkVndmR2OEV5c3ZpOGNSU2cwUUx2YllvZ2pDMG9IU0J0czNzbXQwX0RBUmxUQzI3OFA0YUJiX0Fyd09BWlVacWhkaXZ6STFpckdMVmY2QTdEOUdB?oc=5",
+    "outlet": "Reuters",
+    "published": "2027-01-02T14:01:11Z",
+    "title": "Reaction to renewed US and Israeli strikes on Iran"
+   },
+   {
+    "link": "https://thehill.com/opinion/6292345-trump-first-administration-russia-ukraine/",
+    "outlet": "The Hill",
+    "published": "2027-01-02T14:00:00Z",
+    "title": "Trump is undermining his own foreign policy legacy on Ukraine"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5",
+    "outlet": "Reuters",
+    "published": "2027-01-02T13:49:37Z",
+    "title": "Trump restarts Iran war with massive strikes, says leader may have been killed"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQMnpzX1Y2UTV2Ym9mWFB0RVlIVEstbUFXNVZCdnh4ZjJCdE9yVWEtYXNjUmlxODFLazB4QjhKckUwQTdGVXA1TDNxMzNuWDdsTUNkbm5iSU9BanRpTTVSdUdxS29BTXJkMDVZSjk1YVZHZUVnNGMtRjU0VFZCOUU1cWU5bjN4eS1WU21XMVVPVnVseUI3LVNMMWU5TWtYQWQ3SE8xRVA1NVI5Ym54amZUdzg3c2U3RDN1WENqbTlB?oc=5",
+    "outlet": "Reuters",
+    "published": "2027-01-02T13:42:24Z",
+    "title": "EXCLUSIVE: Iran's security chiefs poised to steer war as Khamenei's fate unclear"
+   }
+  ],
+  "government": [
+   {
+    "link": "https://www.foxnews.com/politics/white-house-declassifies-documents-detailing-irans-alleged-global-terror-plots",
+    "outlet": "Fox News Politics",
+    "published": "2027-01-02T14:02:25Z",
+    "title": "READ IT: White House declassifies documents detailing Iran's alleged global terror plots"
+   },
+   {
+    "link": "https://www.theguardian.com/us-news/2027/jan/02/democrats-congress-department-of-education-trump",
+    "outlet": "The Guardian US Politics",
+    "published": "2027-01-02T14:00:49Z",
+    "title": "What Democrats can do to fix US education under Trump in 2027"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQM2t1N2R6RkRzaHNMaGZqMk9ydGcwR3cxcjRQWG1CbVJETGZLeUZraHZ3ZkdtVFRjZ2c4ZFJTalBxUWZiYzh0cXF2T0trbXYtaExURXRzMzJTY3YzTWtRc2JBN0tsVHV0ZUpGTlhFZzhud2U2RkJESW5WT3o2M0tvQ2NTR1ZyUjNNZWVmUkNMc3BpOENfTFowNmxLMEI2cTR1enVEMVkydmp1aUtwdXVNVzd0ZkVCMzF6WHFJMEFUdHY?oc=5",
+    "outlet": "The Washington Post",
+    "published": "2027-01-02T13:31:07Z",
+    "title": "Democrats are taking control of Congress. Here’s what they plan to tackle first."
+   },
+   {
+    "link": "https://www.theguardian.com/us-news/2027/jan/02/white-house-intelligence-release-trump-attack-iran",
+    "outlet": "The Guardian US Politics",
+    "published": "2027-01-02T13:15:23Z",
+    "title": "White House intelligence release offers little to back Trump justification for Iran attack"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPZ1c0QWM5dlV5dndXUkVTbGFpVlo3Zk5vSzM0Uks1TFRnZ04tVlBSb3kwVTVEMlgzZU1FM01fWk14Z2JtcVlsS3lZdld1SU1CdzEyX0hoUUxhaEJwaUd6amF4SENDaksxT1QzUjhfdENoZVdxNC0xeGdVbXhFMGRXdTU5V0ZOU2hpZFIwWGVQN3pOUFFta1lNUF81bTlzZUE2RkZZT1RtWQ?oc=5",
+    "outlet": "AP News",
+    "published": "2027-01-02T13:07:00Z",
+    "title": "A historic Quran and an Ojibwe Bible will set the tone for Senate oath-of-office ceremonies"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNY2V3Y0JVeW1LUEtkN3hnRVlTNHpGV1FYQ1JrZ1RQbXpTR1M1aW5sR2NvdzFmT2s0dnFrTzNJbUJRNF9VazJXX1JPQzF2aHhCeC1mNm5QS1YwTlFHdlFWLUhUc2F5c3E4VF90OEl2X001bWhLZGpSci1XUnU3RDhyUFlkRXdNa2xtdmlZS0ZRRnYwaDJMNVpzRVFOU01jdF9iLUMwTFNTa3gtakhSdm5LeU9BVFp1UEZKWTljQWlvTTA?oc=5",
+    "outlet": "NPR",
+    "published": "2027-01-02T12:40:27Z",
+    "title": "Week in Politics: Democratic-led Congress; Iran strikes; Trump tariffs; high costs"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNNDZHZVM2emJVVjJfWUtMUnFMMDZPTGlYZzAxVVl2TDJETklXWWhnanp3MXladU5tRTV5Vjd6SldCa0ZwQlU1SUNSWmtlOEhoZ3VnaEFoeUVYME5HS015czQxaVh1LUpNLWV4WlBiWHNXbFpXVGJ5V3Z1QW1YS3E0RDFtbURiTlhBbHBzWG8zSXZMdlJfbDVGMzE1c2NwbVJ2NGtMaHdsWFJWR19hVWFxMEdMMjEteHVwd1RCSzhIVDBqZkhOSnV2SVd3R3VtZw?oc=5",
+    "outlet": "Audacy",
+    "published": "2027-01-02T12:39:00Z",
+    "title": "This year's transfer of power in Congress will be peaceful. Fears for the future remain"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxObFhUTEhWVE04eXRKYjd6aUhfSkRyblNLUXZTYy05V0tfZ0k3U2lKMEhxYTBrZHplUm1iRmtILXViNFh1QUw2Zm5CaWs2UjhsQlczRHJlVnVibHY3aEdPMTlJaVptMWdtV3RDMzc1UExyUFJYMHFqcXBRLTdyY0M4cGhDZXZYa2hMS19YUE1mLTRvaWNDcmt4WVpUVW4ydmdGbkxzWTREaG5aOVprT0NHRDFPeDdLOVFDN3gwRkJaRGNrZ3c?oc=5",
+    "outlet": "Reuters",
+    "published": "2027-01-02T12:34:25Z",
+    "title": "Trump's new Iran strikes test Democrats' power to rein in his military ambitions"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQbDBQa0UzNmpzdjhmOE0tMVRBZVRMZFNuc3JJM3dkYVR1VWh6b00zblZxeFRycmJuakNrM3Z5X3B1NU4wNEZUVmlLZjNCaUpCZThxbEgyWXNFQzdORDdua01MWnZydDFmMFlfNGZyMDBmbDRiTFpDN2psU3Q2d1FJWXY3YS1UNndFbzJ4UQ?oc=5",
+    "outlet": "Colorado Politics",
+    "published": "2027-01-02T12:00:00Z",
+    "title": "A Republican Senate divided | A LOOK BACK"
+   },
+   {
+    "link": "https://www.politico.com/news/2027/01/02/groypers-fuentes-gop-young-men-2028-01231672",
+    "outlet": "Politico",
+    "published": "2027-01-02T12:00:00Z",
+    "title": "‘A cancer’: The Groyper movement can no longer be ignored, Republicans say"
+   },
+   {
+    "link": "https://www.washingtonexaminer.com/news/senate/4841045/senate-millennial-ranks-grow-midterm-blue-wave/",
+    "outlet": "Washington Examiner",
+    "published": "2027-01-02T12:00:00Z",
+    "title": "Millennials on the rise in Senate after midterm blue wave"
+   },
+   {
+    "link": "https://www.washingtonexaminer.com/news/campaigns/presidential/4841515/republicans-divided-over-which-democrat-they-want-to-face-in-2028/",
+    "outlet": "Washington Examiner",
+    "published": "2027-01-02T12:00:00Z",
+    "title": "Republicans divided over which Democrat they want to face in 2028"
+   }
+  ],
+  "guns-crime": [
+   {
+    "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOWEU5Uzl3OHRuc2xNQ0JVNGsyaHZQNVNPLUZwS3ZVZHhGSTBnaGFDMkl2Yy1pMmduSmZ6WnMzZGpZb0xUeFZXZFhlTWFEcmJvUXdVTE9LSVM1LVFCSEk5SF8xTWF1dWZXNnpEbzNOTXhiWVpnVzRrN2VtZ2pyckVVc0VDVHZZRWNwRDZwNHI1SFJtQmNVV2JqVUxYbXh0N1pWTEZ0bkN3?oc=5",
+    "outlet": "AP News",
+    "published": "2027-01-02T12:05:00Z",
+    "title": "Trump cites threat of chemical weapons and aerosolized fentanyl in justifying new Iran strikes"
+   },
+   {
+    "link": "https://www.foxnews.com/politics/very-serious-worrisome-intelligence-weeks-deliberations-preceded-trumps-new-iran-strikes",
+    "outlet": "Fox News Politics",
+    "published": "2027-01-02T01:26:32Z",
+    "title": "‘Worrisome’ intelligence on Iran’s alleged fentanyl weapons plans preceded Trump’s new strikes"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQMlBKb3FPMmUydVd3c2c5NW96Snhsb0JTc1RHMnBTcGttMmg3QjJTZC1PTnZ4RWY1djVXLU40NjZTVjZfVEdKTEhuNUFrNGhNMlZNNlFHYlpKTWxpS2lDOGg0b0pneFNfRFZMQ1dodTZHbnlscC11eFJveW1rYWMzaEJwWWNEU2V3UkZlQ3VBTmp0cTVXZmNsU1M1VThzTFdIbWxhMGFSaUplNmc0b0d5eUlGR1g5bGVnbTJoWXN3QlFaLWV6X2FyR0ZiYW0zWmRhOXA3RzlyZmhWQ2dpMmdFcF9R?oc=5",
+    "outlet": "KTVZ",
+    "published": "2027-01-01T22:37:17Z",
+    "title": "Oregon State Police Complete Investigation in Burns Officer-Involved Shooting, Katherine Timmerman's Family Notified"
+   },
+   {
+    "link": "https://www.foxnews.com/politics/dc-crime-turnaround-hit-socialist-wall-new-mayor-takes-office",
+    "outlet": "Fox News Politics",
+    "published": "2027-01-01T21:00:25Z",
+    "title": "Will DC's crime turnaround hit a socialist wall when the new mayor takes office?"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOcDVQNk9pUjl1TmtCam1nampqeDhTOUpJUmNLRDExZkhUdXhOMEJvTkg4WTNtelh2eUdZRWlPZUFaS0FXTnc1dmd4X1ZhcG5Ha2ZqUFYzWTcyTENxeFoxZm1NMzF1ZGpSQ1piSUxTMnVJNTBlczE1Q1gtX196X1hXNElQTkZUMXA3RnpsMmkyVndzVVprdDRtZms2cw?oc=5",
+    "outlet": "NBC News",
+    "published": "2027-01-01T19:50:11Z",
+    "title": "California teen arrested in fatal shooting of his parents"
+   },
+   {
+    "link": "https://www.foxnews.com/politics/gun-rights-group-asks-court-overturn-nys-unconstitutional-subway-gun-ban",
+    "outlet": "Fox News Politics",
+    "published": "2027-01-01T07:00:15Z",
+    "title": "Gun rights group asks court to overturn NY's 'unconstitutional' subway gun ban"
+   }
+  ],
+  "health": [
+   {
+    "link": "https://www.washingtonexaminer.com/news/house/4842872/three-fights-jeffries-will-have-to-tackle-once-he-becomes-speaker-medicare-for-all-israel-and-ndaa/",
+    "outlet": "Washington Examiner",
+    "published": "2027-01-02T13:00:00Z",
+    "title": "Three fights Jeffries will have to tackle once he becomes speaker: Medicare for All, Israel, and NDAA"
+   },
+   {
+    "link": "https://www.theguardian.com/commentisfree/2027/jan/01/medicare-for-all-bernie-sanders",
+    "outlet": "The Guardian US Politics",
+    "published": "2027-01-01T13:00:21Z",
+    "title": "The foundational principles of Medicare for All | Bernie Sanders"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE8teUxPQVhuaWYwRF96N2FUaG9SYWtOeWdMRXpleVBMcjhjR3NpS3RVZFFiMEVxNEk3TXJoWkE5QUZVTjZKMXhTOUlxQkF1UzlsZVNZNG8teVlNckh6ZGxOeWhja0Z0VV9mS09abWYwOGFuOTFMRVM4SUtLUFY?oc=5",
+    "outlet": "Axios",
+    "published": "2027-01-01T12:23:49Z",
+    "title": "Sick people face stress test from Medicaid work rules"
+   },
+   {
+    "link": "https://www.foxnews.com/politics/dr-oz-takes-streets-confront-providers-deliver-warnings-alleged-healthcare-fraud",
+    "outlet": "Fox News Politics",
+    "published": "2026-12-31T17:26:05Z",
+    "title": "Dr Oz takes to the streets to confront providers, deliver warnings over alleged healthcare fraud"
+   }
+  ],
+  "immigration": [
+   {
+    "link": "https://www.theguardian.com/us-news/2027/jan/02/minneapolis-after-the-ice-raids",
+    "outlet": "The Guardian US Politics",
+    "published": "2027-01-02T13:00:50Z",
+    "title": "Empty school chairs and ‘collective trauma’: the incalculable toll of ICE raids in Minneapolis"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQT1RmeXc1RHJsSE0tdlVLT05oNFJVV3U2SHg0VEhRRU9jUHdkQ2o5SjVWOWE0N0VYRGRtMzQ5M214M05jUGVqWnJ3UThtVXpLd3NiNVgxT3ZkVF9nWktHUGM3bHgzWkdyTjRvbEJQSkxMOUZobVpJWEpiRWxITnpzVGtXZXZ3WDJ6ZkRvdXRSNE9uczdXSDIwblZXNmt0MVo2YkY3RmVOQUQ2X0lCZ05zZXlsbEpUem1qTHYtUXB6dVZzOEh2X3lfbGZ5aktzSFJkOGpfaERFWFpaUQ?oc=5",
+    "outlet": "Bedford Gazette",
+    "published": "2027-01-02T10:00:00Z",
+    "title": "Data centers, ICE, Dems big wins top PA's 2026"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQci1TMjVmTVk5MUlLUVNrdC1kekVQbFNvelBtYWQ1aFltbHA5czloVjl4X20zekJ0NW54SFktelBBbFdtQ095YnR0Xy1qSlQ4TWZ3eHhYOW9xSFVnRGxUVTNYQ1I1eDZMRFlLSlNSb3ZndW80NGRLTml4NUlnZUZHZGdueWo1V0xfWnZ0Tkc1NThUR2NJQ1R4OENuMFJmX1hYOHl3?oc=5",
+    "outlet": "The Texas Tribune",
+    "published": "2027-01-02T01:01:30Z",
+    "title": "Ken Paxton reaches 30-year deal with Trump officials to expand use of floating barriers on border"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQZWQ5eUFESTk3cmtQbExQUkRCczY5R2ZVa1hlOU5BTm8tcmtmam8zSE1sVWtwWUc4SDhLcEVQTE9EWDM3b20wb1ZqVklBX1ZtaTlzeTBLYnlBMGI1c29RMVhfOGFRUXJFbXM4QWNyY1FISGZybVM0NW0tNS1oTmZfREtfd2pzQktrMld3WHAybGNKQjBMQ3dnTXRvSQ?oc=5",
+    "outlet": "AP News",
+    "published": "2027-01-01T19:35:00Z",
+    "title": "The number of migrants arriving in the UK after crossing English Channel fell to 6-year low in 2026"
+   },
+   {
+    "link": "https://www.foxnews.com/politics/top-5-capitol-hill-immigration-blowups-2026-republican-infighting-sanctuary-city-clashes",
+    "outlet": "Fox News Politics",
+    "published": "2027-01-01T16:00:23Z",
+    "title": "Top 5 Capitol Hill immigration blowups of 2026: From Republican infighting to sanctuary city clashes"
+   }
+  ],
+  "other": [
+   {
+    "link": "https://www.theguardian.com/commentisfree/2027/jan/02/patriarchy-awards-2027-trump-fifa-democrats-republicans",
+    "outlet": "The Guardian US Politics",
+    "published": "2027-01-02T14:00:50Z",
+    "title": "The Inaugural Patriarchy awards: my roundup of the heroes, horrors (and a horse) to watch out for in 2027 | Arwa Mahdawi"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQUE43bUFyb29wbWRWb1puXzBKbDFxWTFVYzc1M3FOamNkMWhUQmpDMW9hTFUtU3Npb2pSRzZoMlNnaktlSF80XzhhY1dfemlWbU9Zd2tyR1VVYUpnRDJoQ2RUQ1VfQjJfeU95aHQ4Zk5oSnlxdjBZeElyM3hPZjN1UkM2MGFxeEJMbWtxVGFzbWh3UUphQUViYVBFTEZSVXZGVHhKMFVhR0hTcXZWMmQtR1YwYw?oc=5",
+    "outlet": "The Seattle Times",
+    "published": "2027-01-02T14:00:00Z",
+    "title": "Long-dormant WA law may spring to life, altering U.S. democracy"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPdlo0cXhMcXB2b2lTdW5EV2U2ZzVUaEhseFNsS3EyWUZseXZ1dDdNVXRLa1ljWTZvLVVZblJJSGNRZURfdWFIcFJzMWhPeFJOcS1HME81NERQUEVXUHA3OU9PdzlBdFRKX1lSTmFla0VyaW5EbENpcnNIV2pIRkxTaFJiMlktUDV2Q0lv0gGLAUFVX3lxTE5nN0RjMGZ5VUQ0bnJmbHlaVUR1LWlHcm8yNHF4dzllZF81d1JuQWFENEx3MjdweXV0SVJlX0xna1VEVVB3MlRxSUZUQno4SmVKQ0RQX2ZCWVVVRm9PMjJ5cWFqQ0VvN3d1OFBjX3hGeklXZElFcXFpaFYyX1hBakE0LXFJMEdidjNrdWs?oc=5",
+    "outlet": "Sacramento Bee",
+    "published": "2027-01-02T14:00:00Z",
+    "title": "Longest-serving California agriculture secretary Karen Ross reflects on 16 years"
+   },
+   {
+    "link": "https://www.washingtonexaminer.com/policy/finance-and-economy/4822078/february-supplemental-security-payment-30-days/",
+    "outlet": "Washington Examiner",
+    "published": "2027-01-02T14:00:00Z",
+    "title": "February Supplemental Security direct payment up to $1,029 goes out in 30 days"
+   },
+   {
+    "link": "https://www.washingtonexaminer.com/op-eds/4850080/iran-cuba-ties-us-national-security/",
+    "outlet": "Washington Examiner",
+    "published": "2027-01-02T13:49:01Z",
+    "title": "Trump has broken the Ayatollahs’ bones. He shouldn’t help them stand up"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNNExkOEJwTjQ2dThsRHpBcHV2VXh1T3ltSFphVHVCb29DNEZ1MlBXamNCTFBoS0hsNTVQY21jam1ZcEJmSWM5ZjVGVTJTM3oxYmsyT2Z3OGxOTUZzRjhiWmNaRGVzS09WengtMGdHRUczN0dlQ1hHTDR5YThPcXdCLXhSWFJ1OFd1VHJxdTU2UDJ2Vjd5NXdZN0RwSTNhNFFVZTNqcWE4dW1Fa1JxVjZJZjRkQWppM2VzdTVwWXIxNVFVTHR0TDdMZXdR?oc=5",
+    "outlet": "MLive.com",
+    "published": "2027-01-02T13:43:00Z",
+    "title": "See Jocelyn Benson’s full inaugural address as she’s sworn in as Michigan’s 50th governor"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNVU1wYllUSnFDam5QeWhhYkJYTUFISkJBTUhDc0FsTzB0Z2F1ckhZUWo3TXhKZERMWDZ3REtmSHFJRTdwYkx6QUxKLWRSdmt1R2F6X2hXaFB0TFNVejg0cFpfWEFGUWpJMnd0ejQxRDM4LUNPT0xtMUtnbDV2ZTNkSnBJUW5VNVVLb3RWWQ?oc=5",
+    "outlet": "Los Angeles Times",
+    "published": "2027-01-02T13:42:01Z",
+    "title": "Epic storm floods communities across Southern California as cleanup begins"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQWE41NmI4Skx5Yl8tSkZFQ3hpdUNoS1dZMDFGeEdrRHBVcm5RUFVBZFhVUVRjQmpad0tlOFE4YlpndHRTOENqdjljaHdyUzBKWE1Ec0pHVGt0RGFKcGdQbUUwN1R3NHRZcHNRVE9BUXpLUnBFMW1jMzJoN18xWXFYV20xaU5mVGxtcmJPRnNxbjdqYXpmT0hPeERkOFV0aXp5LU1WY014RW9iLV8yR1dlTkVBZkplbkRaUnlrVA?oc=5",
+    "outlet": "The Washington Post",
+    "published": "2027-01-02T13:37:10Z",
+    "title": "10 states will have senators from opposing parties. They promise to play nice."
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9ZVzB2REFnMHM0b2dEQTJLbWZHWE90aHh6M2JiUWM0WHFBdVZId1B2MUdQSFBSa1IydDc0U2w5SC11bGNuVW9QY3Rldw?oc=5",
+    "outlet": "AP News",
+    "published": "2027-01-02T13:24:08Z",
+    "title": "Associated Press News: Breaking News | Latest News Today"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOSHpkT2lDLVNaMVdfQm5KakZYRGdPa2V5eEh3d1hFc211M01UNzVud3g5M2NwYVVjNG15YVhPQXk3bTJJODcxWlFNY3BvRFBqLS1lZ2RhTXJmWDdwdFU0czFDUmFGV1NwNE5icG5WRjRyNGtkUjFLTWRUdk82U25Pem5sYnE1Wk1pNXBpWjFOUmVUcXBaVC1Heg?oc=5",
+    "outlet": "horn review",
+    "published": "2027-01-02T13:15:10Z",
+    "title": "Ethiopia’s Response to the SAF’s Bid to Export Sudan’s Crisis"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5VTmszLTZ2Z0NXaUtTRlVld2thUHQ0OXRaYXV0cGlMNGE1b1EyN3JoajJfeWR6ZEVESG5sLWd1dFpjZXZiUzlqb0ln?oc=5",
+    "outlet": "AP News",
+    "published": "2027-01-02T13:07:17Z",
+    "title": "Latest news"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOR0ZkTUpBdjcyVG51STR3S0ZuMFI1eXFPendxeGtBQ2pCeXB6MGFabDZRY05ZcjNVYm1JdVJ0Z0JUSWxROFMxRHU1SFg4WXNtRzZkX0UzNUFVTnV1aUNCNUxhWUYzNGZOUFRrS3VQQ040d3RpTjVERU1KRFRIZm9JeWx1MEhUdHJ3dFpXT3lR?oc=5",
+    "outlet": "The New York Times",
+    "published": "2027-01-02T13:07:00Z",
+    "title": "Rose Bowl Postponed as Rain Pummels Southern California"
+   }
+  ],
+  "tech-media": [
+   {
+    "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNeWp0T2JfUnlFRnpKQkRKeGtVcHNEaTZ5NjF2bzB4UExOYkVSM1ZkTVVtZnNoTUtFVlpjTURZZDBfdnZnRWV2cWpyUFRzMXVuaWEzbmFLd1hrbjIyenlGV19ya2VfcXVLRVNSaVRLMHZISVdqSTY4RURWRmpCV2RGU3dPMVY4LXI0cXN6NWJTLXp4YVlN?oc=5",
+    "outlet": "Reuters",
+    "published": "2027-01-02T10:03:08Z",
+    "title": "PODCAST: British tobacco ban, Canada tariffs and AI hacking"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUGkxZzlfdE9kQkx0d01taGduM05ZVU9vS1M3QkloeldPVGVUNmNPMjd5VTR1LVd4ZVFUS2NtajFENnV6YXFUcXdYT1FFV000bmFiRGx1MlJJRFZFc3FJejg4SHRpdjhiVmxkVGtqcUpGUkNERlExSlNfcDFaVmlJZU92Y3JyUWpiTTZtODlVRW9Ed1RFQy1VUjFzanEtZnpPYXBIWWE3dEpZSmJ5VGtKN3NjczJPVFhQMEE?oc=5",
+    "outlet": "Reuters",
+    "published": "2027-01-02T05:49:06Z",
+    "title": "US restricts China's access to AI chips following Nvidia scandal"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQdWVLdTU0aE9fcTYzWkhRMEJYM2JmMHdtYTVEOHZVN3RhN2hvVWNMcW5CbFJrQmxYQ0VmRlFEQWI4ZmdhMS1MMDFHT09INVNacXE5RkxtbUw1X3I5bkNaWEFWeExfQWk5YkVLNHFjY1FYbUxBS21wajNSUXlzVXQyaUdRUWVWT1pI?oc=5",
+    "outlet": "Axios",
+    "published": "2027-01-02T04:11:16Z",
+    "title": "Iran, AI and Insulin: House Democrats plot their first 25 votes back in power"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9OWGxDS3RwWkhINDFoRGdsQUpyNnhSRWlkMVJYY3FFS09mWFdDMWQtOG16anJpSnJXY1Jta2xJZ292LXdUZS1NUGNoWDZTMlk3aTlEaFVGOWp2SjE0Zm54Zg?oc=5",
+    "outlet": "New Politics",
+    "published": "2027-01-01T21:55:29Z",
+    "title": "AI Data Centers & the Environment"
+   },
+   {
+    "link": "https://nypost.com/2027/01/01/us-news/hakeem-jeffries-calls-for-pause-on-advanced-ai-development-days-before-democrats-take-control-of-congress/",
+    "outlet": "New York Post Politics",
+    "published": "2027-01-01T21:19:04Z",
+    "title": "Hakeem Jeffries calls for pause on advanced AI development days before Democrats take control of Congress"
+   },
+   {
+    "link": "https://nypost.com/2027/01/01/us-news/ny-ushers-in-new-year-with-laws-imposing-oversight-of-ai-big-tech/",
+    "outlet": "New York Post Politics",
+    "published": "2027-01-01T19:40:51Z",
+    "title": "NY ushers in New Year with laws imposing more oversight of AI, Big Tech"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOV0tYWG1rSExfSEY2M3pjVmsxV2pTY2RtNWRlY1VVekxLYXgzdHRBbWI4RkVLcy16aExsOW03VFhVcXZFcWhGYzVnZXNOMHNHTmZVT2w4UUhieFY1dERRaHVjSDlDdzZtMW04TWIwVFEzenMzb3c3M1ZiVWF0cTkyNHVIVk1acFNDbmsw?oc=5",
+    "outlet": "Reuters",
+    "published": "2027-01-01T15:41:00Z",
+    "title": "Canada tariffs, British tobacco ban and AI hacks - Reuters"
+   },
+   {
+    "link": "https://www.theguardian.com/technology/2027/jan/01/ai-job-lobbyists",
+    "outlet": "The Guardian US Politics",
+    "published": "2027-01-01T15:00:22Z",
+    "title": "Inside the lobbying war over the US AI laws"
+   },
+   {
+    "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOY2laWFdZT0VxNjVITFRqenYwX1RySnR4dEluTk5QLXdsQVJRXzMzOFdVWS1feDFQc2JKeTN0RXV1TWpNZ3pXdXBiZmZwQzE3aU1sVG9WMWR2VVdTMEtYZWM4ekxqal9raXljaTJ4TnhPdU55aWRPd2o3bG5TaDg2VGg1SldLWHptLXVDdWZJRU9PSjVRLUM5U3RkWXR0UQ?oc=5",
+    "outlet": "Reuters",
+    "published": "2027-01-01T15:00:08Z",
+    "title": "AI-Related RWI Claims"
+   },
+   {
+    "link": "https://www.npr.org/2026/12/31/nx-s1-6085750/2026-year-in-ai",
+    "outlet": "NPR Politics",
+    "published": "2026-12-31T17:31:03Z",
+    "title": "2026 was the year that AI became impossible to ignore"
+   }
+  ]
+ },
+ "names": {
+  "9-year-old roma": "2027-01-01",
+  "ai ceos": "2026-12-29",
+  "ai chip": "2026-12-28",
+  "ai chips": "2026-12-26",
+  "ai development": "2027-01-02",
+  "air force": "2026-12-27",
+  "airport": "2026-12-25",
+  "alaska": "2026-12-31",
+  "altman": "2026-12-26",
+  "ambassador": "2026-12-31",
+  "attack": "2026-12-29",
+  "attacks on iran": "2027-01-02",
+  "auto parts": "2027-01-02",
+  "bangladesh": "2026-12-28",
+  "banning chinese": "2027-01-01",
+  "bay": "2026-12-26",
+  "beirut": "2026-12-24",
+  "beirut christmas": "2026-12-24",
+  "bid": "2026-12-24",
+  "blue wave": "2027-01-02",
+  "bowl": "2027-01-02",
+  "brent moss": "2026-12-25",
+  "budget scorekeeper": "2026-12-27",
+  "business": "2026-12-27",
+  "california": "2027-01-02",
+  "california spends": "2026-12-28",
+  "california's newsom": "2026-12-23",
+  "canada": "2027-01-02",
+  "canadian": "2027-01-01",
+  "canadian cars": "2027-01-02",
+  "caribbean": "2026-12-23",
+  "castro": "2026-12-31",
+  "castro's daughter": "2026-12-30",
+  "charges megaspeed": "2026-12-29",
+  "chief justice": "2027-01-01",
+  "chief lee": "2027-01-02",
+  "chinese cars": "2027-01-02",
+  "chips": "2026-12-26",
+  "christmas": "2026-12-30",
+  "christmas ceasefire": "2026-12-24",
+  "christmas eve": "2026-12-27",
+  "christmas message": "2026-12-26",
+  "christmas truce": "2026-12-28",
+  "citizen hatem": "2026-12-30",
+  "clancy": "2026-12-31",
+  "clint": "2026-12-23",
+  "clint eastwood": "2026-12-25",
+  "coast": "2026-12-29",
+  "cold war-era": "2027-01-01",
+  "college": "2026-12-23",
+  "colorado": "2027-01-02",
+  "committee": "2026-12-30",
+  "communications director": "2026-12-23",
+  "council": "2026-12-24",
+  "council passes budget": "2026-12-30",
+  "courts": "2026-12-23",
+  "cruise missile": "2026-12-26",
+  "cuba": "2026-12-27",
+  "cuba releases": "2027-01-01",
+  "cuba strikes": "2027-01-02",
+  "cuban": "2027-01-02",
+  "cuban president": "2026-12-29",
+  "cubans": "2026-12-29",
+  "death row": "2027-01-02",
+  "dec": "2026-12-28",
+  "dem": "2027-01-01",
+  "democrats muslims": "2026-12-26",
+  "dems": "2026-12-25",
+  "desk": "2026-12-23",
+  "drafting": "2026-12-30",
+  "dsa": "2026-12-31",
+  "early access": "2026-12-29",
+  "east": "2026-12-26",
+  "eastwood": "2026-12-24",
+  "eisenkot": "2027-01-02",
+  "elon": "2026-12-29",
+  "epstein files": "2026-12-27",
+  "europe": "2026-12-26",
+  "european": "2026-12-28",
+  "eve": "2026-12-31",
+  "experts": "2026-12-29",
+  "falls": "2026-12-26",
+  "farm bill": "2026-12-25",
+  "fatally shot": "2026-12-24",
+  "fico": "2026-12-28",
+  "files": "2026-12-25",
+  "final": "2026-12-28",
+  "fines": "2026-12-23",
+  "finland": "2026-12-29",
+  "finnish president": "2026-12-25",
+  "fire": "2026-12-28",
+  "fires officer": "2026-12-23",
+  "florida": "2027-01-02",
+  "former": "2026-12-24",
+  "found dead": "2026-12-27",
+  "found guilty": "2026-12-23",
+  "french": "2026-12-24",
+  "gavin newsom": "2026-12-27",
+  "georgia": "2026-12-31",
+  "georgia judge": "2026-12-24",
+  "golf course": "2027-01-02",
+  "google": "2026-12-31",
+  "governor pardons": "2026-12-24",
+  "hakeem jeffries": "2027-01-02",
+  "harris": "2026-12-25",
+  "hasina": "2026-12-26",
+  "havana": "2027-01-02",
+  "heavy": "2026-12-28",
+  "heavy rain": "2026-12-28",
+  "hegseth": "2026-12-24",
+  "hillary clinton": "2026-12-24",
+  "history": "2026-12-27",
+  "hochul mamdani": "2026-12-31",
+  "holiday travel": "2026-12-24",
+  "huckabee sanders": "2026-12-27",
+  "ice officer": "2026-12-24",
+  "ilhan": "2026-12-28",
+  "ilhan omar": "2026-12-28",
+  "incoming democrats": "2026-12-26",
+  "indiana": "2026-12-27",
+  "inside": "2026-12-31",
+  "international": "2026-12-25",
+  "iran strikes": "2027-01-02",
+  "iran-backed militia": "2026-12-31",
+  "iranians": "2026-12-24",
+  "iraq": "2027-01-02",
+  "irs treasury": "2026-12-23",
+  "israel launch": "2027-01-02",
+  "jarrod agen": "2026-12-24",
+  "jeffries": "2027-01-02",
+  "jeffries and schumer": "2026-12-31",
+  "john": "2027-01-02",
+  "john mcentee": "2026-12-26",
+  "joint campaign": "2027-01-02",
+  "judge blocks": "2026-12-23",
+  "judge dismisses": "2026-12-24",
+  "kansas": "2026-12-24",
+  "kansas elections": "2026-12-24",
+  "khanna": "2027-01-02",
+  "king": "2026-12-25",
+  "klobuchar": "2026-12-23",
+  "kohberger": "2027-01-01",
+  "kohberger's sister": "2027-01-01",
+  "korean students": "2026-12-25",
+  "kyiv": "2026-12-30",
+  "lebanese": "2026-12-27",
+  "lee zeldin": "2027-01-02",
+  "left": "2026-12-25",
+  "likely unconstitutional": "2026-12-31",
+  "lincoln memorial": "2026-12-31",
+  "lindsay clancy": "2027-01-01",
+  "little": "2026-12-29",
+  "local": "2026-12-29",
+  "los angeles": "2027-01-02",
+  "lula's inauguration": "2026-12-24",
+  "mace": "2027-01-01",
+  "macron": "2027-01-01",
+  "maduro": "2026-12-30",
+  "maduro's capture": "2026-12-29",
+  "maga": "2026-12-23",
+  "maine": "2026-12-25",
+  "mamdani": "2026-12-28",
+  "mark": "2026-12-30",
+  "martinelli sentenced": "2026-12-31",
+  "mayor": "2027-01-01",
+  "mcentee": "2026-12-25",
+  "mexico": "2027-01-01",
+  "mexico ranch": "2027-01-01",
+  "miami": "2026-12-26",
+  "michigan": "2027-01-02",
+  "mideast": "2026-12-27",
+  "mike waltz": "2027-01-02",
+  "military": "2026-12-31",
+  "military action": "2026-12-29",
+  "minister": "2026-12-29",
+  "minnesota": "2026-12-27",
+  "mlb": "2026-12-24",
+  "mojtaba khamenei": "2027-01-02",
+  "mother": "2027-01-02",
+  "muslims sikhs": "2026-12-31",
+  "nancy mace": "2027-01-01",
+  "nepal": "2026-12-23",
+  "netherlands": "2026-12-24",
+  "newsom": "2027-01-01",
+  "nfl": "2026-12-27",
+  "nigel farage": "2026-12-25",
+  "nvidia": "2026-12-23",
+  "nvidia chips": "2026-12-24",
+  "nyc": "2026-12-28",
+  "obama": "2026-12-31",
+  "ohio": "2027-01-01",
+  "ohio legislative": "2026-12-23",
+  "openai": "2026-12-25",
+  "oregon": "2026-12-29",
+  "oregon police": "2026-12-29",
+  "panama": "2027-01-01",
+  "panama's president": "2026-12-30",
+  "part of china": "2026-12-29",
+  "party": "2026-12-31",
+  "pentagon": "2026-12-31",
+  "police officer": "2026-12-29",
+  "poll": "2026-12-27",
+  "pope leo": "2026-12-26",
+  "potential 2028": "2026-12-31",
+  "president donald": "2026-12-31",
+  "president lee": "2026-12-25",
+  "presidential library": "2026-12-25",
+  "private": "2026-12-31",
+  "pro-netanyahu protesters": "2026-12-28",
+  "protect": "2026-12-26",
+  "race massacre": "2026-12-31",
+  "raise religious": "2026-12-26",
+  "ranch": "2027-01-01",
+  "record": "2026-12-31",
+  "red": "2026-12-24",
+  "red cross": "2026-12-30",
+  "retaliatory": "2027-01-02",
+  "review": "2026-12-28",
+  "roberts": "2027-01-02",
+  "rubio": "2026-12-31",
+  "ruling party": "2026-12-24",
+  "sam altman": "2026-12-24",
+  "san": "2026-12-30",
+  "sanders": "2026-12-26",
+  "santa": "2026-12-26",
+  "schumer": "2026-12-25",
+  "security": "2026-12-30",
+  "security council": "2026-12-30",
+  "serbia": "2026-12-29",
+  "serbia votes": "2026-12-27",
+  "serbia's presidential": "2026-12-28",
+  "settlement from roblox": "2026-12-27",
+  "shaheen": "2026-12-26",
+  "sheng thao": "2026-12-23",
+  "sikh temple": "2026-12-30",
+  "snap": "2026-12-23",
+  "snow": "2026-12-23",
+  "somali": "2026-12-25",
+  "somali refugees": "2026-12-25",
+  "somalia": "2026-12-28",
+  "sotto": "2026-12-24",
+  "south": "2027-01-01",
+  "south korean": "2026-12-24",
+  "starlink": "2026-12-25",
+  "starlink in ukraine": "2026-12-24",
+  "storm": "2026-12-24",
+  "storms": "2026-12-27",
+  "strike": "2026-12-29",
+  "strikes kill": "2026-12-24",
+  "strikes on cuba": "2026-12-30",
+  "suspect": "2026-12-27",
+  "syria": "2026-12-23",
+  "taipei": "2026-12-30",
+  "tariffs on canadian": "2026-12-31",
+  "tehran": "2026-12-29",
+  "tel aviv": "2027-01-02",
+  "testify before congress": "2026-12-30",
+  "texas": "2027-01-02",
+  "texas voter": "2026-12-24",
+  "tracker": "2026-12-25",
+  "trade truce": "2026-12-26",
+  "trump accounts": "2026-12-24",
+  "trump renews": "2027-01-02",
+  "trump signs": "2027-01-01",
+  "truth social": "2026-12-31",
+  "turn": "2026-12-23",
+  "us-china trade": "2026-12-24",
+  "us-iran tensions": "2027-01-02",
+  "us-israel": "2027-01-02",
+  "vance": "2026-12-29",
+  "vance and bessent": "2026-12-28",
+  "virginia": "2026-12-31",
+  "war powers": "2026-12-29",
+  "washington": "2027-01-02",
+  "weather": "2026-12-24",
+  "wilmerhale": "2026-12-31",
+  "without power": "2026-12-26",
+  "york": "2027-01-02"
+ },
+ "trending": {
+  "abortion": [],
+  "climate-energy": [
+   {
+    "headlines": 2,
+    "outlets": 2,
+    "term": "chief lee"
+   }
+  ],
+  "courts-justice": [
+   {
+    "headlines": 6,
+    "outlets": 6,
+    "term": "death row"
+   }
+  ],
+  "culture-rights": [],
+  "economy": [
+   {
+    "headlines": 2,
+    "outlets": 2,
+    "term": "canadian cars"
+   },
+   {
+    "headlines": 3,
+    "outlets": 2,
+    "term": "canada"
+   }
+  ],
+  "elections": [
+   {
+    "headlines": 3,
+    "outlets": 3,
+    "term": "blue wave"
+   },
+   {
+    "headlines": 3,
+    "outlets": 3,
+    "term": "texas"
+   }
+  ],
+  "foreign-policy": [
+   {
+    "headlines": 15,
+    "outlets": 10,
+    "term": "iran strikes"
+   },
+   {
+    "headlines": 5,
+    "outlets": 5,
+    "term": "mother"
+   },
+   {
+    "headlines": 3,
+    "outlets": 3,
+    "term": "mojtaba khamenei"
+   },
+   {
+    "headlines": 4,
+    "outlets": 4,
+    "term": "attacks on iran"
+   },
+   {
+    "headlines": 4,
+    "outlets": 3,
+    "term": "israel launch"
+   },
+   {
+    "headlines": 3,
+    "outlets": 3,
+    "term": "iraq"
+   },
+   {
+    "headlines": 3,
+    "outlets": 3,
+    "term": "us-israel"
+   },
+   {
+    "headlines": 4,
+    "outlets": 2,
+    "term": "retaliatory"
+   }
+  ],
+  "government": [
+   {
+    "headlines": 5,
+    "outlets": 5,
+    "term": "iran strikes"
+   },
+   {
+    "headlines": 3,
+    "outlets": 3,
+    "term": "texas"
+   },
+   {
+    "headlines": 2,
+    "outlets": 2,
+    "term": "blue wave"
+   },
+   {
+    "headlines": 2,
+    "outlets": 2,
+    "term": "mike waltz"
+   }
+  ],
+  "guns-crime": [],
+  "health": [],
+  "immigration": [],
+  "other": [
+   {
+    "headlines": 13,
+    "outlets": 12,
+    "term": "california"
+   },
+   {
+    "headlines": 5,
+    "outlets": 5,
+    "term": "texas"
+   },
+   {
+    "headlines": 3,
+    "outlets": 3,
+    "term": "los angeles"
+   },
+   {
+    "headlines": 3,
+    "outlets": 3,
+    "term": "golf course"
+   },
+   {
+    "headlines": 6,
+    "outlets": 3,
+    "term": "bowl"
+   },
+   {
+    "headlines": 4,
+    "outlets": 3,
+    "term": "michigan"
+   },
+   {
+    "headlines": 4,
+    "outlets": 3,
+    "term": "washington"
+   },
+   {
+    "headlines": 3,
+    "outlets": 3,
+    "term": "colorado"
+   }
+  ],
+  "tech-media": []
+ }
+}
